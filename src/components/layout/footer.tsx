@@ -1,0 +1,136 @@
+import React from "react";
+import Link from "next/link";
+import { siteConfig } from "@/config/site";
+import { Mail, MapPin } from "lucide-react";
+
+export function Footer() {
+  const year = 2026; // Updated via CI/CD build
+
+  return (
+    <footer className="bg-navy-950 text-white" role="contentinfo">
+      {/* CTA band */}
+      <div className="border-b border-white/10">
+        <div className="container py-14 md:py-16 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div>
+            <h2 className="text-2xl md:text-3xl font-bold mb-2">Ready to start your project?</h2>
+            <p className="text-white/60 max-w-md">
+              Tell us about your business goals and we&apos;ll discuss the right technology solution.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <Link
+              href="/request-a-quote"
+              className="inline-flex items-center px-6 py-3 rounded-lg bg-blue-500 hover:bg-blue-600 text-white font-semibold text-sm transition-colors"
+            >
+              Request a Quote
+            </Link>
+            <Link
+              href="/contact"
+              className="inline-flex items-center px-6 py-3 rounded-lg border border-white/30 hover:bg-white/10 text-white font-semibold text-sm transition-colors"
+            >
+              Contact Us
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      {/* Main footer */}
+      <div className="container py-12 md:py-16">
+        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8">
+          {/* Brand */}
+          <div className="col-span-2 md:col-span-4 lg:col-span-1">
+            <div className="text-xl font-bold mb-3">Ddotsmedia</div>
+            <p className="text-white/50 text-sm leading-relaxed mb-5 max-w-xs">
+              Technology partner for digital transformation. UAE-based software & IT solutions.
+            </p>
+            {/* Contact — populated from CMS in production; placeholder shown */}
+            <div className="space-y-2 text-sm text-white/50">
+              <div className="flex items-start gap-2">
+                <MapPin className="h-4 w-4 mt-0.5 shrink-0 text-blue-400" />
+                <span>United Arab Emirates</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Mail className="h-4 w-4 shrink-0 text-blue-400" />
+                <a href="mailto:info@ddotsmedia.com" className="hover:text-white transition-colors">
+                  info@ddotsmedia.com
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* Services */}
+          <div>
+            <h3 className="text-sm font-semibold text-white mb-4">Services</h3>
+            <ul className="space-y-2.5">
+              {siteConfig.footer.services.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className="text-sm text-white/50 hover:text-white transition-colors">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Company */}
+          <div>
+            <h3 className="text-sm font-semibold text-white mb-4">Company</h3>
+            <ul className="space-y-2.5">
+              {siteConfig.footer.company.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className="text-sm text-white/50 hover:text-white transition-colors">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Contact */}
+          <div>
+            <h3 className="text-sm font-semibold text-white mb-4">Get in Touch</h3>
+            <ul className="space-y-2.5">
+              {siteConfig.footer.contact.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className="text-sm text-white/50 hover:text-white transition-colors">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Legal */}
+          <div>
+            <h3 className="text-sm font-semibold text-white mb-4">Legal</h3>
+            <ul className="space-y-2.5">
+              {siteConfig.footer.legal.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className="text-sm text-white/50 hover:text-white transition-colors">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom bar */}
+      <div className="border-t border-white/10">
+        <div className="container py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <p className="text-xs text-white/40">
+            &copy; {year} Ddotsmedia Technologies LLC. All rights reserved.
+          </p>
+          <div className="flex items-center gap-4">
+            {["LinkedIn", "X / Twitter", "Instagram", "YouTube"].map((platform) => (
+              <a key={platform} href="#" aria-label={platform} className="text-white/40 hover:text-white transition-colors text-xs font-medium">
+                {platform.split(" / ")[0]}
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}

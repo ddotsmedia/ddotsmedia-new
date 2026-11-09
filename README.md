@@ -1,36 +1,116 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ddotsmedia Corporate Website
 
-## Getting Started
+Production-grade corporate website for **Ddotsmedia Technologies LLC** — a UAE technology company offering software development, IT infrastructure and digital growth services.
 
-First, run the development server:
+## Stack
+
+| Layer | Technology |
+|-------|-----------|
+| Framework | Next.js 16 (App Router, TypeScript) |
+| Styling | Tailwind CSS v4, CVA, shadcn/ui pattern |
+| CMS | Payload CMS 3.x (integrated into Next.js) |
+| Database | PostgreSQL 16 (via `@payloadcms/db-postgres`) |
+| Forms | React Hook Form + Zod |
+| Deployment | Docker + GitHub Actions → Hostinger VPS |
+
+## Getting Started (Local Development)
+
+### Prerequisites
+- Node.js 20+
+- PostgreSQL 16 (or use Docker Compose below)
+
+### Setup
 
 ```bash
+# 1. Clone the repo
+git clone https://github.com/[org]/ddotsmedia-corporate-website.git
+cd ddotsmedia-corporate-website
+
+# 2. Install dependencies
+npm install --legacy-peer-deps
+
+# 3. Configure environment
+cp .env.example .env.local
+# Edit .env.local — set PAYLOAD_SECRET and DATABASE_URL at minimum
+
+# 4. Start dev server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Using Docker Compose (recommended)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+cp .env.example .env.local
+# Set PAYLOAD_SECRET and POSTGRES_PASSWORD in .env.local
+docker compose up -d
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+App will be available at http://localhost:3000  
+Payload CMS admin: http://localhost:3000/admin
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+├── app/
+│   ├── (website)/          # Public-facing pages (route group)
+│   │   ├── about/
+│   │   ├── contact/
+│   │   ├── portfolio/
+│   │   ├── services/
+│   │   ├── request-a-quote/
+│   │   ├── book-a-consultation/
+│   │   ├── privacy-policy/
+│   │   ├── terms-and-conditions/
+│   │   └── cookie-policy/
+│   ├── api/
+│   │   └── leads/           # Form submission API routes
+│   ├── layout.tsx           # Root layout
+│   ├── page.tsx             # Homepage
+│   ├── sitemap.ts
+│   └── robots.ts
+├── components/
+│   ├── ui/                  # Design system primitives
+│   ├── navigation/          # Header component
+│   ├── layout/              # Footer component
+│   ├── homepage/            # Homepage section components
+│   └── forms/               # Contact, quote, consultation forms
+├── payload/
+│   ├── collections/         # Users, Leads, Projects, Posts, Media
+│   ├── globals/             # SiteSettings
+│   └── payload.config.ts
+├── lib/utils.ts
+└── config/site.ts
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Content Management
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Access Payload CMS admin at `/admin`. First-run creates an admin user.
 
-## Deploy on Vercel
+**Collections:**
+- **Leads** — form submissions; visible to `admin` and `lead-manager` roles only
+- **Projects** — portfolio entries; require company verification before publishing
+- **Posts** — blog / insights articles
+- **Media** — file uploads (images, PDFs)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**Globals:**
+- **Site Settings** — contact details, social links, analytics IDs
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+> ⚠️ Portfolio entries require company authorisation of attribution, screenshots and live status before publishing.
+
+## Deployment
+
+**Staging** deploys automatically on push to `develop`.  
+**Production** requires manual approval via GitHub Environments (configure a required reviewer in Settings → Environments → production).
+
+See `.github/workflows/deploy.yml` for the full CI/CD pipeline.
+
+## Content Guidelines
+
+- Never publish unverified company statistics, client names, testimonials or certifications.
+- Portfolio entries must be verified by company management before publishing.
+- Contact details should be managed in Payload CMS → Site Settings, not hardcoded.
+
+## Licence
+
+Proprietary — © Ddotsmedia Technologies LLC. All rights reserved.
