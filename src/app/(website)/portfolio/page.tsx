@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 
 export const metadata: Metadata = {
   title: "Portfolio — Ddotsmedia Projects & Case Studies",
@@ -166,7 +165,8 @@ function ProjectPreview({ screenshot, title, accent }: { screenshot: string; tit
       </div>
       {/* Real screenshot */}
       <div style={{ position: "relative", height: "172px", overflow: "hidden" }}>
-        <img
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
           src={screenshot}
           alt={`${title} screenshot`}
           style={{

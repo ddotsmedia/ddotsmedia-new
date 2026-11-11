@@ -30,7 +30,7 @@ export function ProcessSection() {
           <div className="absolute left-8 top-0 bottom-0 w-px bg-gradient-to-b from-blue-500/50 via-blue-500/20 to-transparent hidden md:block" aria-hidden="true" />
 
           <div className="space-y-6">
-            {steps.map((step, i) => (
+            {steps.map((step, _i) => (
               <div key={step.n} className="flex gap-6 group">
                 <div className="relative flex-shrink-0">
                   <div className="w-16 h-16 rounded-xl bg-teal-800 border border-white/10 flex items-center justify-center group-hover:border-teal-600/50 group-hover:bg-teal-700 transition-all">

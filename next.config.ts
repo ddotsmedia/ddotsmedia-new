@@ -1,7 +1,5 @@
 import type { NextConfig } from "next";
 import { withPayload } from "@payloadcms/next/withPayload";
-import path from "path";
-
 const nextConfig: NextConfig = {
   output: "standalone",
   images: {
@@ -18,6 +16,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default withPayload(nextConfig, {
-  configPath: path.resolve("./src/payload/payload.config.ts"),
-});
+export default withPayload(nextConfig);
