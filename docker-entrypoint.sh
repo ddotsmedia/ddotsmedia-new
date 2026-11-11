@@ -2,7 +2,7 @@
 set -e
 
 echo "Running Payload migrations..."
-node node_modules/.bin/payload migrate
+node /app/node_modules/payload/dist/bin.js migrate
 
 echo "Starting Next.js server..."
 exec node server.js
