@@ -34,7 +34,7 @@ export function TechnologySection() {
             Tools We Use to Build Your Solution
           </h2>
           <p className="text-slate-500 text-lg leading-relaxed">
-            We select stable, proven technologies appropriate for your project's scale and longevity—not the newest framework for its own sake.
+            We select stable, proven technologies appropriate for your project&apos;s scale and longevity—not the newest framework for its own sake.
           </p>
         </div>
 

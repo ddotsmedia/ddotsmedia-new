@@ -34,7 +34,7 @@ function getTransporter(): Transporter | null {
   if (!host) return null;
 
   try {
-    // eslint-disable-next-line @typescript-eslint/no-var-requires
+    // eslint-disable-next-line @typescript-eslint/no-require-imports, @typescript-eslint/no-var-requires
     const nm = require("nodemailer") as {
       createTransport: (opts: object) => Transporter;
     };

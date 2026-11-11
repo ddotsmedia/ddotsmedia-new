@@ -211,7 +211,7 @@ export default function PortfolioPage() {
           </div>
 
           <h1 style={{ fontSize: "clamp(2rem, 5vw, 3.5rem)", fontWeight: 800, color: "#ffffff", lineHeight: 1.1, marginBottom: "20px", maxWidth: "600px" }}>
-            Work We're <span style={{ color: "#F5C42A" }}>Proud</span> Of
+            Work We&apos;re <span style={{ color: "#F5C42A" }}>Proud</span> Of
           </h1>
 
           <p style={{ color: "rgba(255,255,255,0.72)", fontSize: "1.1rem", maxWidth: "480px", lineHeight: 1.7, marginBottom: "48px" }}>
@@ -315,7 +315,7 @@ export default function PortfolioPage() {
               Have a project in mind?
             </h2>
             <p style={{ color: "rgba(255,255,255,0.65)", fontSize: "1rem", marginBottom: "32px" }}>
-              Let's talk about what we can build together.
+              Let&apos;s talk about what we can build together.
             </p>
             <a href="/contact" style={{
               display: "inline-flex", alignItems: "center", gap: "8px",
