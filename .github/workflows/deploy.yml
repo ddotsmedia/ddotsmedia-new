@@ -1,18 +1,16 @@
-name: CI / Deploy
+﻿name: CI / Deploy
 
 on:
   push:
-    branches: [main, develop]
+    branches: [main]
   pull_request:
     branches: [main]
 
 env:
   NODE_VERSION: "20"
-  REGISTRY: ghcr.io
-  IMAGE_NAME: ${{ github.repository }}
+  IMAGE: ghcr.io/ddotsmedia/ddotsmedia-new
 
 jobs:
-  # ─── Lint + Type-check ───────────────────────────────────────────────────────
   quality:
     name: Lint & Type-check
     runs-on: ubuntu-latest
@@ -26,75 +24,60 @@ jobs:
       - run: npm run lint
       - run: npm run type-check
 
-  # ─── Build ───────────────────────────────────────────────────────────────────
-  build:
-    name: Build
+  build-push:
+    name: Build & Push Image
     needs: quality
     runs-on: ubuntu-latest
-    env:
-      # Minimal build-time values so Next.js doesn't fail on missing vars
-      NEXT_PUBLIC_SITE_URL: https://ddotsmedia.com
-      PAYLOAD_SECRET: ${{ secrets.PAYLOAD_SECRET }}
-      DATABASE_URL: ${{ secrets.STAGING_DATABASE_URL }}
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      packages: write
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
         with:
-          node-version: ${{ env.NODE_VERSION }}
-          cache: npm
-      - run: npm ci --legacy-peer-deps
-      - run: npm run build
-      - name: Build Docker image
-        run: |
-          docker build \
-            --build-arg PAYLOAD_SECRET="${{ secrets.PAYLOAD_SECRET }}" \
-            --build-arg DATABASE_URL="${{ secrets.STAGING_DATABASE_URL }}" \
-            -t ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }} \
-            -t ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest \
-            .
-
-  # ─── Deploy to Staging ───────────────────────────────────────────────────────
-  deploy-staging:
-    name: Deploy → Staging
-    needs: build
-    runs-on: ubuntu-latest
-    if: github.ref == 'refs/heads/develop' && github.event_name == 'push'
-    environment:
-      name: staging
-      url: ${{ secrets.STAGING_URL }}
-    steps:
-      - name: Deploy via SSH
-        uses: appleboy/ssh-action@v1
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and push
+        uses: docker/build-push-action@v5
         with:
-          host: ${{ secrets.STAGING_SSH_HOST }}
-          username: ${{ secrets.STAGING_SSH_USER }}
-          key: ${{ secrets.STAGING_SSH_KEY }}
-          script: |
-            cd /opt/ddotsmedia-staging
-            docker compose pull
-            docker compose up -d --remove-orphans
-            docker system prune -f
+          context: .
+          push: true
+          tags: |
+            ghcr.io/ddotsmedia/ddotsmedia-new:latest
+            ghcr.io/ddotsmedia/ddotsmedia-new:${{ github.sha }}
+          build-args: |
+            PAYLOAD_SECRET=buildsecret
+            DATABASE_URL=postgresql://dummy:dummy@localhost:5432/dummy
+          cache-from: type=registry,ref=ghcr.io/ddotsmedia/ddotsmedia-new:latest
+          cache-to: type=inline
 
-  # ─── Deploy to Production (manual gate) ─────────────────────────────────────
-  # IMPORTANT: Production deploy requires explicit approval in GitHub Environments.
-  # Configure a required reviewer in Settings > Environments > production.
-  deploy-production:
-    name: Deploy → Production (manual approval required)
-    needs: build
+  deploy:
+    name: Deploy to Production
+    needs: build-push
     runs-on: ubuntu-latest
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     environment:
       name: production
       url: https://ddotsmedia.com
     steps:
       - name: Deploy via SSH
-        uses: appleboy/ssh-action@v1
+        uses: appleboy/ssh-action@v1.0.3
         with:
-          host: ${{ secrets.PROD_SSH_HOST }}
-          username: ${{ secrets.PROD_SSH_USER }}
-          key: ${{ secrets.PROD_SSH_KEY }}
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
           script: |
-            cd /opt/ddotsmedia
-            docker compose pull
-            docker compose up -d --remove-orphans
-            docker system prune -f
+            if [ -f /opt/ddotsmedia-web/docker-compose.yml ]; then
+              echo "Stopping old ddotsmedia containers..."
+              cd /opt/ddotsmedia-web && docker compose down
+            fi
+            echo "${{ secrets.GHCR_TOKEN }}" | docker login ghcr.io -u ddotsmedia --password-stdin
+            cd /opt/ddotsmedia-new
+            docker compose pull web
+            docker compose up -d
+            sleep 20
+            docker ps | grep ddotsmedia-new-web && echo "DEPLOY OK" || echo "DEPLOY FAILED"
+            curl -s -o /dev/null -w "HTTP %{http_code}" http://127.0.0.1:3025
+            docker images ghcr.io/ddotsmedia/ddotsmedia-new --format "{{.ID}} {{.Tag}}" | grep -v latest | awk '{print $1}' | xargs -r docker rmi
