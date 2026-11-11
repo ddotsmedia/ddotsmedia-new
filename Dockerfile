@@ -49,4 +49,7 @@ COPY --from=builder --chown=nextjs:nodejs /app/docker-entrypoint.sh ./docker-ent
 USER nextjs
 EXPOSE 3000
 
+HEALTHCHECK --interval=30s --timeout=10s --start-period=90s --retries=3 \
+  CMD wget -q -O /dev/null http://localhost:3000/ || exit 1
+
 CMD ["sh", "docker-entrypoint.sh"]
