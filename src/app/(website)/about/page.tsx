@@ -14,9 +14,9 @@ export default function AboutPage() {
   return (
     <>
       {/* Hero */}
-      <section className="pt-24 pb-16 bg-navy-950 text-white">
+      <section className="pt-24 pb-16 bg-teal-950 text-white">
         <div className="container">
-          <Badge className="mb-4 bg-blue-500/20 text-blue-300 border-blue-500/30">About Us</Badge>
+          <Badge className="mb-4 bg-teal-600/20 text-teal-300 border-teal-600/30">About Us</Badge>
           <h1 className="text-heading-1 font-bold text-white mb-5 max-w-3xl">
             Ddotsmedia Technologies LLC
           </h1>
@@ -50,7 +50,7 @@ export default function AboutPage() {
                   { title: "IT Infrastructure & Managed Services", desc: "IT support, networking, CCTV, cloud, domains and professional business email." },
                   { title: "Digital Growth & Business Services", desc: "SEO, digital marketing, HR consultancy and recruitment services." },
                 ].map((div) => (
-                  <div key={div.title} className="border-l-2 border-blue-500 pl-4">
+                  <div key={div.title} className="border-l-2 border-teal-600 pl-4">
                     <h4 className="font-medium text-slate-900 mb-1">{div.title}</h4>
                     <p className="text-sm text-slate-500">{div.desc}</p>
                   </div>

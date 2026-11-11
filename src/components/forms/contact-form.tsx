@@ -92,12 +92,12 @@ export function ContactForm() {
         <input
           type="checkbox"
           id="consent"
-          className="mt-0.5 h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+          className="mt-0.5 h-4 w-4 rounded border-slate-300 text-teal-600 focus:ring-teal-500"
           {...register("consent")}
         />
         <Label htmlFor="consent" className="text-sm font-normal text-slate-600 leading-relaxed">
           I agree that Ddotsmedia Technologies LLC may contact me in relation to this enquiry. See our{" "}
-          <a href="/privacy-policy" className="text-blue-600 hover:underline">Privacy Policy</a>.
+          <a href="/privacy-policy" className="text-teal-600 hover:underline">Privacy Policy</a>.
         </Label>
       </div>
       {errors.consent && <p className="text-xs text-red-500" role="alert">{errors.consent.message}</p>}

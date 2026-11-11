@@ -44,9 +44,9 @@ const serviceGroups = [
 export default function ServicesPage() {
   return (
     <>
-      <section className="pt-24 pb-16 bg-navy-950 text-white">
+      <section className="pt-24 pb-16 bg-teal-950 text-white">
         <div className="container">
-          <Badge className="mb-4 bg-blue-500/20 text-blue-300 border-blue-500/30">Services</Badge>
+          <Badge className="mb-4 bg-teal-600/20 text-teal-300 border-teal-600/30">Services</Badge>
           <h1 className="text-heading-1 font-bold text-white mb-5 max-w-3xl">
             What We Deliver
           </h1>
@@ -68,13 +68,13 @@ export default function ServicesPage() {
                   <Link
                     key={svc.href}
                     href={svc.href}
-                    className="group p-6 rounded-xl border border-slate-200 hover:border-blue-200 hover:shadow-card bg-white transition-all"
+                    className="group p-6 rounded-xl border border-slate-200 hover:border-teal-200 hover:shadow-card bg-white transition-all"
                   >
-                    <h3 className="font-semibold text-slate-900 group-hover:text-blue-600 transition-colors mb-2">
+                    <h3 className="font-semibold text-slate-900 group-hover:text-teal-700 transition-colors mb-2">
                       {svc.title}
                     </h3>
                     <p className="text-sm text-slate-500 leading-relaxed mb-3">{svc.desc}</p>
-                    <span className="text-xs font-semibold text-blue-600 flex items-center gap-1 group-hover:gap-2 transition-all">
+                    <span className="text-xs font-semibold text-teal-700 flex items-center gap-1 group-hover:gap-2 transition-all">
                       Learn more <ArrowRight className="h-3 w-3" />
                     </span>
                   </Link>

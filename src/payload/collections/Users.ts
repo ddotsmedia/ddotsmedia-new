@@ -10,6 +10,7 @@ export const Users: CollectionConfig = {
   },
   admin: {
     useAsTitle: "name",
+    group: "Admin",
     defaultColumns: ["name", "email", "role", "status"],
   },
   access: {

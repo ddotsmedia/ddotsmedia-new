@@ -1,5 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
+import { getPayload } from "payload";
+import config from "@payload-config";
+import { sendLeadNotificationEmail } from "@/lib/email";
 
 const contactSchema = z.object({
   name: z.string().min(2).max(100),
@@ -9,10 +12,10 @@ const contactSchema = z.object({
   consent: z.literal(true),
 });
 
-// Simple in-memory rate limiter (replace with Redis in production)
+// In-memory rate limiter — replace with Redis/Upstash in production
 const rateLimit = new Map<string, { count: number; reset: number }>();
 const RATE_LIMIT = 5;
-const WINDOW_MS = 15 * 60 * 1000; // 15 minutes
+const WINDOW_MS = 15 * 60 * 1000;
 
 function checkRateLimit(ip: string): boolean {
   const now = Date.now();
@@ -45,23 +48,40 @@ export async function POST(request: NextRequest) {
 
   const result = contactSchema.safeParse(body);
   if (!result.success) {
-    return NextResponse.json({ error: "Validation failed", details: result.error.flatten() }, { status: 422 });
+    return NextResponse.json(
+      { error: "Validation failed", details: result.error.flatten() },
+      { status: 422 }
+    );
   }
 
   const { name, email, phone, message } = result.data;
 
   try {
-    // TODO: Persist to Payload CMS Leads collection
-    // TODO: Send email notification via Resend
-    // For now, log safely (no PII in production logs)
-    console.info("[lead/contact] New enquiry received", { source: "contact-form", timestamp: new Date().toISOString() });
+    const payload = await getPayload({ config });
 
-    // Placeholder: When Payload CMS is configured, replace with:
-    // await payload.create({ collection: 'leads', data: { name, email, phone, message, source: 'contact', formType: 'general', status: 'NEW' } });
+    await payload.create({
+      collection: "leads",
+      data: {
+        name,
+        email,
+        phone: phone ?? "",
+        message,
+        formType: "contact",
+        status: "new",
+        source: "website-contact",
+        consent: true,
+        ipAddress: ip,
+      },
+    });
+
+    // Fire-and-forget email notification (configure SMTP in .env.local to enable)
+    void sendLeadNotificationEmail({ type: "contact", name, email, message });
+
+    console.info("[lead/contact] New enquiry saved", { source: "contact-form", timestamp: new Date().toISOString() });
 
     return NextResponse.json({ success: true, message: "Enquiry received" }, { status: 201 });
   } catch (error) {
-    console.error("[lead/contact] Failed to process enquiry:", error instanceof Error ? error.message : "Unknown error");
+    console.error("[lead/contact] Failed to save lead:", error instanceof Error ? error.message : "Unknown error");
     return NextResponse.json({ error: "Failed to process enquiry" }, { status: 500 });
   }
 }

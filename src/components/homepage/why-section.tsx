@@ -63,8 +63,8 @@ export function WhySection() {
           {/* Right: differentiators */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             {differentiators.map(({ icon: Icon, title, description }) => (
-              <div key={title} className="flex gap-4 p-5 rounded-xl border border-slate-100 bg-slate-50 hover:border-blue-100 hover:bg-blue-50/30 transition-colors">
-                <div className="p-2 rounded-lg bg-white border border-slate-200 text-blue-600 shrink-0 self-start shadow-sm">
+              <div key={title} className="flex gap-4 p-5 rounded-xl border border-slate-100 bg-slate-50 hover:border-teal-100 hover:bg-teal-50/30 transition-colors">
+                <div className="p-2 rounded-lg bg-white border border-slate-200 text-teal-700 shrink-0 self-start shadow-sm">
                   <Icon className="h-4 w-4" />
                 </div>
                 <div>

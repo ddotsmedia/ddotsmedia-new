@@ -1,5 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
+import { getPayload } from "payload";
+import config from "@payload-config";
+import { sendLeadNotificationEmail } from "@/lib/email";
 
 const schema = z.object({
   name: z.string().min(2).max(100),
@@ -13,7 +16,6 @@ const schema = z.object({
   consent: z.literal(true),
 });
 
-// In-memory rate limit: 3 quote requests per IP per 15 min window
 const ipMap = new Map<string, { count: number; reset: number }>();
 
 function checkRateLimit(ip: string): boolean {
@@ -29,8 +31,7 @@ function checkRateLimit(ip: string): boolean {
 }
 
 export async function POST(req: NextRequest) {
-  const ip =
-    req.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "unknown";
+  const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "unknown";
 
   if (!checkRateLimit(ip)) {
     return NextResponse.json(
@@ -56,30 +57,35 @@ export async function POST(req: NextRequest) {
 
   const data = result.data;
 
-  // TODO: Persist to Payload CMS Leads collection
-  // const payload = await getPayload({ config: payloadConfig });
-  // await payload.create({
-  //   collection: "leads",
-  //   data: {
-  //     name: data.name,
-  //     email: data.email,
-  //     phone: data.phone,
-  //     company: data.company,
-  //     formType: "quote",
-  //     serviceInterest: data.serviceType,
-  //     message: data.projectDescription,
-  //     budget: data.budget,
-  //     timeline: data.timeline,
-  //     consent: data.consent,
-  //     ipAddress: ip,
-  //   },
-  // });
+  try {
+    const payload = await getPayload({ config });
 
-  // TODO: Send notification email via Resend
-  // const resend = new Resend(process.env.RESEND_API_KEY);
-  // await resend.emails.send({ ... });
+    await payload.create({
+      collection: "leads",
+      data: {
+        name: data.name,
+        email: data.email,
+        phone: data.phone ?? "",
+        company: data.company ?? "",
+        formType: "project-enquiry",
+        serviceInterest: data.serviceType,
+        message: data.projectDescription,
+        budget: data.budget ?? "",
+        timeline: data.timeline ?? "",
+        status: "new",
+        source: "website-quote",
+        consent: true,
+        ipAddress: ip,
+      },
+    });
 
-  console.info("[leads/quote] New quote request from", data.email.split("@")[1]);
+    void sendLeadNotificationEmail({ type: "quote", name: data.name, email: data.email, company: data.company, service: data.serviceType });
 
-  return NextResponse.json({ success: true }, { status: 201 });
+    console.info("[leads/quote] New quote request saved", { domain: data.email.split("@")[1] });
+
+    return NextResponse.json({ success: true }, { status: 201 });
+  } catch (error) {
+    console.error("[leads/quote] Failed to save lead:", error instanceof Error ? error.message : "Unknown error");
+    return NextResponse.json({ error: "Failed to process quote request" }, { status: 500 });
+  }
 }

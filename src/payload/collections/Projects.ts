@@ -4,7 +4,9 @@ export const Projects: CollectionConfig = {
   slug: "projects",
   admin: {
     useAsTitle: "title",
+    group: "Portfolio",
     defaultColumns: ["title", "category", "status", "featured", "updatedAt"],
+    description: "Add portfolio projects. Upload a screenshot preview and fill in the key details.",
   },
   access: {
     read: () => true,
@@ -14,7 +16,18 @@ export const Projects: CollectionConfig = {
   },
   fields: [
     { name: "title", type: "text", required: true },
-    { name: "slug", type: "text", required: true, unique: true, admin: { description: "URL slug — lowercase, hyphens only" } },
+    { name: "slug", type: "text", required: true, unique: true, admin: { description: "URL slug — lowercase, hyphens only (e.g. ddotsmedia-jobs)" } },
+    {
+      name: "previewImage",
+      type: "upload",
+      relationTo: "media",
+      required: false,
+      label: "Preview Screenshot",
+      admin: {
+        description: "Screenshot shown on the portfolio card. Best size: 800×500 px.",
+        position: "sidebar",
+      },
+    },
     {
       name: "category",
       type: "select",
@@ -29,43 +42,54 @@ export const Projects: CollectionConfig = {
         { label: "Corporate Website", value: "corporate-website" },
         { label: "Internal Product", value: "internal-product" },
         { label: "SaaS Platform", value: "saas" },
+        { label: "WhatsApp CRM", value: "whatsapp-crm" },
+        { label: "EdTech", value: "edtech" },
       ],
     },
     {
       name: "status",
       type: "select",
       required: true,
-      defaultValue: "completed",
+      defaultValue: "live",
       options: [
         { label: "Live", value: "live" },
         { label: "Completed", value: "completed" },
         { label: "In Progress", value: "in-progress" },
-        { label: "Internal Product", value: "internal" },
+        { label: "Internal", value: "internal" },
         { label: "Prototype", value: "prototype" },
       ],
     },
-    { name: "featured", type: "checkbox", defaultValue: false },
-    { name: "summary", type: "textarea", required: true, maxLength: 300 },
-    { name: "description", type: "richText" },
+    { name: "featured", type: "checkbox", defaultValue: false, label: "Show on portfolio page" },
+    { name: "summary", type: "textarea", required: true, maxLength: 300, label: "Short Description (shown on card)" },
+    {
+      name: "highlights",
+      type: "array",
+      label: "Key Highlights (up to 4 bullets shown on card)",
+      maxRows: 4,
+      fields: [{ name: "text", type: "text", label: "Highlight", required: true }],
+    },
     {
       name: "technologies",
       type: "array",
-      fields: [{ name: "name", type: "text" }],
+      label: "Tech Stack",
+      fields: [{ name: "name", type: "text", required: true }],
     },
-    { name: "liveUrl", type: "text", label: "Live URL (if approved)" },
+    { name: "liveUrl", type: "text", label: "Live URL" },
+    { name: "description", type: "richText", label: "Full Case Study (optional)" },
     {
       name: "gallery",
       type: "array",
+      label: "Extra Screenshots (optional)",
       fields: [
         { name: "image", type: "upload", relationTo: "media" },
-        { name: "alt", type: "text" },
         { name: "caption", type: "text" },
       ],
     },
-    // SEO
     {
       name: "seo",
       type: "group",
+      label: "SEO (optional)",
+      admin: { description: "Leave blank to auto-generate from title + summary." },
       fields: [
         { name: "title", type: "text" },
         { name: "description", type: "textarea" },

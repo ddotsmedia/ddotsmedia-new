@@ -61,7 +61,7 @@ export function ServicesSection() {
             <Card key={title} className="flex flex-col h-full group">
               <CardHeader>
                 <div className="flex items-start justify-between mb-2">
-                  <div className="p-2.5 rounded-lg bg-blue-50 text-blue-600 group-hover:bg-blue-100 transition-colors">
+                  <div className="p-2.5 rounded-lg bg-teal-50 text-teal-700 group-hover:bg-teal-100 transition-colors">
                     <Icon className="h-5 w-5" />
                   </div>
                   <Badge variant={badgeVariant}>{badge}</Badge>
@@ -73,14 +73,14 @@ export function ServicesSection() {
                 <ul className="grid grid-cols-2 gap-1.5 mb-6">
                   {services.map((s) => (
                     <li key={s} className="flex items-center gap-1.5 text-sm text-slate-600">
-                      <span className="w-1 h-1 rounded-full bg-blue-400 shrink-0" aria-hidden="true" />
+                      <span className="w-1 h-1 rounded-full bg-teal-400 shrink-0" aria-hidden="true" />
                       {s}
                     </li>
                   ))}
                 </ul>
                 <Link
                   href={href}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 hover:text-blue-700 transition-colors group/link"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-teal-700 hover:text-teal-700 transition-colors group/link"
                 >
                   Explore services
                   <ArrowRight className="h-3.5 w-3.5 group-hover/link:translate-x-0.5 transition-transform" />

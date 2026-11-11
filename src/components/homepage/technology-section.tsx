@@ -45,7 +45,7 @@ export function TechnologySection() {
               <ul className="space-y-2">
                 {technologies.map((tech) => (
                   <li key={tech} className="text-sm font-medium text-slate-700 flex items-center gap-2">
-                    <span className="w-1 h-1 rounded-full bg-blue-400" aria-hidden="true" />
+                    <span className="w-1 h-1 rounded-full bg-teal-400" aria-hidden="true" />
                     {tech}
                   </li>
                 ))}

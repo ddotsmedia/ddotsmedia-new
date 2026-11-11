@@ -4,12 +4,13 @@ export const Leads: CollectionConfig = {
   slug: "leads",
   admin: {
     useAsTitle: "name",
+    group: "CRM & Leads",
     defaultColumns: ["name", "email", "formType", "status", "createdAt"],
     description: "Enquiries submitted through website forms. Keep this data confidential.",
   },
   access: {
     read: ({ req }) => ["admin", "lead-manager"].includes(req.user?.role ?? ""),
-    create: () => true, // Public API creates leads
+    create: () => true,
     update: ({ req }) => ["admin", "lead-manager"].includes(req.user?.role ?? ""),
     delete: ({ req }) => req.user?.role === "admin",
   },

@@ -13,10 +13,10 @@ const steps = [
 
 export function ProcessSection() {
   return (
-    <section className="section bg-navy-950 text-white" aria-labelledby="process-heading">
+    <section className="section bg-teal-950 text-white" aria-labelledby="process-heading">
       <div className="container">
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <Badge className="mb-4 bg-blue-500/20 text-blue-300 border-blue-500/30">Our Process</Badge>
+          <Badge className="mb-4 bg-teal-600/20 text-teal-300 border-teal-600/30">Our Process</Badge>
           <h2 id="process-heading" className="text-heading-2 font-bold text-white mb-4">
             How We Deliver Your Project
           </h2>
@@ -33,8 +33,8 @@ export function ProcessSection() {
             {steps.map((step, i) => (
               <div key={step.n} className="flex gap-6 group">
                 <div className="relative flex-shrink-0">
-                  <div className="w-16 h-16 rounded-xl bg-navy-800 border border-white/10 flex items-center justify-center group-hover:border-blue-500/50 group-hover:bg-navy-700 transition-all">
-                    <span className="text-sm font-bold text-blue-400">{step.n}</span>
+                  <div className="w-16 h-16 rounded-xl bg-teal-800 border border-white/10 flex items-center justify-center group-hover:border-teal-600/50 group-hover:bg-teal-700 transition-all">
+                    <span className="text-sm font-bold text-teal-400">{step.n}</span>
                   </div>
                 </div>
                 <div className="flex-1 pt-3.5">

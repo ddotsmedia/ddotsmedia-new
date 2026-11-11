@@ -7,7 +7,7 @@ export function Footer() {
   const year = 2026; // Updated via CI/CD build
 
   return (
-    <footer className="bg-navy-950 text-white" role="contentinfo">
+    <footer className="bg-teal-950 text-white" role="contentinfo">
       {/* CTA band */}
       <div className="border-b border-white/10">
         <div className="container py-14 md:py-16 flex flex-col md:flex-row items-center justify-between gap-6">
@@ -20,7 +20,7 @@ export function Footer() {
           <div className="flex flex-wrap gap-3">
             <Link
               href="/request-a-quote"
-              className="inline-flex items-center px-6 py-3 rounded-lg bg-blue-500 hover:bg-blue-600 text-white font-semibold text-sm transition-colors"
+              className="inline-flex items-center px-6 py-3 rounded-lg bg-teal-600 hover:bg-teal-500 text-white font-semibold text-sm transition-colors"
             >
               Request a Quote
             </Link>
@@ -39,18 +39,21 @@ export function Footer() {
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8">
           {/* Brand */}
           <div className="col-span-2 md:col-span-4 lg:col-span-1">
-            <div className="text-xl font-bold mb-3">Ddotsmedia</div>
+            <div className="mb-3">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/logo.svg" alt="Ddotsmedia Technologies" className="h-9 w-auto" />
+            </div>
             <p className="text-white/50 text-sm leading-relaxed mb-5 max-w-xs">
               Technology partner for digital transformation. UAE-based software & IT solutions.
             </p>
             {/* Contact — populated from CMS in production; placeholder shown */}
             <div className="space-y-2 text-sm text-white/50">
               <div className="flex items-start gap-2">
-                <MapPin className="h-4 w-4 mt-0.5 shrink-0 text-blue-400" />
+                <MapPin className="h-4 w-4 mt-0.5 shrink-0 text-teal-400" />
                 <span>United Arab Emirates</span>
               </div>
               <div className="flex items-center gap-2">
-                <Mail className="h-4 w-4 shrink-0 text-blue-400" />
+                <Mail className="h-4 w-4 shrink-0 text-teal-400" />
                 <a href="mailto:info@ddotsmedia.com" className="hover:text-white transition-colors">
                   info@ddotsmedia.com
                 </a>

@@ -4,9 +4,9 @@ import { ArrowLeft, Search } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <main className="flex flex-col items-center justify-center min-h-screen bg-navy-950 text-white px-4 text-center">
+    <main className="flex flex-col items-center justify-center min-h-screen bg-teal-950 text-white px-4 text-center">
       <div className="max-w-lg">
-        <span className="text-[8rem] font-black leading-none text-blue-500/20 select-none">404</span>
+        <span className="text-[8rem] font-black leading-none text-teal-600/20 select-none">404</span>
         <h1 className="text-3xl font-bold text-white mt-2 mb-4">Page not found</h1>
         <p className="text-white/60 mb-8 leading-relaxed">
           The page you&apos;re looking for doesn&apos;t exist or may have been moved. Try the homepage or use the navigation above.

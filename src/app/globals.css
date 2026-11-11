@@ -1,17 +1,66 @@
 @import "tailwindcss";
 
+@theme {
+  /* Teal brand scale */
+  --color-teal-50:  #edfcfb;
+  --color-teal-100: #d4f8f5;
+  --color-teal-200: #a8f0eb;
+  --color-teal-300: #6de5db;
+  --color-teal-400: #34d4c7;
+  --color-teal-500: #1ebdb0;
+  --color-teal-600: #17A094;
+  --color-teal-700: #136860;
+  --color-teal-800: #0d4e48;
+  --color-teal-900: #083531;
+  --color-teal-950: #041f1d;
+
+  /* Brand accent colors */
+  --color-brand-yellow: #F5C42A;
+  --color-brand-orange: #E8673A;
+  --color-brand-green:  #8DC63F;
+
+  /* Typography */
+  --font-sans: "Geist", "Inter", system-ui, sans-serif;
+  --font-mono: "Geist Mono", "Fira Code", monospace;
+
+  /* Spacing */
+  --spacing-section: clamp(3rem, 8vw, 6rem);
+
+  /* Max widths */
+  --width-site: 1280px;
+  --width-prose: 72ch;
+
+  /* Shadows */
+  --shadow-card: 0 1px 3px rgba(0,0,0,0.08), 0 4px 16px rgba(0,0,0,0.06);
+  --shadow-card-hover: 0 4px 12px rgba(0,0,0,0.12), 0 16px 40px rgba(0,0,0,0.1);
+  --shadow-teal-glow: 0 0 40px rgba(23,160,148,0.4);
+
+  /* Animations */
+  --animate-fade-in: fadeIn 0.5s ease-out;
+  --animate-slide-up: slideUp 0.5s ease-out;
+  --animate-slide-in: slideIn 0.3s ease-out;
+
+  @keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
+  @keyframes slideUp { from { opacity: 0; transform: translateY(20px) } to { opacity: 1; transform: translateY(0) } }
+  @keyframes slideIn { from { opacity: 0; transform: translateX(-10px) } to { opacity: 1; transform: translateX(0) } }
+}
+
 :root {
-  /* Brand colours */
-  --color-navy-950: #050d1a;
-  --color-navy-900: #0a1628;
-  --color-navy-800: #0f2040;
-  --color-navy-700: #163058;
-  --color-navy-600: #1e4080;
-  --color-blue-500: #2563eb;
-  --color-blue-400: #3b82f6;
-  --color-blue-300: #60a5fa;
-  --color-cyan-400: #22d3ee;
-  --color-violet-500: #8b5cf6;
+  /* Ddotsmedia brand palette — logo-derived */
+  --color-teal-950: #041f1d;
+  --color-teal-900: #083531;
+  --color-teal-800: #0d4e48;
+  --color-teal-700: #136860;
+  --color-teal-600: #17A094;
+  --color-teal-500: #1ebdb0;
+  --color-teal-400: #34d4c7;
+  --color-teal-300: #6de5db;
+  --color-teal-200: #a8f0eb;
+  --color-teal-100: #d4f8f5;
+  --color-teal-50:  #edfcfb;
+  --color-brand-yellow: #F5C42A;
+  --color-brand-orange: #E8673A;
+  --color-brand-green:  #8DC63F;
 
   /* Neutrals */
   --color-white: #ffffff;
@@ -33,15 +82,15 @@
   --muted-foreground: var(--color-grey-500);
   --border: var(--color-grey-200);
   --input: var(--color-grey-200);
-  --primary: var(--color-blue-500);
+  --primary: var(--color-teal-600);
   --primary-foreground: var(--color-white);
   --secondary: var(--color-grey-100);
   --secondary-foreground: var(--color-grey-900);
-  --accent: var(--color-grey-100);
-  --accent-foreground: var(--color-grey-900);
+  --accent: var(--color-teal-50);
+  --accent-foreground: var(--color-teal-800);
   --destructive: #ef4444;
   --destructive-foreground: var(--color-white);
-  --ring: var(--color-blue-400);
+  --ring: var(--color-teal-500);
   --radius: 0.5rem;
 
   /* Typography scale */
@@ -130,22 +179,23 @@ body {
 
 /* Dark hero section base */
 .hero-dark {
-  background: var(--color-navy-950);
+  background: var(--color-teal-950);
   color: var(--color-white);
 }
 
 /* Gradient mesh backgrounds */
-.bg-mesh-navy {
+.bg-mesh-teal {
   background:
-    radial-gradient(ellipse at 20% 50%, rgba(37, 99, 235, 0.15) 0%, transparent 60%),
-    radial-gradient(ellipse at 80% 20%, rgba(139, 92, 246, 0.1) 0%, transparent 60%),
-    var(--color-navy-950);
+    radial-gradient(ellipse at 20% 50%, rgba(23,160,148,0.20) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(245,196,42,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 60% 80%, rgba(141,198,63,0.08) 0%, transparent 50%),
+    var(--color-teal-950);
 }
 
 /* Prose styling for rich text */
 .prose-ddots {
   --tw-prose-body: var(--color-grey-700);
   --tw-prose-headings: var(--color-grey-900);
-  --tw-prose-links: var(--color-blue-500);
+  --tw-prose-links: var(--color-teal-600);
   max-width: 72ch;
 }

@@ -28,10 +28,9 @@ export function Header() {
     >
       <nav className="container flex items-center justify-between h-16 md:h-18" aria-label="Main navigation">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2 font-bold text-xl" aria-label="Ddotsmedia home">
-          <span className={cn("transition-colors", scrolled ? "text-navy-900" : "text-white")}>
-            Ddotsmedia
-          </span>
+        <Link href="/" className="flex items-center gap-2" aria-label="Ddotsmedia home">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/logo.svg" alt="Ddotsmedia Technologies" className="h-10 w-auto" />
         </Link>
 
         {/* Desktop nav */}
@@ -47,7 +46,7 @@ export function Header() {
                     className={cn(
                       "flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium transition-colors",
                       scrolled
-                        ? "text-slate-700 hover:text-blue-600 hover:bg-slate-50"
+                        ? "text-slate-700 hover:text-teal-600 hover:bg-teal-50"
                         : "text-white/90 hover:text-white hover:bg-white/10"
                     )}
                     aria-expanded={openDropdown === item.label}
@@ -61,7 +60,7 @@ export function Header() {
                         <Link
                           key={sub.href}
                           href={sub.href}
-                          className="block px-4 py-2.5 text-sm text-slate-700 hover:text-blue-600 hover:bg-slate-50 transition-colors"
+                          className="block px-4 py-2.5 text-sm text-slate-700 hover:text-teal-600 hover:bg-teal-50 transition-colors"
                         >
                           {sub.label}
                         </Link>
@@ -75,7 +74,7 @@ export function Header() {
                   className={cn(
                     "block px-3 py-2 rounded-lg text-sm font-medium transition-colors",
                     scrolled
-                      ? "text-slate-700 hover:text-blue-600 hover:bg-slate-50"
+                      ? "text-slate-700 hover:text-teal-600 hover:bg-teal-50"
                       : "text-white/90 hover:text-white hover:bg-white/10"
                   )}
                 >
@@ -115,7 +114,7 @@ export function Header() {
               <div key={item.href}>
                 <Link
                   href={item.href}
-                  className="block px-3 py-2.5 text-sm font-medium text-slate-700 hover:text-blue-600 hover:bg-slate-50 rounded-lg transition-colors"
+                  className="block px-3 py-2.5 text-sm font-medium text-slate-700 hover:text-teal-600 hover:bg-teal-50 rounded-lg transition-colors"
                   onClick={() => setOpen(false)}
                 >
                   {item.label}
@@ -124,7 +123,7 @@ export function Header() {
                   <Link
                     key={sub.href}
                     href={sub.href}
-                    className="block pl-6 px-3 py-2 text-sm text-slate-500 hover:text-blue-600 hover:bg-slate-50 rounded-lg transition-colors"
+                    className="block pl-6 px-3 py-2 text-sm text-slate-500 hover:text-teal-600 hover:bg-teal-50 rounded-lg transition-colors"
                     onClick={() => setOpen(false)}
                   >
                     {sub.label}

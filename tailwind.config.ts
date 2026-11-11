@@ -9,17 +9,24 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        navy: {
-          950: "#050d1a",
-          900: "#0a1628",
-          800: "#0f2040",
-          700: "#163058",
-          600: "#1e4080",
+        teal: {
+          950: "#041f1d",
+          900: "#083531",
+          800: "#0d4e48",
+          700: "#136860",
+          600: "#17A094",
+          500: "#1ebdb0",
+          400: "#34d4c7",
+          300: "#6de5db",
+          200: "#a8f0eb",
+          100: "#d4f8f5",
+          50:  "#edfcfb",
         },
         brand: {
-          blue: "#2563eb",
-          cyan: "#22d3ee",
-          violet: "#8b5cf6",
+          teal:   "#17A094",
+          yellow: "#F5C42A",
+          orange: "#E8673A",
+          green:  "#8DC63F",
         },
       },
       fontFamily: {
@@ -49,13 +56,13 @@ const config: Config = {
       boxShadow: {
         card: "0 1px 3px rgba(0,0,0,0.08), 0 4px 16px rgba(0,0,0,0.06)",
         "card-hover": "0 4px 12px rgba(0,0,0,0.12), 0 16px 40px rgba(0,0,0,0.1)",
-        "blue-glow": "0 0 40px rgba(37,99,235,0.3)",
+        "teal-glow": "0 0 40px rgba(23,160,148,0.4)",
       },
       backgroundImage: {
-        "mesh-navy":
-          "radial-gradient(ellipse at 20% 50%, rgba(37, 99, 235, 0.15) 0%, transparent 60%), radial-gradient(ellipse at 80% 20%, rgba(139, 92, 246, 0.1) 0%, transparent 60%)",
-        "gradient-brand": "linear-gradient(135deg, #2563eb 0%, #8b5cf6 100%)",
-        "gradient-cta": "linear-gradient(135deg, #1e40af 0%, #2563eb 100%)",
+        "mesh-teal":
+          "radial-gradient(ellipse at 20% 50%, rgba(23,160,148,0.20) 0%, transparent 60%), radial-gradient(ellipse at 80% 20%, rgba(245,196,42,0.08) 0%, transparent 60%), radial-gradient(ellipse at 60% 80%, rgba(141,198,63,0.08) 0%, transparent 50%)",
+        "gradient-brand": "linear-gradient(135deg, #17A094 0%, #0d4e48 100%)",
+        "gradient-cta":   "linear-gradient(135deg, #136860 0%, #17A094 100%)",
       },
       animation: {
         "fade-in": "fadeIn 0.5s ease-out",

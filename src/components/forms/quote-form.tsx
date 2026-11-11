@@ -107,7 +107,7 @@ export function QuoteForm() {
         <select
           id="serviceType"
           {...register("serviceType")}
-          className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm ring-offset-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+          className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm ring-offset-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2"
         >
           <option value="">Select a service…</option>
           {serviceOptions.map((o) => (
@@ -134,7 +134,7 @@ export function QuoteForm() {
           <select
             id="budget"
             {...register("budget")}
-            className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm ring-offset-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+            className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm ring-offset-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2"
           >
             <option value="">Prefer not to say</option>
             <option>Under AED 10,000</option>
@@ -149,7 +149,7 @@ export function QuoteForm() {
           <select
             id="timeline"
             {...register("timeline")}
-            className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm ring-offset-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+            className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm ring-offset-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2"
           >
             <option value="">Flexible</option>
             <option>ASAP / Urgent</option>
@@ -166,11 +166,11 @@ export function QuoteForm() {
           type="checkbox"
           id="consent"
           {...register("consent")}
-          className="mt-1 h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+          className="mt-1 h-4 w-4 rounded border-slate-300 text-teal-600 focus:ring-teal-500"
         />
         <label htmlFor="consent" className="text-sm text-slate-600">
           I agree to Ddotsmedia Technologies contacting me about my enquiry. I have read the{" "}
-          <a href="/privacy-policy" className="text-blue-600 underline">Privacy Policy</a>.
+          <a href="/privacy-policy" className="text-teal-600 underline">Privacy Policy</a>.
         </label>
       </div>
       {errors.consent && <p className="text-xs text-red-600 -mt-4">{errors.consent.message}</p>}

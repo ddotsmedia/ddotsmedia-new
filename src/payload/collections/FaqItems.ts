@@ -1,0 +1,28 @@
+import type { CollectionConfig } from "payload";
+
+export const FaqItems: CollectionConfig = {
+  slug: "faq-items",
+  admin: {
+    useAsTitle: "question",
+    group: "Content",
+    defaultColumns: ["question", "category", "order", "updatedAt"],
+  },
+  access: { read: () => true },
+  fields: [
+    { name: "question", type: "text", required: true },
+    { name: "answer", type: "textarea", required: true },
+    {
+      name: "category",
+      type: "select",
+      options: [
+        { label: "General", value: "general" },
+        { label: "Services", value: "services" },
+        { label: "Pricing", value: "pricing" },
+        { label: "Process", value: "process" },
+        { label: "Technical", value: "technical" },
+      ],
+      defaultValue: "general",
+    },
+    { name: "order", type: "number", defaultValue: 0, admin: { description: "Display order (lower = first)" } },
+  ],
+};

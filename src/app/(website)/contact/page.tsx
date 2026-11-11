@@ -10,9 +10,9 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      <section className="pt-24 pb-16 bg-navy-950 text-white">
+      <section className="pt-24 pb-16 bg-teal-950 text-white">
         <div className="container">
-          <Badge className="mb-4 bg-blue-500/20 text-blue-300 border-blue-500/30">Contact</Badge>
+          <Badge className="mb-4 bg-teal-600/20 text-teal-300 border-teal-600/30">Contact</Badge>
           <h1 className="text-heading-1 font-bold text-white mb-5 max-w-2xl">
             Let&apos;s Start a Conversation
           </h1>
@@ -48,7 +48,7 @@ export default function ContactPage() {
                     { label: "IT Support Enquiry", href: "/it-support" },
                   ].map((l) => (
                     <li key={l.href}>
-                      <a href={l.href} className="text-blue-600 hover:text-blue-700 hover:underline">{l.label}</a>
+                      <a href={l.href} className="text-teal-700 hover:text-teal-700 hover:underline">{l.label}</a>
                     </li>
                   ))}
                 </ul>

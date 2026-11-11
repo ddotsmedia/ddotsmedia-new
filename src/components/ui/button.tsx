@@ -4,18 +4,18 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
-        default: "bg-blue-500 text-white hover:bg-blue-600 shadow-sm hover:shadow-md",
-        outline: "border border-blue-500 text-blue-500 bg-transparent hover:bg-blue-50 hover:border-blue-600",
-        ghost: "text-blue-500 hover:bg-blue-50",
+        default: "bg-teal-600 text-white hover:bg-teal-700 shadow-sm hover:shadow-md",
+        outline: "border border-teal-600 text-teal-600 bg-transparent hover:bg-teal-50 hover:border-teal-700",
+        ghost: "text-teal-600 hover:bg-teal-50",
         secondary: "bg-slate-100 text-slate-900 hover:bg-slate-200",
         destructive: "bg-red-500 text-white hover:bg-red-600",
-        navy: "bg-navy-800 text-white hover:bg-navy-700 border border-white/10",
+        navy: "bg-teal-900 text-white hover:bg-teal-800 border border-white/10",
         "outline-white": "border border-white/30 text-white bg-transparent hover:bg-white/10",
-        link: "text-blue-500 underline-offset-4 hover:underline p-0 h-auto",
+        link: "text-teal-600 underline-offset-4 hover:underline p-0 h-auto",
       },
       size: {
         sm: "h-8 px-3 text-xs",
