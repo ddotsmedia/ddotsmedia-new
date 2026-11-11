@@ -81,3 +81,4 @@ jobs:
             docker ps | grep ddotsmedia-new-web && echo "DEPLOY OK" || echo "DEPLOY FAILED"
             curl -s -o /dev/null -w "HTTP %{http_code}" http://127.0.0.1:3025
             docker images ghcr.io/ddotsmedia/ddotsmedia-new --format "{{.ID}} {{.Tag}}" | grep -v latest | awk '{print $1}' | xargs -r docker rmi
+# 2026-11-11T20:59:01Z
