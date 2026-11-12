@@ -8,13 +8,6 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "**.ddotsmedia.com" },
     ],
   },
-  turbopack: {
-    rules: {
-      "./src/**/*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-      },
-    },
-  },
 };
 
 export default withPayload(nextConfig);
