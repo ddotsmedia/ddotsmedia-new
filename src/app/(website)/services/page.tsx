@@ -34,7 +34,7 @@ const CATEGORY_ORDER = [
 ];
 
 export default async function ServicesPage() {
-  let servicesByCategory: Record<string, any[]> = {};
+  const servicesByCategory: Record<string, unknown[]> = {};
 
   try {
     const payload = await getPayload({ config: configPromise });
@@ -47,7 +47,7 @@ export default async function ServicesPage() {
     });
 
     for (const svc of result.docs) {
-      const cat = svc.category ?? "software-development";
+      const cat = (svc.category as string) ?? "software-development";
       if (!servicesByCategory[cat]) servicesByCategory[cat] = [];
       servicesByCategory[cat].push(svc);
     }

@@ -28,6 +28,7 @@ const values = [
 ];
 
 export default async function CareersPage() {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   let openings: any[] = [];
 
   try {

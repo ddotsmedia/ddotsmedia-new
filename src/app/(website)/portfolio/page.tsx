@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { getPayload } from "payload";
 import configPromise from "@payload-config";
 
@@ -59,6 +60,7 @@ const stats = [
   { value: "UAE & India", label: "Markets Served" },
 ];
 
+/* eslint-disable @typescript-eslint/no-explicit-any */
 function ProjectPreview({ screenshot, title, accent }: { screenshot: string; title: string; accent: string }) {
   return (
     <div style={{
@@ -195,9 +197,9 @@ export default async function PortfolioPage() {
               marginBottom: "48px", fontSize: "13px", color: "#92400e",
             }}>
               <strong>No projects yet.</strong> Add projects in the{" "}
-              <a href="/admin/collections/projects" style={{ color: "#b45309", textDecoration: "underline" }}>
+              <Link href="/admin/collections/projects" style={{ color: "#b45309", textDecoration: "underline" }}>
                 admin panel
-              </a>{" "}
+              </Link>{" "}
               and they will appear here automatically.
             </div>
           )}
