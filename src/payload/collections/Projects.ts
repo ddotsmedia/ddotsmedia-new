@@ -54,6 +54,36 @@ export const Projects: CollectionConfig = {
       },
     },
     {
+      name: "projectEmoji",
+      type: "text",
+      label: "Project Emoji",
+      admin: {
+        position: "sidebar",
+        description: "Single emoji shown next to the project title on the portfolio card (e.g. 💼, 🌿, ⌨️).",
+        placeholder: "💼",
+      },
+    },
+    {
+      name: "accentColor",
+      type: "text",
+      label: "Accent Color (hex)",
+      admin: {
+        position: "sidebar",
+        description: "Card accent color — used for highlights and category badge. e.g. #17A094",
+        placeholder: "#17A094",
+      },
+    },
+    {
+      name: "screenshotPath",
+      type: "text",
+      label: "Screenshot Path (fallback)",
+      admin: {
+        position: "sidebar",
+        description: "Static image path if no upload — e.g. /images/preview-jobs.jpg. Ignored when Cover Screenshot is uploaded.",
+        placeholder: "/images/preview-jobs.jpg",
+      },
+    },
+    {
       name: "category",
       type: "select",
       admin: { position: "sidebar", description: "Used for filtering on the portfolio page." },
