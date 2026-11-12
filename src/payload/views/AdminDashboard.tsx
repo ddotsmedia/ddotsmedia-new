@@ -54,7 +54,7 @@ export default async function AdminDashboard(): Promise<React.ReactElement> {
       leadsProposal, leadsWon, leadsLost,
       applications, testimonials, posts, projects,
       contacts, subscribers, clients, jobListings, services,
-      recentLeads, recentContacts, recentApps,
+      recentLeads, recentContacts, recentApps, projectsList,
       // trend data
       leadsThisMonth, leadsLastMonth,
       contactsThisWeek, contactsLastWeek,
@@ -72,6 +72,8 @@ export default async function AdminDashboard(): Promise<React.ReactElement> {
       sf(payload, { collection: "testimonials", limit: 0 }),
       sf(payload, { collection: "posts", limit: 0 }),
       sf(payload, { collection: "projects", limit: 0 }),
+      // projects full list for manager
+      sf(payload, { collection: "projects", sort: "-updatedAt", limit: 100, depth: 0 }),
       sf(payload, { collection: "contact-submissions", limit: 0 }),
       sf(payload, { collection: "newsletter-subscribers", limit: 0 }),
       sf(payload, { collection: "clients", limit: 0 }),
@@ -491,6 +493,87 @@ export default async function AdminDashboard(): Promise<React.ReactElement> {
               </div>
             </div>
           ))}
+
+          {/* ── PROJECTS MANAGER ── */}
+          <div style={{ background: "#fff", borderRadius: 16, padding: "22px 24px", boxShadow: "0 1px 3px rgba(0,0,0,0.06)", border: "1px solid #f1f5f9", marginBottom: 12 }}>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 16, paddingBottom: 12, borderBottom: "1px solid #f1f5f9" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                <span style={{ width: 28, height: 28, borderRadius: 8, background: "#10b98115", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 14 }}>🗂️</span>
+                <div>
+                  <h3 style={{ margin: 0, fontSize: 14, fontWeight: 800, color: "#0f172a" }}>Projects Manager</h3>
+                  <p style={{ margin: 0, fontSize: 11, color: "#94a3b8" }}>{projects.totalDocs} project{projects.totalDocs !== 1 ? "s" : ""} · manage, edit, delete</p>
+                </div>
+              </div>
+              <a href="/admin/collections/projects/create" style={{ display: "flex", alignItems: "center", gap: 6, background: "linear-gradient(135deg,#10b981,#059669)", color: "#fff", textDecoration: "none", padding: "9px 16px", borderRadius: 10, fontSize: 13, fontWeight: 700, boxShadow: "0 2px 8px rgba(16,185,129,0.3)" }}>
+                <span style={{ fontSize: 16, lineHeight: 1 }}>+</span> Add New Project
+              </a>
+            </div>
+
+            {projectsList.docs.length === 0 ? (
+              <div style={{ textAlign: "center" as const, padding: "40px 20px", color: "#94a3b8" }}>
+                <div style={{ fontSize: 48, marginBottom: 12 }}>📁</div>
+                <div style={{ fontSize: 15, fontWeight: 600, marginBottom: 8 }}>No projects yet</div>
+                <a href="/admin/collections/projects/create" style={{ color: "#10b981", fontWeight: 700, textDecoration: "none" }}>+ Add your first project →</a>
+              </div>
+            ) : (
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(280px,1fr))", gap: 10 }}>
+                {projectsList.docs.map((proj: any) => {
+                  const statusColors: Record<string, { bg: string; color: string }> = {
+                    published:   { bg: "#ecfdf5", color: "#059669" },
+                    draft:       { bg: "#f8fafc", color: "#64748b" },
+                    archived:    { bg: "#fef3c7", color: "#92400e" },
+                  };
+                  const sc = statusColors[proj.status ?? "draft"] ?? statusColors.draft;
+                  const catLabels: Record<string, string> = {
+                    "corporate-website": "Corporate",
+                    "ecommerce": "E-Commerce",
+                    "web-app": "Web App",
+                    "mobile-app": "Mobile",
+                    "landing-page": "Landing Page",
+                    "portal": "Portal",
+                  };
+                  return (
+                    <div key={proj.id} style={{ border: "1px solid #f1f5f9", borderRadius: 12, padding: "14px 16px", background: "#fafafa", position: "relative" as const }}>
+                      {proj.featured && (
+                        <span style={{ position: "absolute" as const, top: 10, right: 10, fontSize: 10, fontWeight: 700, background: "#fef9c3", color: "#854d0e", borderRadius: 20, padding: "2px 7px" }}>⭐ Featured</span>
+                      )}
+                      <div style={{ display: "flex", alignItems: "flex-start", gap: 10, marginBottom: 10 }}>
+                        <div style={{ width: 36, height: 36, borderRadius: 9, background: "linear-gradient(135deg,#10b98120,#059669)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16, flexShrink: 0 }}>🗂️</div>
+                        <div style={{ flex: 1, minWidth: 0 }}>
+                          <div style={{ fontSize: 13, fontWeight: 700, color: "#0f172a", whiteSpace: "nowrap" as const, overflow: "hidden", textOverflow: "ellipsis", paddingRight: proj.featured ? 70 : 0 }}>{proj.title}</div>
+                          <div style={{ display: "flex", alignItems: "center", gap: 5, marginTop: 3 }}>
+                            <span style={{ fontSize: 10, fontWeight: 700, background: sc.bg, color: sc.color, borderRadius: 20, padding: "2px 7px" }}>{proj.status ?? "draft"}</span>
+                            {proj.category && <span style={{ fontSize: 10, color: "#94a3b8", fontWeight: 600 }}>{catLabels[proj.category] ?? proj.category}</span>}
+                          </div>
+                        </div>
+                      </div>
+                      {proj.summary && (
+                        <p style={{ margin: "0 0 10px", fontSize: 12, color: "#64748b", lineHeight: 1.5, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical" as any, overflow: "hidden" }}>{proj.summary}</p>
+                      )}
+                      {proj.liveUrl && (
+                        <a href={proj.liveUrl} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: 11, color: "#0ea5e9", textDecoration: "none", fontWeight: 600, marginBottom: 10, background: "#f0f9ff", padding: "3px 9px", borderRadius: 6 }}>
+                          🔗 {proj.liveUrl.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}
+                        </a>
+                      )}
+                      <div style={{ display: "flex", gap: 6, borderTop: "1px solid #f1f5f9", paddingTop: 10, marginTop: proj.liveUrl ? 0 : 2 }}>
+                        <a href={`/admin/collections/projects/${proj.id}`} style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", gap: 5, background: "#eff6ff", color: "#2563eb", textDecoration: "none", borderRadius: 8, padding: "7px 10px", fontSize: 12, fontWeight: 700 }}>
+                          ✏️ Edit
+                        </a>
+                        {proj.liveUrl && (
+                          <a href={proj.liveUrl} target="_blank" rel="noopener noreferrer" style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", gap: 5, background: "#f0fdf4", color: "#16a34a", textDecoration: "none", borderRadius: 8, padding: "7px 10px", fontSize: 12, fontWeight: 700 }}>
+                            🌐 Visit
+                          </a>
+                        )}
+                        <a href={`/admin/collections/projects/${proj.id}`} style={{ display: "flex", alignItems: "center", justifyContent: "center", background: "#fef2f2", color: "#ef4444", textDecoration: "none", borderRadius: 8, padding: "7px 12px", fontSize: 14, fontWeight: 700 }} title="Delete (opens project, use the Delete button at top)">
+                          🗑
+                        </a>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
 
         </div>
       </div>
