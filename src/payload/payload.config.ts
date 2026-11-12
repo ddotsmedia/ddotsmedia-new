@@ -42,6 +42,7 @@ export default buildConfig({
       titleSuffix: "— Ddotsmedia CMS",
     },
     components: {
+      Nav: "@/payload/components/AdminNav",
       beforeDashboard: ["@/payload/views/AdminDashboard"],
     },
   },
