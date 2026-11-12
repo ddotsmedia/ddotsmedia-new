@@ -34,7 +34,8 @@ const CATEGORY_ORDER = [
 ];
 
 export default async function ServicesPage() {
-  const servicesByCategory: Record<string, unknown[]> = {};
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const servicesByCategory: Record<string, any[]> = {};
 
   try {
     const payload = await getPayload({ config: configPromise });

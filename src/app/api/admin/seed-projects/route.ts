@@ -172,7 +172,7 @@ export async function GET(req: NextRequest) {
         });
 
         if (existing.totalDocs > 0) {
-          results.push({ title: project.title, action: "skipped (already exists)", id: existing.docs[0]?.id });
+          results.push({ title: project.title, action: "skipped (already exists)", id: String(existing.docs[0]?.id ?? "") });
           continue;
         }
 
@@ -181,7 +181,7 @@ export async function GET(req: NextRequest) {
           data: project as any,
         });
 
-        results.push({ title: project.title, action: "created", id: created.id });
+        results.push({ title: project.title, action: "created", id: String(created.id) });
       } catch (err: any) {
         results.push({ title: project.title, action: "error", error: err?.message ?? String(err) });
       }
