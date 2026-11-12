@@ -1,15 +1,16 @@
 export async function register() {
-  // Force Payload to initialize on app startup (Node.js runtime only).
-  // This triggers the push:true schema migration BEFORE any requests are
-  // served, preventing "relation does not exist" errors on the first request.
+  // Run Payload DB schema migration on app startup (Node.js runtime only).
+  // getPayload() alone does NOT push the schema — payload.db.migrate() is
+  // required to trigger the push:true drizzle schema push that creates tables.
   if (process.env.NEXT_RUNTIME === "nodejs") {
     try {
       const { getPayload } = await import("payload");
       const { default: config } = await import("./payload/payload.config");
-      await getPayload({ config });
-      console.log("[INSTRUMENTATION] Payload initialized successfully");
+      const payload = await getPayload({ config });
+      await payload.db.migrate();
+      console.log("[INSTRUMENTATION] Payload DB schema migrated successfully");
     } catch (err) {
-      console.error("[INSTRUMENTATION] Payload initialization failed:", err);
+      console.error("[INSTRUMENTATION] Payload DB migration failed:", err);
     }
   }
 }
