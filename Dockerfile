@@ -39,10 +39,21 @@ ENV HOSTNAME=0.0.0.0
 RUN addgroup --system --gid 1001 nodejs && \
     adduser --system --uid 1001 nextjs
 
-# Copy only the built output
+# Copy the standalone Next.js build output
 COPY --from=builder /app/public ./public
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
+
+# Copy node_modules so `payload migrate` can run at startup.
+# push:true requires drizzle-kit (devDep) which is absent from the
+# standalone trace — copying node_modules from the deps stage makes
+# it available to the entrypoint migration step.
+COPY --from=deps --chown=nextjs:nodejs /app/node_modules ./node_modules
+
+# Copy Payload source files needed by the CLI at startup
+COPY --from=builder --chown=nextjs:nodejs /app/src ./src
+COPY --from=builder --chown=nextjs:nodejs /app/package.json ./package.json
+COPY --from=builder --chown=nextjs:nodejs /app/tsconfig.json ./tsconfig.json
 
 COPY --from=builder --chown=nextjs:nodejs /app/docker-entrypoint.sh ./docker-entrypoint.sh
 
