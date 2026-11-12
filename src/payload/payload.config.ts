@@ -41,9 +41,7 @@ export default buildConfig({
     meta: {
       titleSuffix: "— Ddotsmedia CMS",
     },
-    components: {
-      beforeDashboard: ["@/payload/views/AdminDashboard"],
-    },
+    components: {},
   },
 
   collections: [
