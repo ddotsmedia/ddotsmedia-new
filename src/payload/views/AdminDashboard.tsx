@@ -120,55 +120,8 @@ export default async function AdminDashboard(): Promise<React.ReactElement> {
         .dd-qa-link:hover { background: var(--qa-hover-bg, #f8fafc) !important; border-color: var(--qa-hover-border, #f1f5f9) !important; }
         .dd-stat-link { transition: all 0.15s; }
         .dd-stat-link:hover { background: var(--stat-hover-bg, #f8fafc) !important; border-color: var(--stat-hover-border, #f1f5f9) !important; }
-        /* Payload collections list — compact grid */
-        .widget-wrapper { border-top: 2px solid #f1f5f9; padding-top: 4px; }
-        .collections {
-          padding: 20px 24px 56px !important;
-          max-width: 1280px !important;
-          margin: 0 auto !important;
-          display: grid !important;
-          grid-template-columns: 1fr 1fr !important;
-          gap: 10px !important;
-        }
-        .collections::before {
-          content: "Collections & Globals";
-          display: block; grid-column: 1/-1;
-          font-size: 10px; font-weight: 800; letter-spacing: 1.5px;
-          text-transform: uppercase; color: #64748b;
-          padding-bottom: 10px; border-bottom: 2px solid #e5e7eb; margin-bottom: 2px;
-        }
-        .collections__wrap {
-          background: #fff !important; border: 1px solid #e2e8f0 !important;
-          border-radius: 10px !important; padding: 12px 14px !important;
-          margin-bottom: 0 !important; box-shadow: 0 1px 2px rgba(0,0,0,0.04) !important;
-          border-left-width: 3px !important;
-        }
-        .collections__wrap:nth-child(2n+1) { border-left-color: #6366f1 !important; }
-        .collections__wrap:nth-child(2n+2) { border-left-color: #0ea5e9 !important; }
-        .collections__label {
-          font-size: 10px !important; font-weight: 800 !important;
-          text-transform: uppercase !important; letter-spacing: 1.5px !important;
-          color: #64748b !important; background: transparent !important;
-          padding: 0 0 8px !important; display: block !important;
-          margin-bottom: 6px !important; border-bottom: 1px solid #f1f5f9 !important;
-        }
-        .collections__group { display: contents !important; }
-        .collections__group ul { display: flex !important; flex-wrap: wrap !important; gap: 5px !important; list-style: none !important; padding: 0 !important; margin: 0 !important; }
-        .collections__group li { margin: 0 !important; }
-        .card {
-          background: #f8fafc !important; border: 1px solid #e5e7eb !important;
-          border-radius: 6px !important; padding: 6px 10px !important;
-          min-height: unset !important; height: auto !important;
-          display: inline-flex !important; flex-direction: row !important;
-          align-items: center !important; gap: 6px !important;
-          transition: all 0.15s !important; cursor: pointer !important;
-        }
-        .card:hover { background: #eff6ff !important; border-color: #93c5fd !important; }
-        .card__title { font-size: 12px !important; font-weight: 600 !important; color: #374151 !important; margin: 0 !important; white-space: nowrap !important; }
-        .card__actions { display: flex !important; gap: 2px !important; }
-        .card__actions .btn { width: 18px !important; height: 18px !important; border-radius: 4px !important; border: 1px solid #e2e8f0 !important; background: #fff !important; color: #9ca3af !important; display: flex !important; align-items: center !important; justify-content: center !important; font-size: 10px !important; transition: all 0.12s !important; }
-        .card__actions .btn:hover { background: #6366f1 !important; border-color: #6366f1 !important; color: #fff !important; }
-        .card__actions svg { width: 8px !important; height: 8px !important; }
+        /* Hide default Payload dashboard — our custom nav replaces it */
+        .widget-wrapper { display: none !important; }
       `}} />
 
       <div className="dd-dash" style={{ fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Inter', sans-serif", maxWidth: 1280, margin: "0 auto", padding: "0 0 56px", color: "#0f172a" }}>
@@ -393,33 +346,73 @@ export default async function AdminDashboard(): Promise<React.ReactElement> {
             </div>
           </div>
 
-          {/* ── CONTENT STATS ROW ── */}
-          <div style={{ background: "#fff", borderRadius: 16, padding: "20px 24px", boxShadow: "0 1px 3px rgba(0,0,0,0.06)", border: "1px solid #f1f5f9" }}>
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 16 }}>
-              <h3 style={{ margin: 0, fontSize: 15, fontWeight: 700, color: "#0f172a" }}>Content & Business Overview</h3>
+          {/* ── FULL COLLECTIONS NAVIGATOR ── */}
+          {([
+            {
+              label: "CRM & Leads", color: "#6366f1", icon: "⚡",
+              items: [
+                { href: "/admin/collections/leads",                  label: "Leads",                count: totalLeads,              color: "#6366f1" },
+                { href: "/admin/collections/career-applications",    label: "Career Applications",  count: applications.totalDocs,  color: "#8b5cf6" },
+                { href: "/admin/collections/contact-submissions",    label: "Contact Submissions",  count: contacts.totalDocs,       color: "#ef4444" },
+                { href: "/admin/collections/newsletter-subscribers", label: "Newsletter",           count: subscribers.totalDocs,    color: "#ec4899" },
+              ],
+            },
+            {
+              label: "Content", color: "#0ea5e9", icon: "✍️",
+              items: [
+                { href: "/admin/collections/posts",           label: "Blog Posts",    count: posts.totalDocs,         color: "#0ea5e9" },
+                { href: "/admin/collections/services",        label: "Services",      count: services.totalDocs,      color: "#6366f1" },
+                { href: "/admin/collections/testimonials",    label: "Testimonials",  count: testimonials.totalDocs,  color: "#f59e0b" },
+                { href: "/admin/collections/blog-categories", label: "Blog Categories", count: null,                  color: "#64748b" },
+                { href: "/admin/collections/faq-items",       label: "FAQ Items",     count: null,                    color: "#64748b" },
+              ],
+            },
+            {
+              label: "Portfolio & People", color: "#10b981", icon: "🗂️",
+              items: [
+                { href: "/admin/collections/projects",     label: "Projects",      count: projects.totalDocs,  color: "#f59e0b" },
+                { href: "/admin/collections/team-members", label: "Team Members",  count: null,                color: "#0ea5e9" },
+                { href: "/admin/collections/clients",      label: "Clients",       count: clients.totalDocs,   color: "#14b8a6" },
+                { href: "/admin/collections/media",        label: "Media",         count: null,                color: "#64748b" },
+              ],
+            },
+            {
+              label: "Business", color: "#f59e0b", icon: "💼",
+              items: [
+                { href: "/admin/collections/job-listings", label: "Job Listings",  count: jobListings.totalDocs, color: "#10b981" },
+                { href: "/admin/collections/industries",   label: "Industries",    count: null,                   color: "#64748b" },
+                { href: "/admin/collections/pricing-tiers", label: "Pricing Tiers", count: null,                 color: "#64748b" },
+                { href: "/admin/collections/awards",       label: "Awards",        count: null,                   color: "#f59e0b" },
+                { href: "/admin/collections/partners",     label: "Partners",      count: null,                   color: "#ec4899" },
+              ],
+            },
+            {
+              label: "Settings & Globals", color: "#64748b", icon: "⚙️",
+              items: [
+                { href: "/admin/globals/site-settings",    label: "Site Settings",    count: null, color: "#0ea5e9" },
+                { href: "/admin/globals/company-settings", label: "Company Settings", count: null, color: "#64748b" },
+                { href: "/admin/globals/stats-numbers",    label: "Stats & Numbers",  count: null, color: "#14b8a6" },
+                { href: "/admin/collections/users",        label: "Users",            count: null, color: "#6366f1" },
+              ],
+            },
+          ] as const).map((section) => (
+            <div key={section.label} style={{ background: "#fff", borderRadius: 16, padding: "20px 24px", boxShadow: "0 1px 3px rgba(0,0,0,0.06)", border: "1px solid #f1f5f9", marginBottom: 14 }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 14, paddingBottom: 12, borderBottom: "1px solid #f1f5f9" }}>
+                <span style={{ width: 28, height: 28, borderRadius: 8, background: section.color + "15", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 14 }}>{section.icon}</span>
+                <h3 style={{ margin: 0, fontSize: 13, fontWeight: 700, color: "#0f172a", textTransform: "uppercase", letterSpacing: "0.6px" }}>{section.label}</h3>
+              </div>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(160px, 1fr))", gap: 8 }}>
+                {section.items.map((item) => (
+                  <a key={item.href} href={item.href} className="dd-stat-link" style={{ "--stat-hover-bg": item.color + "0d", "--stat-hover-border": item.color + "40", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, padding: "10px 14px", borderRadius: 10, background: "#f8fafc", border: "1px solid #f1f5f9", textDecoration: "none" } as React.CSSProperties}>
+                    <span style={{ fontSize: 12, fontWeight: 600, color: "#334155" }}>{item.label}</span>
+                    {item.count !== null && (
+                      <span style={{ fontSize: 11, fontWeight: 700, color: item.color, background: item.color + "12", borderRadius: 20, padding: "2px 7px", minWidth: 24, textAlign: "center" as const }}>{item.count}</span>
+                    )}
+                  </a>
+                ))}
+              </div>
             </div>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(180px, 1fr))", gap: 12 }}>
-              {contentStats.map((s) => (
-                <a key={s.label} href={s.href} className="dd-stat-link" style={{ "--stat-hover-bg": s.color + "0a", "--stat-hover-border": s.color + "30", display: "flex", alignItems: "center", gap: 12, padding: "12px 16px", borderRadius: 10, background: "#f8fafc", border: "1px solid #f1f5f9", textDecoration: "none", color: "inherit" } as React.CSSProperties}>
-                  <div style={{ width: 36, height: 36, borderRadius: 10, background: s.color + "15", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-                    <span style={{ fontSize: 20, fontWeight: 800, color: s.color }}>{s.value}</span>
-                  </div>
-                  <span style={{ fontSize: 13, fontWeight: 600, color: "#334155" }}>{s.label}</span>
-                </a>
-              ))}
-              {/* Globals quick links */}
-              {([
-                { href: "/admin/globals/site-settings",    label: "Site Settings",   color: "#0ea5e9" },
-                { href: "/admin/globals/company-settings", label: "Company Settings", color: "#64748b" },
-                { href: "/admin/globals/stats-numbers",    label: "Stats / Numbers",  color: "#14b8a6" },
-              ]).map((g) => (
-                <a key={g.href} href={g.href} className="dd-stat-link" style={{ "--stat-hover-bg": g.color + "0a", "--stat-hover-border": g.color + "30", display: "flex", alignItems: "center", gap: 12, padding: "12px 16px", borderRadius: 10, background: "#f8fafc", border: "1px solid #f1f5f9", textDecoration: "none", color: "inherit" } as React.CSSProperties}>
-                  <div style={{ width: 36, height: 36, borderRadius: 10, background: g.color + "15", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16 }}>⚙️</div>
-                  <span style={{ fontSize: 13, fontWeight: 600, color: "#334155" }}>{g.label}</span>
-                </a>
-              ))}
-            </div>
-          </div>
+          ))}
 
         </div>
       </div>
