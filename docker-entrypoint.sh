@@ -1,13 +1,6 @@
 #!/bin/sh
-set -e
-
-echo "[ENTRYPOINT] Running Payload DB migrations..."
-# node_modules is now available in the runner stage.
-# `payload migrate` with push:true uses drizzle-kit pushSchema to
-# create/sync all tables from the Payload collections schema.
-node node_modules/.bin/payload migrate \
-  && echo "[ENTRYPOINT] Migrations complete." \
-  || echo "[ENTRYPOINT] Migration command exited non-zero (may already be up to date)."
-
-echo "[ENTRYPOINT] Starting Next.js server..."
+# Note: `payload migrate` CLI fails on this Payload version due to an
+# undici/Node.js web-globals conflict at CLI startup. Schema migration
+# is handled instead by instrumentation.ts at Next.js server startup,
+# which runs in a context where the globals conflict is resolved.
 exec node --max-old-space-size=768 server.js
