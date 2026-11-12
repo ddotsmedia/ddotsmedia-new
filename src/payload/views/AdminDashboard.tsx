@@ -113,6 +113,13 @@ export default async function AdminDashboard(): Promise<React.ReactElement> {
       <>
       <style dangerouslySetInnerHTML={{__html: `
         .dd-dash * { box-sizing: border-box; }
+        /* Hover helpers — no JS event handlers in RSC */
+        .dd-row-link { transition: background 0.15s; }
+        .dd-row-link:hover { background: #f8fafc !important; }
+        .dd-qa-link { transition: all 0.15s; }
+        .dd-qa-link:hover { background: var(--qa-hover-bg, #f8fafc) !important; border-color: var(--qa-hover-border, #f1f5f9) !important; }
+        .dd-stat-link { transition: all 0.15s; }
+        .dd-stat-link:hover { background: var(--stat-hover-bg, #f8fafc) !important; border-color: var(--stat-hover-border, #f1f5f9) !important; }
         /* Payload collections list — compact grid */
         .widget-wrapper { border-top: 2px solid #f1f5f9; padding-top: 4px; }
         .collections {
@@ -298,9 +305,7 @@ export default async function AdminDashboard(): Promise<React.ReactElement> {
                     const initial = name.charAt(0).toUpperCase();
                     const sm = statusMeta[lead?.status ?? "new"] ?? { color: "#64748b", bg: "#f1f5f9", label: "—" };
                     return (
-                      <a key={lead.id} href={`/admin/collections/leads/${lead.id}`} style={{ display: "flex", alignItems: "center", gap: 10, padding: "9px 10px", borderRadius: 10, textDecoration: "none", color: "inherit", transition: "background 0.15s" }}
-                         onMouseEnter={(e) => (e.currentTarget.style.background = "#f8fafc")}
-                         onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}>
+                      <a key={lead.id} href={`/admin/collections/leads/${lead.id}`} className="dd-row-link" style={{ display: "flex", alignItems: "center", gap: 10, padding: "9px 10px", borderRadius: 10, textDecoration: "none", color: "inherit" }}>
                         <div style={{ width: 36, height: 36, borderRadius: "50%", background: "linear-gradient(135deg, #6366f1, #8b5cf6)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 14, fontWeight: 700, color: "#fff", flexShrink: 0 }}>{initial}</div>
                         <div style={{ flex: 1, minWidth: 0 }}>
                           <div style={{ fontSize: 13, fontWeight: 600, whiteSpace: "nowrap" as const, overflow: "hidden", textOverflow: "ellipsis", color: "#0f172a" }}>{name}</div>
@@ -323,9 +328,7 @@ export default async function AdminDashboard(): Promise<React.ReactElement> {
               <h3 style={{ margin: "0 0 16px", fontSize: 15, fontWeight: 700, color: "#0f172a" }}>Quick Actions</h3>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
                 {quickActions.map((a) => (
-                  <a key={a.href} href={a.href} style={{ display: "flex", alignItems: "center", gap: 9, padding: "10px 12px", background: "#f8fafc", borderRadius: 10, textDecoration: "none", color: "#334155", fontSize: 12, fontWeight: 600, border: "1px solid #f1f5f9", transition: "all 0.15s" }}
-                     onMouseEnter={(e) => { e.currentTarget.style.background = a.color + "12"; e.currentTarget.style.borderColor = a.color + "40"; }}
-                     onMouseLeave={(e) => { e.currentTarget.style.background = "#f8fafc"; e.currentTarget.style.borderColor = "#f1f5f9"; }}>
+                  <a key={a.href} href={a.href} className="dd-qa-link" style={{ "--qa-hover-bg": a.color + "12", "--qa-hover-border": a.color + "40", display: "flex", alignItems: "center", gap: 9, padding: "10px 12px", background: "#f8fafc", borderRadius: 10, textDecoration: "none", color: "#334155", fontSize: 12, fontWeight: 600, border: "1px solid #f1f5f9" } as React.CSSProperties}>
                     <span style={{ fontSize: 16, width: 28, height: 28, borderRadius: 7, background: a.color + "15", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>{a.icon}</span>
                     <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" as const }}>{a.label}</span>
                   </a>
@@ -397,9 +400,7 @@ export default async function AdminDashboard(): Promise<React.ReactElement> {
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(180px, 1fr))", gap: 12 }}>
               {contentStats.map((s) => (
-                <a key={s.label} href={s.href} style={{ display: "flex", alignItems: "center", gap: 12, padding: "12px 16px", borderRadius: 10, background: "#f8fafc", border: "1px solid #f1f5f9", textDecoration: "none", color: "inherit", transition: "all 0.15s" }}
-                   onMouseEnter={(e) => { e.currentTarget.style.background = s.color + "0a"; e.currentTarget.style.borderColor = s.color + "30"; }}
-                   onMouseLeave={(e) => { e.currentTarget.style.background = "#f8fafc"; e.currentTarget.style.borderColor = "#f1f5f9"; }}>
+                <a key={s.label} href={s.href} className="dd-stat-link" style={{ "--stat-hover-bg": s.color + "0a", "--stat-hover-border": s.color + "30", display: "flex", alignItems: "center", gap: 12, padding: "12px 16px", borderRadius: 10, background: "#f8fafc", border: "1px solid #f1f5f9", textDecoration: "none", color: "inherit" } as React.CSSProperties}>
                   <div style={{ width: 36, height: 36, borderRadius: 10, background: s.color + "15", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
                     <span style={{ fontSize: 20, fontWeight: 800, color: s.color }}>{s.value}</span>
                   </div>
@@ -412,9 +413,7 @@ export default async function AdminDashboard(): Promise<React.ReactElement> {
                 { href: "/admin/globals/company-settings", label: "Company Settings", color: "#64748b" },
                 { href: "/admin/globals/stats-numbers",    label: "Stats / Numbers",  color: "#14b8a6" },
               ]).map((g) => (
-                <a key={g.href} href={g.href} style={{ display: "flex", alignItems: "center", gap: 12, padding: "12px 16px", borderRadius: 10, background: "#f8fafc", border: "1px solid #f1f5f9", textDecoration: "none", color: "inherit" }}
-                   onMouseEnter={(e) => { e.currentTarget.style.background = g.color + "0a"; e.currentTarget.style.borderColor = g.color + "30"; }}
-                   onMouseLeave={(e) => { e.currentTarget.style.background = "#f8fafc"; e.currentTarget.style.borderColor = "#f1f5f9"; }}>
+                <a key={g.href} href={g.href} className="dd-stat-link" style={{ "--stat-hover-bg": g.color + "0a", "--stat-hover-border": g.color + "30", display: "flex", alignItems: "center", gap: 12, padding: "12px 16px", borderRadius: 10, background: "#f8fafc", border: "1px solid #f1f5f9", textDecoration: "none", color: "inherit" } as React.CSSProperties}>
                   <div style={{ width: 36, height: 36, borderRadius: 10, background: g.color + "15", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16 }}>⚙️</div>
                   <span style={{ fontSize: 13, fontWeight: 600, color: "#334155" }}>{g.label}</span>
                 </a>
