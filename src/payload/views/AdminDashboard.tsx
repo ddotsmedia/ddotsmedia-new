@@ -1,4 +1,5 @@
 /* eslint-disable */
+import React from "react";
 import { getPayload } from "payload";
 import configPromise from "@payload-config";
 
@@ -7,7 +8,7 @@ async function sf(payload: any, args: any) {
   try { return await payload.find(args); } catch { return zero; }
 }
 
-export default async function AdminDashboard() {
+export default async function AdminDashboard(): Promise<React.ReactElement> {
   try {
     const payload = await getPayload({ config: configPromise });
 
