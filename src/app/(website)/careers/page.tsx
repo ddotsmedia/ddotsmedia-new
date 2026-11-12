@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { getPayload } from "payload";
+import configPromise from "@payload-config";
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -10,65 +12,44 @@ export const metadata: Metadata = {
   description: "Open positions and career opportunities at Ddotsmedia Technologies LLC — UAE-based software and IT company.",
 };
 
-const openings = [
-  {
-    title: "Full Stack Developer",
-    department: "Engineering",
-    type: "Full-time",
-    location: "UAE (Remote-friendly)",
-    slug: "full-stack-developer",
-    department_slug: "engineering",
-  },
-  {
-    title: "Digital Marketing Specialist",
-    department: "Marketing",
-    type: "Full-time",
-    location: "UAE",
-    slug: "digital-marketing-specialist",
-    department_slug: "marketing",
-  },
-  {
-    title: "IT Support Engineer",
-    department: "IT Support",
-    type: "Full-time",
-    location: "UAE",
-    slug: "it-support-engineer",
-    department_slug: "it-support",
-  },
-];
+const TYPE_LABELS: Record<string, string> = {
+  "full-time": "Full-time",
+  "part-time": "Part-time",
+  "contract": "Contract",
+  "internship": "Internship",
+  "remote": "Remote",
+};
 
 const values = [
-  {
-    icon: TrendingUp,
-    title: "Grow Fast",
-    description: "We are a small team growing quickly — there is real scope to take on responsibility and move up.",
-  },
-  {
-    icon: Users,
-    title: "Collaborative Culture",
-    description: "No unnecessary hierarchy. Good ideas are welcome from anyone.",
-  },
-  {
-    icon: Heart,
-    title: "Meaningful Work",
-    description: "Every project we ship makes a real difference to a UAE business or its customers.",
-  },
-  {
-    icon: Briefcase,
-    title: "Stability",
-    description: "We work with long-term clients and have a healthy pipeline — this is not a venture-funded startup burning cash.",
-  },
+  { icon: TrendingUp, title: "Grow Fast", description: "We are a small team growing quickly — there is real scope to take on responsibility and move up." },
+  { icon: Users, title: "Collaborative Culture", description: "No unnecessary hierarchy. Good ideas are welcome from anyone." },
+  { icon: Heart, title: "Meaningful Work", description: "Every project we ship makes a real difference to a UAE business or its customers." },
+  { icon: Briefcase, title: "Stability", description: "We work with long-term clients and have a healthy pipeline — this is not a venture-funded startup burning cash." },
 ];
 
-export default function CareersPage() {
+export default async function CareersPage() {
+  let openings: any[] = [];
+
+  try {
+    const payload = await getPayload({ config: configPromise });
+    const result = await payload.find({
+      collection: "job-listings",
+      where: { status: { equals: "open" } },
+      sort: "-featured,createdAt",
+      limit: 50,
+      depth: 0,
+    });
+    openings = result.docs;
+  } catch (err) {
+    console.error("[careers] CMS fetch failed:", err);
+  }
+
   return (
     <>
       <section className="pt-24 pb-16 bg-teal-950 text-white">
         <div className="container">
           <Badge className="mb-4 bg-teal-600/20 text-teal-300 border-teal-600/30">Careers</Badge>
-          <h1 className="text-heading-1 font-bold text-white mb-5 max-w-3xl">
-            Work With Us
-          </h1>
+          <h1 className="text-heading-1 font-bold text-white mb-5 max-w-3xl">Work With Us</h1>
           <p className="text-white/70 text-xl max-w-xl leading-relaxed">
             We build technology that helps UAE businesses grow. If you are passionate about crafting software that actually works, we&apos;d like to hear from you.
           </p>
@@ -96,35 +77,56 @@ export default function CareersPage() {
 
           {/* Open positions */}
           <h2 className="text-heading-3 font-bold text-slate-900 mb-6">Open Positions</h2>
-          <div className="space-y-3 mb-10">
-            {openings.map((job) => (
-              <div
-                key={job.slug}
-                className="flex flex-col sm:flex-row sm:items-center gap-3 p-5 rounded-xl border border-slate-200 bg-white hover:border-teal-300 hover:shadow-card transition-all"
-              >
-                <div className="flex-1">
-                  <h3 className="font-semibold text-slate-900">{job.title}</h3>
-                  <div className="flex flex-wrap gap-3 mt-1">
-                    <span className="text-xs text-slate-500">{job.department}</span>
-                    <span className="text-slate-200">·</span>
-                    <span className="text-xs text-slate-500">{job.type}</span>
-                    <span className="text-slate-200">·</span>
-                    <span className="text-xs text-slate-500">
-                      <MapPin className="h-3 w-3 inline mr-0.5" />
-                      {job.location}
-                    </span>
+
+          {openings.length === 0 ? (
+            <div className="text-center py-10 border border-dashed border-slate-200 rounded-xl text-slate-400">
+              No open positions right now — check back soon or send a speculative application below.
+            </div>
+          ) : (
+            <div className="space-y-3 mb-10">
+              {openings.map((job) => (
+                <div
+                  key={job.slug}
+                  className="flex flex-col sm:flex-row sm:items-center gap-3 p-5 rounded-xl border border-slate-200 bg-white hover:border-teal-300 hover:shadow-card transition-all"
+                >
+                  <div className="flex-1">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <h3 className="font-semibold text-slate-900">{job.title}</h3>
+                      {job.featured && (
+                        <span className="text-[10px] font-semibold bg-teal-50 text-teal-700 border border-teal-200 rounded px-1.5 py-0.5">Featured</span>
+                      )}
+                    </div>
+                    <div className="flex flex-wrap gap-3 mt-1">
+                      {job.department && <span className="text-xs text-slate-500">{job.department}</span>}
+                      {job.department && <span className="text-slate-200">·</span>}
+                      <span className="text-xs text-slate-500">{TYPE_LABELS[job.type] ?? job.type}</span>
+                      {job.location && (
+                        <>
+                          <span className="text-slate-200">·</span>
+                          <span className="text-xs text-slate-500">
+                            <MapPin className="h-3 w-3 inline mr-0.5" />{job.location}
+                          </span>
+                        </>
+                      )}
+                      {job.salary && (
+                        <>
+                          <span className="text-slate-200">·</span>
+                          <span className="text-xs text-slate-500">{job.salary}</span>
+                        </>
+                      )}
+                    </div>
                   </div>
+                  <Button asChild variant="outline" size="sm">
+                    <a href={`#apply-${job.slug}`}>Apply Now</a>
+                  </Button>
                 </div>
-                <Button asChild variant="outline" size="sm">
-                  <a href={`#apply-${job.slug}`}>Apply Now</a>
-                </Button>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
-      {/* Application forms for each opening */}
+      {/* Application forms for open positions */}
       {openings.map((job) => (
         <section
           key={job.slug}
@@ -132,16 +134,17 @@ export default function CareersPage() {
           className="section bg-slate-50 border-t border-slate-100"
         >
           <div className="container max-w-2xl mx-auto">
-            <Badge className="mb-3 bg-teal-50 text-teal-700 border-teal-200">{job.department}</Badge>
+            {job.department && (
+              <Badge className="mb-3 bg-teal-50 text-teal-700 border-teal-200">{job.department}</Badge>
+            )}
             <h2 className="text-heading-3 font-bold text-slate-900 mb-2">Apply — {job.title}</h2>
             <p className="text-slate-500 text-sm mb-8 leading-relaxed">
               Send your application below. No cover letter is required but it helps us understand why this role interests you. CV can be shared as a link or emailed to{" "}
               <a href="mailto:careers@ddotsmedia.com" className="text-teal-700 hover:underline">
                 careers@ddotsmedia.com
-              </a>
-              .
+              </a>.
             </p>
-            <CareerApplyForm position={job.title} department={job.department_slug} />
+            <CareerApplyForm position={job.title} department={job.department ?? "general"} />
           </div>
         </section>
       ))}
@@ -167,8 +170,7 @@ export default function CareersPage() {
             Send your CV and a short note to{" "}
             <a href="mailto:careers@ddotsmedia.com" className="text-teal-300 hover:underline">
               careers@ddotsmedia.com
-            </a>
-            . We read every application.
+            </a>. We read every application.
           </p>
           <Button asChild variant="outline-white">
             <Link href="/about">Learn About Our Team <ArrowRight className="h-4 w-4" /></Link>
