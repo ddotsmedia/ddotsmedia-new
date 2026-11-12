@@ -6,7 +6,9 @@ export const Projects: CollectionConfig = {
     useAsTitle: "title",
     group: "Portfolio",
     defaultColumns: ["title", "category", "status", "featured", "updatedAt"],
-    description: "Add portfolio projects. Upload a screenshot preview and fill in the key details.",
+    description: "Manage your portfolio projects — add screenshots, tech stack, live URLs and case studies.",
+    listSearchableFields: ["title", "summary", "liveUrl"],
+    pagination: { defaultLimit: 20 },
   },
   access: {
     read: () => true,
@@ -15,84 +17,365 @@ export const Projects: CollectionConfig = {
     delete: ({ req }) => req.user?.role === "admin",
   },
   fields: [
-    { name: "title", type: "text", required: true },
-    { name: "slug", type: "text", required: true, unique: true, admin: { description: "URL slug — lowercase, hyphens only (e.g. ddotsmedia-jobs)" } },
+    // ── SIDEBAR ──────────────────────────────────────────────────────────────
     {
       name: "previewImage",
       type: "upload",
       relationTo: "media",
-      required: false,
-      label: "Preview Screenshot",
+      label: "Cover Screenshot",
       admin: {
-        description: "Screenshot shown on the portfolio card. Best size: 800×500 px.",
+        description: "Main image shown on portfolio cards. Recommended: 1200×750 px (16:10 ratio).",
         position: "sidebar",
       },
-    },
-    {
-      name: "category",
-      type: "select",
-      options: [
-        { label: "Web Application", value: "web-application" },
-        { label: "Mobile App", value: "mobile-app" },
-        { label: "E-commerce", value: "ecommerce" },
-        { label: "Job Portal", value: "job-portal" },
-        { label: "Healthcare", value: "healthcare" },
-        { label: "Education", value: "education" },
-        { label: "Community Platform", value: "community" },
-        { label: "Corporate Website", value: "corporate-website" },
-        { label: "Internal Product", value: "internal-product" },
-        { label: "SaaS Platform", value: "saas" },
-        { label: "WhatsApp CRM", value: "whatsapp-crm" },
-        { label: "EdTech", value: "edtech" },
-      ],
     },
     {
       name: "status",
       type: "select",
       required: true,
       defaultValue: "live",
+      admin: { position: "sidebar" },
       options: [
-        { label: "Live", value: "live" },
-        { label: "Completed", value: "completed" },
-        { label: "In Progress", value: "in-progress" },
-        { label: "Internal", value: "internal" },
-        { label: "Prototype", value: "prototype" },
-      ],
-    },
-    { name: "featured", type: "checkbox", defaultValue: false, label: "Show on portfolio page" },
-    { name: "summary", type: "textarea", required: true, maxLength: 300, label: "Short Description (shown on card)" },
-    {
-      name: "highlights",
-      type: "array",
-      label: "Key Highlights (up to 4 bullets shown on card)",
-      maxRows: 4,
-      fields: [{ name: "text", type: "text", label: "Highlight", required: true }],
-    },
-    {
-      name: "technologies",
-      type: "array",
-      label: "Tech Stack",
-      fields: [{ name: "name", type: "text", required: true }],
-    },
-    { name: "liveUrl", type: "text", label: "Live URL" },
-    { name: "description", type: "richText", label: "Full Case Study (optional)" },
-    {
-      name: "gallery",
-      type: "array",
-      label: "Extra Screenshots (optional)",
-      fields: [
-        { name: "image", type: "upload", relationTo: "media" },
-        { name: "caption", type: "text" },
+        { label: "🟢 Live",         value: "live" },
+        { label: "✅ Completed",     value: "completed" },
+        { label: "🔧 In Progress",   value: "in-progress" },
+        { label: "🔒 Internal",      value: "internal" },
+        { label: "🧪 Prototype",     value: "prototype" },
+        { label: "📦 Archived",      value: "archived" },
       ],
     },
     {
-      name: "seo",
-      type: "group",
-      label: "SEO (optional)",
-      admin: { description: "Leave blank to auto-generate from title + summary." },
-      fields: [
-        { name: "title", type: "text" },
-        { name: "description", type: "textarea" },
+      name: "featured",
+      type: "checkbox",
+      defaultValue: false,
+      label: "⭐ Feature on portfolio page",
+      admin: {
+        position: "sidebar",
+        description: "Pinned at the top of your public portfolio.",
+      },
+    },
+    {
+      name: "category",
+      type: "select",
+      admin: { position: "sidebar", description: "Used for filtering on the portfolio page." },
+      options: [
+        { label: "🌐 Web Application",    value: "web-application" },
+        { label: "📱 Mobile App",         value: "mobile-app" },
+        { label: "🛒 E-commerce",         value: "ecommerce" },
+        { label: "💼 Job Portal",         value: "job-portal" },
+        { label: "🏥 Healthcare",         value: "healthcare" },
+        { label: "🎓 Education / EdTech", value: "education" },
+        { label: "👥 Community Platform", value: "community" },
+        { label: "🏢 Corporate Website",  value: "corporate-website" },
+        { label: "⚙️ Internal Product",   value: "internal-product" },
+        { label: "☁️ SaaS Platform",      value: "saas" },
+        { label: "💬 WhatsApp CRM",       value: "whatsapp-crm" },
+        { label: "📊 Dashboard / Analytics", value: "dashboard" },
+        { label: "🔗 API / Backend",      value: "api-backend" },
+      ],
+    },
+
+    // ── TABS ─────────────────────────────────────────────────────────────────
+    {
+      type: "tabs",
+      tabs: [
+
+        // ── TAB 1: Basics ────────────────────────────────────────────────────
+        {
+          label: "📋 Basics",
+          description: "Project title, URL slug, one-line summary and live link.",
+          fields: [
+            {
+              type: "row",
+              fields: [
+                {
+                  name: "title",
+                  type: "text",
+                  required: true,
+                  label: "Project Title",
+                  admin: {
+                    description: "The name shown on cards and in the page title.",
+                    width: "60%",
+                    placeholder: "e.g. Ddotsmedia Jobs Portal",
+                  },
+                },
+                {
+                  name: "slug",
+                  type: "text",
+                  required: true,
+                  unique: true,
+                  label: "URL Slug",
+                  admin: {
+                    description: "Lowercase, hyphens only. Auto-use from title if unsure.",
+                    width: "40%",
+                    placeholder: "e.g. ddotsmedia-jobs",
+                  },
+                },
+              ],
+            },
+            {
+              name: "summary",
+              type: "textarea",
+              required: true,
+              maxLength: 300,
+              label: "Short Description",
+              admin: {
+                description: "1–3 sentences shown on the portfolio card. Max 300 characters.",
+                rows: 3,
+                placeholder: "What does this project do? Who is it for? What problem does it solve?",
+              },
+            },
+            {
+              type: "row",
+              fields: [
+                {
+                  name: "liveUrl",
+                  type: "text",
+                  label: "🌐 Live URL",
+                  admin: {
+                    description: "Full URL including https://",
+                    width: "60%",
+                    placeholder: "https://ddotsmediajobs.com",
+                  },
+                },
+                {
+                  name: "githubUrl",
+                  type: "text",
+                  label: "GitHub Repository",
+                  admin: {
+                    description: "Public or private repo link (optional).",
+                    width: "40%",
+                    placeholder: "https://github.com/ddotsmedia/...",
+                  },
+                },
+              ],
+            },
+            {
+              type: "row",
+              fields: [
+                {
+                  name: "clientName",
+                  type: "text",
+                  label: "Client / Owner",
+                  admin: {
+                    description: "Who this was built for (or 'Ddotsmedia' for internal).",
+                    width: "50%",
+                    placeholder: "e.g. Ddotsmedia Technologies LLC",
+                  },
+                },
+                {
+                  name: "completedYear",
+                  type: "number",
+                  label: "Year Completed",
+                  min: 2015,
+                  max: 2030,
+                  admin: {
+                    description: "Year the project launched or was completed.",
+                    width: "25%",
+                    placeholder: "2024",
+                  },
+                },
+                {
+                  name: "durationMonths",
+                  type: "number",
+                  label: "Duration (months)",
+                  min: 1,
+                  admin: {
+                    description: "How long it took to build.",
+                    width: "25%",
+                    placeholder: "3",
+                  },
+                },
+              ],
+            },
+          ],
+        },
+
+        // ── TAB 2: Tech & Highlights ─────────────────────────────────────────
+        {
+          label: "⚙️ Tech & Highlights",
+          description: "Tech stack used and key selling points shown on the portfolio card.",
+          fields: [
+            {
+              name: "highlights",
+              type: "array",
+              label: "Key Highlights",
+              maxRows: 6,
+              admin: {
+                description: "Up to 6 bullet points shown on the portfolio card. Lead with impact (e.g. '10,000 active users', 'Reduced cost by 40%').",
+                components: {},
+              },
+              fields: [
+                {
+                  name: "text",
+                  type: "text",
+                  required: true,
+                  label: "Highlight",
+                  admin: { placeholder: "e.g. 10,000+ registered job seekers" },
+                },
+              ],
+            },
+            {
+              name: "technologies",
+              type: "array",
+              label: "Tech Stack",
+              admin: {
+                description: "List every major technology, framework, or platform used.",
+              },
+              fields: [
+                {
+                  type: "row",
+                  fields: [
+                    {
+                      name: "name",
+                      type: "text",
+                      required: true,
+                      label: "Technology",
+                      admin: { width: "60%", placeholder: "e.g. Next.js, PostgreSQL, Docker" },
+                    },
+                    {
+                      name: "role",
+                      type: "select",
+                      label: "Role",
+                      admin: { width: "40%" },
+                      options: [
+                        { label: "Frontend",    value: "frontend" },
+                        { label: "Backend",     value: "backend" },
+                        { label: "Database",    value: "database" },
+                        { label: "DevOps / CI", value: "devops" },
+                        { label: "Mobile",      value: "mobile" },
+                        { label: "AI / ML",     value: "ai" },
+                        { label: "CMS",         value: "cms" },
+                        { label: "Other",       value: "other" },
+                      ],
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              name: "teamSize",
+              type: "number",
+              label: "Team Size",
+              min: 1,
+              admin: {
+                description: "How many people worked on this project.",
+                placeholder: "1",
+              },
+            },
+          ],
+        },
+
+        // ── TAB 3: Case Study ────────────────────────────────────────────────
+        {
+          label: "📝 Case Study",
+          description: "Full write-up — problem, solution, results. Shown on the project detail page.",
+          fields: [
+            {
+              name: "problemStatement",
+              type: "textarea",
+              label: "🔍 Problem",
+              admin: {
+                description: "What challenge or pain point did this project solve?",
+                rows: 3,
+                placeholder: "Describe the problem you were hired / motivated to solve...",
+              },
+            },
+            {
+              name: "solution",
+              type: "textarea",
+              label: "💡 Solution",
+              admin: {
+                description: "How did you approach and solve it?",
+                rows: 3,
+                placeholder: "Describe the approach, architecture decisions, key features...",
+              },
+            },
+            {
+              name: "results",
+              type: "textarea",
+              label: "📈 Results & Impact",
+              admin: {
+                description: "Measurable outcomes — users, revenue, time saved, performance gains.",
+                rows: 3,
+                placeholder: "e.g. Grew to 50,000 users in 3 months, reduced load time by 60%...",
+              },
+            },
+            {
+              name: "description",
+              type: "richText",
+              label: "Full Case Study (Rich Text)",
+              admin: {
+                description: "Optional detailed write-up with headings, images and formatting.",
+              },
+            },
+          ],
+        },
+
+        // ── TAB 4: Gallery ───────────────────────────────────────────────────
+        {
+          label: "🖼️ Gallery",
+          description: "Additional screenshots shown in the project detail slideshow.",
+          fields: [
+            {
+              name: "gallery",
+              type: "array",
+              label: "Screenshots",
+              admin: {
+                description: "Add up to 10 extra screenshots. Best size: 1200×750 px.",
+              },
+              maxRows: 10,
+              fields: [
+                { name: "image",   type: "upload", relationTo: "media", required: true, label: "Screenshot" },
+                { name: "caption", type: "text",   label: "Caption", admin: { placeholder: "Brief description of what this screenshot shows" } },
+              ],
+            },
+          ],
+        },
+
+        // ── TAB 5: SEO ───────────────────────────────────────────────────────
+        {
+          label: "🔍 SEO",
+          description: "Search engine and social sharing metadata. Leave blank to auto-generate.",
+          fields: [
+            {
+              name: "seo",
+              type: "group",
+              label: "SEO Meta",
+              admin: { description: "Leave blank — these are auto-generated from title + summary if empty." },
+              fields: [
+                {
+                  name: "title",
+                  type: "text",
+                  label: "Meta Title",
+                  admin: {
+                    description: "Ideal length: 50–60 characters.",
+                    placeholder: "Leave blank to use project title",
+                  },
+                },
+                {
+                  name: "description",
+                  type: "textarea",
+                  label: "Meta Description",
+                  admin: {
+                    description: "Ideal length: 150–160 characters.",
+                    rows: 2,
+                    placeholder: "Leave blank to use short description",
+                  },
+                },
+                {
+                  name: "ogImage",
+                  type: "upload",
+                  relationTo: "media",
+                  label: "Social Share Image",
+                  admin: {
+                    description: "Shown when shared on LinkedIn, Twitter etc. Recommended: 1200×630 px. Defaults to cover screenshot.",
+                  },
+                },
+              ],
+            },
+          ],
+        },
+
       ],
     },
   ],

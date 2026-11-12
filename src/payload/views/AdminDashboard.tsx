@@ -519,18 +519,28 @@ export default async function AdminDashboard(): Promise<React.ReactElement> {
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(280px,1fr))", gap: 10 }}>
                 {projectsList.docs.map((proj: any) => {
                   const statusColors: Record<string, { bg: string; color: string }> = {
-                    published:   { bg: "#ecfdf5", color: "#059669" },
-                    draft:       { bg: "#f8fafc", color: "#64748b" },
-                    archived:    { bg: "#fef3c7", color: "#92400e" },
+                    live:         { bg: "#ecfdf5", color: "#059669" },
+                    completed:    { bg: "#eff6ff", color: "#2563eb" },
+                    "in-progress":{ bg: "#fff7ed", color: "#c2410c" },
+                    internal:     { bg: "#f5f3ff", color: "#7c3aed" },
+                    prototype:    { bg: "#fef9c3", color: "#854d0e" },
+                    archived:     { bg: "#f8fafc", color: "#64748b" },
                   };
                   const sc = statusColors[proj.status ?? "draft"] ?? statusColors.draft;
                   const catLabels: Record<string, string> = {
-                    "corporate-website": "Corporate",
-                    "ecommerce": "E-Commerce",
-                    "web-app": "Web App",
-                    "mobile-app": "Mobile",
-                    "landing-page": "Landing Page",
-                    "portal": "Portal",
+                    "web-application":  "Web App",
+                    "mobile-app":       "Mobile",
+                    "ecommerce":        "E-Commerce",
+                    "job-portal":       "Job Portal",
+                    "healthcare":       "Healthcare",
+                    "education":        "EdTech",
+                    "community":        "Community",
+                    "corporate-website":"Corporate",
+                    "internal-product": "Internal",
+                    "saas":             "SaaS",
+                    "whatsapp-crm":     "WA CRM",
+                    "dashboard":        "Dashboard",
+                    "api-backend":      "API/Backend",
                   };
                   return (
                     <div key={proj.id} style={{ border: "1px solid #f1f5f9", borderRadius: 12, padding: "14px 16px", background: "#fafafa", position: "relative" as const }}>
