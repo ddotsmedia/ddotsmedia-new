@@ -425,74 +425,83 @@ export default async function AdminDashboard(): Promise<React.ReactElement> {
             </div>
           </div>
 
-          {/* ── FULL COLLECTIONS NAVIGATOR ── */}
-          {([
-            {
-              label: "CRM & Leads", color: "#6366f1", icon: "⚡",
-              items: [
-                { href: "/admin/collections/leads",                  label: "Leads",                count: totalLeads },
-                { href: "/admin/collections/career-applications",    label: "Career Applications",  count: applications.totalDocs },
-                { href: "/admin/collections/contact-submissions",    label: "Contact Submissions",  count: contacts.totalDocs },
-                { href: "/admin/collections/newsletter-subscribers", label: "Newsletter",           count: subscribers.totalDocs },
-              ],
-            },
-            {
-              label: "Content", color: "#0ea5e9", icon: "✍️",
-              items: [
-                { href: "/admin/collections/posts",           label: "Blog Posts",      count: posts.totalDocs },
-                { href: "/admin/collections/services",        label: "Services",        count: services.totalDocs },
-                { href: "/admin/collections/testimonials",    label: "Testimonials",    count: testimonials.totalDocs },
-                { href: "/admin/collections/blog-categories", label: "Blog Categories", count: null },
-                { href: "/admin/collections/faq-items",       label: "FAQ Items",       count: null },
-              ],
-            },
-            {
-              label: "Portfolio & People", color: "#10b981", icon: "🗂️",
-              items: [
-                { href: "/admin/collections/projects",     label: "Projects",     count: projects.totalDocs },
-                { href: "/admin/collections/team-members", label: "Team Members", count: null },
-                { href: "/admin/collections/clients",      label: "Clients",      count: clients.totalDocs },
-                { href: "/admin/collections/media",        label: "Media",        count: null },
-              ],
-            },
-            {
-              label: "Business", color: "#f59e0b", icon: "💼",
-              items: [
-                { href: "/admin/collections/job-listings",  label: "Job Listings",  count: jobListings.totalDocs },
-                { href: "/admin/collections/industries",    label: "Industries",    count: null },
-                { href: "/admin/collections/pricing-tiers", label: "Pricing Tiers", count: null },
-                { href: "/admin/collections/awards",        label: "Awards",        count: null },
-                { href: "/admin/collections/partners",      label: "Partners",      count: null },
-              ],
-            },
-            {
-              label: "Settings & Globals", color: "#64748b", icon: "⚙️",
-              items: [
-                { href: "/admin/globals/site-settings",    label: "Site Settings",    count: null },
-                { href: "/admin/globals/company-settings", label: "Company Settings", count: null },
-                { href: "/admin/globals/stats-numbers",    label: "Stats & Numbers",  count: null },
-                { href: "/admin/collections/users",        label: "Users",            count: null },
-              ],
-            },
-          ] as const).map((section) => (
-            <div key={section.label} style={{ background: "#fff", borderRadius: 16, padding: "18px 22px", boxShadow: "0 1px 3px rgba(0,0,0,0.06)", border: "1px solid #f1f5f9", marginBottom: 12 }}>
-              <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 12, paddingBottom: 10, borderBottom: "1px solid #f1f5f9" }}>
-                <span style={{ width: 26, height: 26, borderRadius: 7, background: section.color + "15", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 13 }}>{section.icon}</span>
-                <h3 style={{ margin: 0, fontSize: 11, fontWeight: 800, color: "#64748b", textTransform: "uppercase" as const, letterSpacing: "0.8px" }}>{section.label}</h3>
-              </div>
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(150px,1fr))", gap: 7 }}>
-                {section.items.map((item) => (
-                  <a key={item.href} href={item.href} className="dd-stat-link"
-                     style={{ "--stat-hover-bg": section.color + "0d", "--stat-hover-border": section.color + "40", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, padding: "9px 13px", borderRadius: 9, background: "#f8fafc", border: "1px solid #f1f5f9", textDecoration: "none" } as React.CSSProperties}>
-                    <span style={{ fontSize: 12, fontWeight: 600, color: "#334155" }}>{item.label}</span>
-                    {item.count !== null && (
-                      <span style={{ fontSize: 11, fontWeight: 700, color: section.color, background: section.color + "12", borderRadius: 20, padding: "2px 7px", minWidth: 22, textAlign: "center" as const }}>{item.count}</span>
-                    )}
-                  </a>
+          {/* ── COLLECTIONS NAVIGATOR (compact 2-col grid) ── */}
+          {(() => {
+            const sections = [
+              {
+                label: "CRM & Leads", color: "#6366f1", icon: "⚡",
+                items: [
+                  { href: "/admin/collections/leads",                  label: "Leads",               count: totalLeads },
+                  { href: "/admin/collections/career-applications",    label: "Career Applications", count: applications.totalDocs },
+                  { href: "/admin/collections/contact-submissions",    label: "Contact Submissions", count: contacts.totalDocs },
+                  { href: "/admin/collections/newsletter-subscribers", label: "Newsletter",          count: subscribers.totalDocs },
+                ],
+              },
+              {
+                label: "Content", color: "#0ea5e9", icon: "✍️",
+                items: [
+                  { href: "/admin/collections/posts",           label: "Blog Posts",      count: posts.totalDocs },
+                  { href: "/admin/collections/services",        label: "Services",        count: services.totalDocs },
+                  { href: "/admin/collections/testimonials",    label: "Testimonials",    count: testimonials.totalDocs },
+                  { href: "/admin/collections/blog-categories", label: "Blog Categories", count: null },
+                  { href: "/admin/collections/faq-items",       label: "FAQ Items",       count: null },
+                ],
+              },
+              {
+                label: "Portfolio & People", color: "#10b981", icon: "🗂️",
+                items: [
+                  { href: "/admin/collections/projects",     label: "Projects",     count: projects.totalDocs },
+                  { href: "/admin/collections/team-members", label: "Team Members", count: null },
+                  { href: "/admin/collections/clients",      label: "Clients",      count: clients.totalDocs },
+                  { href: "/admin/collections/media",        label: "Media",        count: null },
+                ],
+              },
+              {
+                label: "Business", color: "#f59e0b", icon: "💼",
+                items: [
+                  { href: "/admin/collections/job-listings",  label: "Job Listings",  count: jobListings.totalDocs },
+                  { href: "/admin/collections/industries",    label: "Industries",    count: null },
+                  { href: "/admin/collections/pricing-tiers", label: "Pricing Tiers", count: null },
+                  { href: "/admin/collections/awards",        label: "Awards",        count: null },
+                  { href: "/admin/collections/partners",      label: "Partners",      count: null },
+                ],
+              },
+              {
+                label: "Settings & Globals", color: "#64748b", icon: "⚙️",
+                items: [
+                  { href: "/admin/globals/site-settings",    label: "Site Settings",    count: null },
+                  { href: "/admin/globals/company-settings", label: "Company Settings", count: null },
+                  { href: "/admin/globals/stats-numbers",    label: "Stats & Numbers",  count: null },
+                  { href: "/admin/collections/users",        label: "Users",            count: null },
+                ],
+              },
+            ];
+            return (
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginBottom: 12 }}>
+                {sections.map((section) => (
+                  <div key={section.label} style={{ background: "#fff", borderRadius: 12, padding: "14px 16px", boxShadow: "0 1px 3px rgba(0,0,0,0.05)", border: "1px solid #f1f5f9" }}>
+                    {/* Section header */}
+                    <div style={{ display: "flex", alignItems: "center", gap: 7, marginBottom: 10, paddingBottom: 8, borderBottom: `2px solid ${section.color}18` }}>
+                      <span style={{ width: 22, height: 22, borderRadius: 6, background: section.color + "18", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, flexShrink: 0 }}>{section.icon}</span>
+                      <span style={{ fontSize: 10, fontWeight: 800, color: section.color, textTransform: "uppercase" as const, letterSpacing: "0.8px" }}>{section.label}</span>
+                    </div>
+                    {/* Items — 2 per row */}
+                    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 5 }}>
+                      {section.items.map((item) => (
+                        <a key={item.href} href={item.href} className="dd-stat-link"
+                           style={{ "--stat-hover-bg": section.color + "0d", "--stat-hover-border": section.color + "50", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 4, padding: "7px 10px", borderRadius: 7, background: "#f8fafc", border: "1px solid #f1f5f9", textDecoration: "none" } as React.CSSProperties}>
+                          <span style={{ fontSize: 11.5, fontWeight: 600, color: "#334155", whiteSpace: "nowrap" as const, overflow: "hidden", textOverflow: "ellipsis" }}>{item.label}</span>
+                          {item.count !== null && (
+                            <span style={{ fontSize: 10, fontWeight: 700, color: section.color, background: section.color + "12", borderRadius: 20, padding: "1px 6px", flexShrink: 0 }}>{item.count}</span>
+                          )}
+                        </a>
+                      ))}
+                    </div>
+                  </div>
                 ))}
               </div>
-            </div>
-          ))}
+            );
+          })()}
 
           {/* ── PROJECTS MANAGER ── */}
           <div style={{ background: "#fff", borderRadius: 16, padding: "22px 24px", boxShadow: "0 1px 3px rgba(0,0,0,0.06)", border: "1px solid #f1f5f9", marginBottom: 12 }}>
