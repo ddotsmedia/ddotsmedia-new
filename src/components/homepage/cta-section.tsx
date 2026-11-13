@@ -33,7 +33,7 @@ export function CtaSection() {
           </h2>
 
           <p style={{ fontSize: 17, color: "rgba(255,255,255,0.55)", lineHeight: 1.75, marginBottom: 44, maxWidth: "50ch", margin: "0 auto 44px" }}>
-            Tell us about your project and we'll discuss the right approach. No jargon, no sales pressure—just an honest conversation about what technology can do for your business.
+            Tell us about your project and we&apos;ll discuss the right approach. No jargon, no sales pressure—just an honest conversation about what technology can do for your business.
           </p>
 
           <div style={{ display: "flex", flexWrap: "wrap" as const, justifyContent: "center", gap: 14 }}>

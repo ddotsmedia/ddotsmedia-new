@@ -24,7 +24,7 @@ export async function register() {
       );
 
       const { pushSchema } = await import("drizzle-kit/api");
-      const { apply, hasDataLoss, warnings, statementsToExecute } =
+      const { apply, warnings, statementsToExecute } =
         await pushSchema(db.schema, db.drizzle);
 
       if (warnings.length) {

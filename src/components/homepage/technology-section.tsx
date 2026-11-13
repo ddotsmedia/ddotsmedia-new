@@ -52,7 +52,7 @@ export function TechnologySection() {
             </h2>
           </div>
           <p style={{ color: "rgba(255,255,255,0.45)", fontSize: 16, lineHeight: 1.75 }}>
-            We select stable, proven technologies appropriate for your project's scale and longevity—not the newest framework for its own sake.
+            We select stable, proven technologies appropriate for your project&apos;s scale and longevity—not the newest framework for its own sake.
           </p>
         </div>
 

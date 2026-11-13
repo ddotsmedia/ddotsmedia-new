@@ -1,6 +1,5 @@
 import React from "react";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
 import { ArrowRight, ChevronRight, CheckCircle2, Zap, Shield } from "lucide-react";
 
 export function Hero() {
