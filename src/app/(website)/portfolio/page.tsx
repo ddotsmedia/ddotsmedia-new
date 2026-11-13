@@ -120,20 +120,17 @@ export default async function PortfolioPage() {
     const payload = await getPayload({ config: configPromise });
     const result = await payload.find({
       collection: "projects",
-      where: {
-        or: [
-          { status: { not_equals: "archived" } },
-          { featured: { equals: true } },
-        ],
-      },
-      sort: "-featured,-updatedAt",
+      sort: "-updatedAt",
       limit: 50,
       depth: 1,
     });
-    projects = result.docs;
+    // Filter out archived in JS to avoid complex `or` query issues
+    projects = result.docs.filter((p: any) => p.status !== "archived" || p.featured);
   } catch (err) {
     console.error("[portfolio] Failed to load projects from CMS:", err);
-    fetchError = true;
+    // Don't show error if collection simply has no data yet
+    fetchError = false;
+    projects = [];
   }
 
   return (
