@@ -53,8 +53,9 @@ export default async function AdminDashboard(): Promise<React.ReactElement> {
       leadsAll, leadsNew, leadsContacted, leadsQualified,
       leadsProposal, leadsWon, leadsLost,
       applications, testimonials, posts, projects,
+      projectsList,
       contacts, subscribers, clients, jobListings, services,
-      recentLeads, recentContacts, recentApps, projectsList,
+      recentLeads, recentContacts, recentApps,
       // trend data
       leadsThisMonth, leadsLastMonth,
       contactsThisWeek, contactsLastWeek,
