@@ -2,7 +2,7 @@
 import React from "react";
 import { getPayload } from "payload";
 import configPromise from "@payload-config";
-import { LiveRefresh } from "./AdminDashboardClient";
+import { LiveRefresh, ProjectsCarousel } from "./AdminDashboardClient";
 
 const zero = { totalDocs: 0, docs: [] as any[] };
 async function sf(payload: any, args: any) {
@@ -521,67 +521,19 @@ export default async function AdminDashboard(): Promise<React.ReactElement> {
                 <div style={{ fontSize: 14, fontWeight: 600, marginBottom: 6 }}>No projects yet</div>
                 <a href="/admin/collections/projects/create" style={{ color: "#10b981", fontWeight: 700, textDecoration: "none" }}>+ Add your first project →</a>
               </div>
-            ) : (() => {
-              const statusColors: Record<string, { bg: string; color: string }> = {
-                live:          { bg: "#ecfdf5", color: "#059669" },
-                completed:     { bg: "#eff6ff", color: "#2563eb" },
-                "in-progress": { bg: "#fff7ed", color: "#c2410c" },
-                internal:      { bg: "#f5f3ff", color: "#7c3aed" },
-                prototype:     { bg: "#fef9c3", color: "#854d0e" },
-                archived:      { bg: "#f8fafc", color: "#64748b" },
-              };
-              const catLabels: Record<string, string> = {
-                "web-application":  "Web App", "mobile-app": "Mobile",
-                "ecommerce": "E-Commerce", "job-portal": "Job Portal",
-                "healthcare": "Healthcare", "education": "EdTech",
-                "community": "Community", "corporate-website": "Corporate",
-                "internal-product": "Internal", "saas": "SaaS",
-                "whatsapp-crm": "WA CRM", "dashboard": "Dashboard", "api-backend": "API",
-              };
-              return (
-                <div style={{ borderRadius: 10, overflow: "hidden", border: "1px solid #f1f5f9" }}>
-                  {/* Table header */}
-                  <div style={{ display: "grid", gridTemplateColumns: "1fr 90px 90px 180px 90px", gap: 0, background: "#f8fafc", padding: "7px 14px", borderBottom: "1px solid #f1f5f9" }}>
-                    {["Project", "Status", "Category", "Live URL", "Actions"].map(h => (
-                      <div key={h} style={{ fontSize: 10, fontWeight: 700, color: "#94a3b8", textTransform: "uppercase" as const, letterSpacing: 0.5 }}>{h}</div>
-                    ))}
-                  </div>
-                  {projectsList.docs.map((proj: any, i: number) => {
-                    const sc = statusColors[proj.status ?? "archived"] ?? statusColors.archived;
-                    return (
-                      <div key={proj.id} className="dd-row-link"
-                           style={{ display: "grid", gridTemplateColumns: "1fr 90px 90px 180px 90px", gap: 0, padding: "9px 14px", borderBottom: i < projectsList.docs.length - 1 ? "1px solid #f8fafc" : "none", alignItems: "center", background: "#fff" }}>
-                        {/* Title */}
-                        <div style={{ display: "flex", alignItems: "center", gap: 8, minWidth: 0 }}>
-                          <span style={{ fontSize: 14, flexShrink: 0 }}>{proj.projectEmoji || "🗂️"}</span>
-                          <div style={{ minWidth: 0 }}>
-                            <div style={{ fontSize: 13, fontWeight: 600, color: "#0f172a", whiteSpace: "nowrap" as const, overflow: "hidden", textOverflow: "ellipsis" }}>{proj.title}</div>
-                            {proj.featured && <span style={{ fontSize: 9, color: "#854d0e", fontWeight: 700 }}>⭐ Featured</span>}
-                          </div>
-                        </div>
-                        {/* Status */}
-                        <span style={{ fontSize: 10, fontWeight: 700, background: sc.bg, color: sc.color, borderRadius: 20, padding: "3px 8px", display: "inline-block", width: "fit-content" }}>{proj.status ?? "draft"}</span>
-                        {/* Category */}
-                        <span style={{ fontSize: 11, color: "#64748b", fontWeight: 500 }}>{catLabels[proj.category ?? ""] ?? proj.category ?? "—"}</span>
-                        {/* URL */}
-                        {proj.liveUrl ? (
-                          <a href={proj.liveUrl} target="_blank" rel="noopener noreferrer" style={{ fontSize: 11, color: "#0ea5e9", textDecoration: "none", fontWeight: 500, whiteSpace: "nowrap" as const, overflow: "hidden", textOverflow: "ellipsis", display: "block" }}>
-                            🔗 {proj.liveUrl.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}
-                          </a>
-                        ) : <span style={{ fontSize: 11, color: "#cbd5e1" }}>—</span>}
-                        {/* Actions */}
-                        <div style={{ display: "flex", gap: 5 }}>
-                          <a href={`/admin/collections/projects/${proj.id}`} style={{ fontSize: 11, fontWeight: 600, color: "#2563eb", background: "#eff6ff", borderRadius: 6, padding: "4px 9px", textDecoration: "none" }}>Edit</a>
-                          {proj.liveUrl && (
-                            <a href={proj.liveUrl} target="_blank" rel="noopener noreferrer" style={{ fontSize: 11, fontWeight: 600, color: "#16a34a", background: "#f0fdf4", borderRadius: 6, padding: "4px 9px", textDecoration: "none" }}>Live</a>
-                          )}
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              );
-            })()}
+            ) : (
+              <ProjectsCarousel projects={projectsList.docs.map((p: any) => ({
+                id: String(p.id),
+                title: p.title,
+                projectEmoji: p.projectEmoji,
+                status: p.status,
+                category: p.category,
+                liveUrl: p.liveUrl,
+                summary: p.summary,
+                featured: p.featured,
+                accentColor: p.accentColor,
+              }))} />
+            )}
           </div>
 
         </div>
