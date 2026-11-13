@@ -223,38 +223,33 @@ export default async function AdminDashboard(): Promise<React.ReactElement> {
 
       <div className="dd-dash" style={{ fontFamily: "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Inter',sans-serif", maxWidth: 1280, margin: "0 auto", padding: "0 0 56px", color: "#0f172a" }}>
 
-        {/* ── HERO BANNER ── */}
-        <div style={{ background: "linear-gradient(135deg,#0f172a 0%,#1e293b 45%,#0c4a6e 100%)", borderRadius: "0 0 24px 24px", padding: "28px 36px 32px", marginBottom: 24, position: "relative" as const, overflow: "hidden" }}>
-          <div style={{ position: "absolute" as const, top: -80, right: -80, width: 280, height: 280, borderRadius: "50%", background: "rgba(99,102,241,0.08)", pointerEvents: "none" }} />
-          <div style={{ position: "absolute" as const, bottom: -40, right: 160, width: 160, height: 160, borderRadius: "50%", background: "rgba(14,165,233,0.06)", pointerEvents: "none" }} />
-
-          <div style={{ position: "relative" as const, display: "flex", alignItems: "flex-start", justifyContent: "space-between", flexWrap: "wrap" as const, gap: 20 }}>
-            <div>
-              <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 8 }}>
-                <div style={{ width: 36, height: 36, borderRadius: 10, background: "linear-gradient(135deg,#6366f1,#8b5cf6)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 18 }}>📊</div>
-                <div>
-                  <p style={{ fontSize: 12, color: "#94a3b8", margin: 0, fontWeight: 500 }}>{greeting} · {dateStr}</p>
-                </div>
+        {/* ── HERO BANNER (compact) ── */}
+        <div style={{ background: "linear-gradient(135deg,#0f172a 0%,#1e293b 45%,#0c4a6e 100%)", borderRadius: "0 0 20px 20px", padding: "16px 24px 18px", marginBottom: 16, position: "relative" as const, overflow: "hidden" }}>
+          <div style={{ position: "absolute" as const, top: -60, right: -60, width: 200, height: 200, borderRadius: "50%", background: "rgba(99,102,241,0.07)", pointerEvents: "none" }} />
+          <div style={{ position: "relative" as const, display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" as const, gap: 12 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+              <div style={{ width: 32, height: 32, borderRadius: 9, background: "linear-gradient(135deg,#6366f1,#8b5cf6)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16, flexShrink: 0 }}>📊</div>
+              <div>
+                <h1 style={{ fontSize: 18, fontWeight: 800, color: "#f8fafc", margin: 0, letterSpacing: -0.3 }}>Ddotsmedia CMS</h1>
+                <p style={{ fontSize: 11, color: "#64748b", margin: 0 }}>{greeting} · {dateStr}</p>
               </div>
-              <h1 style={{ fontSize: 26, fontWeight: 800, color: "#f8fafc", margin: "0 0 10px", letterSpacing: -0.5 }}>Ddotsmedia Analytics</h1>
-              <LiveRefresh />
+              <div style={{ marginLeft: 8 }}><LiveRefresh /></div>
             </div>
-
-            {/* Hero KPI chips */}
-            <div style={{ display: "flex", gap: 10, flexWrap: "wrap" as const }}>
+            {/* Hero KPI chips — compact inline */}
+            <div style={{ display: "flex", gap: 7, flexWrap: "wrap" as const }}>
               {([
-                { label: "Total Leads",  value: totalLeads,             accent: "#818cf8", trd: leadsMoM },
-                { label: "Won",          value: wonCount,               accent: "#34d399", trd: null },
-                { label: "Conversion",   value: `${convRate}%`,         accent: "#a78bfa", trd: null },
-                { label: "Subscribers",  value: subscribers.totalDocs,  accent: "#fb923c", trd: null },
-                { label: "This Month",   value: leadsThisMonth.totalDocs, accent: "#38bdf8", trd: leadsMoM },
+                { label: "Leads",        value: totalLeads,              accent: "#818cf8", trd: leadsMoM },
+                { label: "Won",          value: wonCount,                accent: "#34d399", trd: null },
+                { label: "Conv.",        value: `${convRate}%`,          accent: "#a78bfa", trd: null },
+                { label: "Subscribers",  value: subscribers.totalDocs,   accent: "#fb923c", trd: null },
+                { label: "This Mo.",     value: leadsThisMonth.totalDocs, accent: "#38bdf8", trd: leadsMoM },
               ] as const).map((s) => (
-                <div key={s.label} style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.09)", borderRadius: 14, padding: "12px 18px", textAlign: "center" as const, minWidth: 84, backdropFilter: "blur(4px)" }}>
-                  <div style={{ fontSize: 22, fontWeight: 800, color: s.accent, lineHeight: 1.1 }}>{s.value}</div>
+                <div key={s.label} style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 10, padding: "7px 13px", textAlign: "center" as const, minWidth: 64 }}>
+                  <div style={{ fontSize: 18, fontWeight: 800, color: s.accent, lineHeight: 1 }}>{s.value}</div>
                   {s.trd && s.trd.label !== "—" && (
-                    <div style={{ fontSize: 10, color: s.trd.up ? "#34d399" : "#f87171", fontWeight: 700, marginTop: 1 }}>{s.trd.label}</div>
+                    <div style={{ fontSize: 9, color: s.trd.up ? "#34d399" : "#f87171", fontWeight: 700 }}>{s.trd.label}</div>
                   )}
-                  <div style={{ fontSize: 10, color: "#94a3b8", marginTop: 2, fontWeight: 600, textTransform: "uppercase" as const, letterSpacing: 0.5 }}>{s.label}</div>
+                  <div style={{ fontSize: 9, color: "#94a3b8", fontWeight: 600, textTransform: "uppercase" as const, letterSpacing: 0.4 }}>{s.label}</div>
                 </div>
               ))}
             </div>
@@ -279,22 +274,24 @@ export default async function AdminDashboard(): Promise<React.ReactElement> {
             </div>
           )}
 
-          {/* ── KPI CARDS (with trend indicators) ── */}
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(170px,1fr))", gap: 12, marginBottom: 20 }}>
+          {/* ── KPI CARDS (compact 4-col) ── */}
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 10, marginBottom: 14 }}>
             {kpis.map((k) => (
-              <div key={k.label} style={{ background: "#fff", borderRadius: 14, padding: "16px 18px", boxShadow: "0 1px 3px rgba(0,0,0,0.06)", border: "1px solid #f1f5f9", position: "relative" as const, overflow: "hidden" }}>
-                <div style={{ position: "absolute" as const, top: 0, right: 0, width: 56, height: 56, borderRadius: "0 14px 0 56px", background: k.color + "0d", display: "flex", alignItems: "flex-start", justifyContent: "flex-end", padding: "9px 9px 0 0", fontSize: 16 }}>{k.icon}</div>
-                <div style={{ fontSize: 10, color: "#94a3b8", fontWeight: 700, textTransform: "uppercase" as const, letterSpacing: 0.6, marginBottom: 5 }}>{k.label}</div>
-                <div style={{ fontSize: 30, fontWeight: 800, color: "#0f172a", lineHeight: 1, marginBottom: 4 }}>{k.value}</div>
+              <div key={k.label} style={{ background: "#fff", borderRadius: 12, padding: "12px 14px", boxShadow: "0 1px 3px rgba(0,0,0,0.05)", border: "1px solid #f1f5f9", position: "relative" as const, overflow: "hidden" }}>
+                <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 4 }}>
+                  <div style={{ fontSize: 9, color: "#94a3b8", fontWeight: 700, textTransform: "uppercase" as const, letterSpacing: 0.6 }}>{k.label}</div>
+                  <span style={{ fontSize: 13 }}>{k.icon}</span>
+                </div>
+                <div style={{ fontSize: 26, fontWeight: 800, color: "#0f172a", lineHeight: 1, marginBottom: 3 }}>{k.value}</div>
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-                  <span style={{ fontSize: 11, color: k.color, fontWeight: 600 }}>{k.sub}</span>
+                  <span style={{ fontSize: 10, color: k.color, fontWeight: 600 }}>{k.sub}</span>
                   {k.trd && k.trd.label !== "—" && (
-                    <span style={{ fontSize: 10, fontWeight: 700, color: k.trd.up ? "#10b981" : "#ef4444", background: k.trd.up ? "#ecfdf5" : "#fef2f2", borderRadius: 20, padding: "2px 7px" }}>
+                    <span style={{ fontSize: 9, fontWeight: 700, color: k.trd.up ? "#10b981" : "#ef4444" }}>
                       {k.trd.up ? "▲" : "▼"} {k.trd.label}
                     </span>
                   )}
                 </div>
-                <div style={{ position: "absolute" as const, bottom: 0, left: 0, right: 0, height: 3, background: `linear-gradient(90deg,${k.color}80,${k.color}20)`, borderRadius: "0 0 14px 14px" }} />
+                <div style={{ position: "absolute" as const, bottom: 0, left: 0, right: 0, height: 2, background: `linear-gradient(90deg,${k.color}80,${k.color}10)`, borderRadius: "0 0 12px 12px" }} />
               </div>
             ))}
           </div>
@@ -410,14 +407,14 @@ export default async function AdminDashboard(): Promise<React.ReactElement> {
               )}
             </div>
 
-            {/* Quick actions */}
-            <div style={{ background: "#fff", borderRadius: 16, padding: "22px 24px", boxShadow: "0 1px 3px rgba(0,0,0,0.06)", border: "1px solid #f1f5f9" }}>
-              <h3 style={{ margin: "0 0 16px", fontSize: 15, fontWeight: 700, color: "#0f172a" }}>Quick Actions</h3>
-              <div style={{ display: "flex", flexDirection: "column" as const, gap: 8 }}>
+            {/* Quick actions — 2-col grid */}
+            <div style={{ background: "#fff", borderRadius: 16, padding: "16px 18px", boxShadow: "0 1px 3px rgba(0,0,0,0.06)", border: "1px solid #f1f5f9" }}>
+              <h3 style={{ margin: "0 0 12px", fontSize: 13, fontWeight: 700, color: "#0f172a" }}>Quick Actions</h3>
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 7 }}>
                 {quickActions.map((a) => (
                   <a key={a.href} href={a.href} className="dd-qa-link"
-                     style={{ "--qa-hover-bg": a.color + "10", "--qa-hover-border": a.color + "40", display: "flex", alignItems: "center", gap: 12, padding: "11px 14px", background: "#f8fafc", borderRadius: 12, textDecoration: "none", color: "#334155", fontSize: 13, fontWeight: 600, border: "1px solid #f1f5f9" } as React.CSSProperties}>
-                    <span style={{ width: 32, height: 32, borderRadius: 9, background: a.color + "15", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16, flexShrink: 0 }}>{a.icon}</span>
+                     style={{ "--qa-hover-bg": a.color + "10", "--qa-hover-border": a.color + "40", display: "flex", alignItems: "center", gap: 8, padding: "9px 11px", background: "#f8fafc", borderRadius: 10, textDecoration: "none", color: "#334155", fontSize: 12, fontWeight: 600, border: "1px solid #f1f5f9" } as React.CSSProperties}>
+                    <span style={{ width: 26, height: 26, borderRadius: 7, background: a.color + "15", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 13, flexShrink: 0 }}>{a.icon}</span>
                     {a.label}
                   </a>
                 ))}
@@ -519,79 +516,72 @@ export default async function AdminDashboard(): Promise<React.ReactElement> {
             </div>
 
             {projectsList.docs.length === 0 ? (
-              <div style={{ textAlign: "center" as const, padding: "40px 20px", color: "#94a3b8" }}>
-                <div style={{ fontSize: 48, marginBottom: 12 }}>📁</div>
-                <div style={{ fontSize: 15, fontWeight: 600, marginBottom: 8 }}>No projects yet</div>
+              <div style={{ textAlign: "center" as const, padding: "30px 20px", color: "#94a3b8" }}>
+                <div style={{ fontSize: 36, marginBottom: 8 }}>📁</div>
+                <div style={{ fontSize: 14, fontWeight: 600, marginBottom: 6 }}>No projects yet</div>
                 <a href="/admin/collections/projects/create" style={{ color: "#10b981", fontWeight: 700, textDecoration: "none" }}>+ Add your first project →</a>
               </div>
-            ) : (
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(280px,1fr))", gap: 10 }}>
-                {projectsList.docs.map((proj: any) => {
-                  const statusColors: Record<string, { bg: string; color: string }> = {
-                    live:         { bg: "#ecfdf5", color: "#059669" },
-                    completed:    { bg: "#eff6ff", color: "#2563eb" },
-                    "in-progress":{ bg: "#fff7ed", color: "#c2410c" },
-                    internal:     { bg: "#f5f3ff", color: "#7c3aed" },
-                    prototype:    { bg: "#fef9c3", color: "#854d0e" },
-                    archived:     { bg: "#f8fafc", color: "#64748b" },
-                  };
-                  const sc = statusColors[proj.status ?? "draft"] ?? statusColors.draft;
-                  const catLabels: Record<string, string> = {
-                    "web-application":  "Web App",
-                    "mobile-app":       "Mobile",
-                    "ecommerce":        "E-Commerce",
-                    "job-portal":       "Job Portal",
-                    "healthcare":       "Healthcare",
-                    "education":        "EdTech",
-                    "community":        "Community",
-                    "corporate-website":"Corporate",
-                    "internal-product": "Internal",
-                    "saas":             "SaaS",
-                    "whatsapp-crm":     "WA CRM",
-                    "dashboard":        "Dashboard",
-                    "api-backend":      "API/Backend",
-                  };
-                  return (
-                    <div key={proj.id} style={{ border: "1px solid #f1f5f9", borderRadius: 12, padding: "14px 16px", background: "#fafafa", position: "relative" as const }}>
-                      {proj.featured && (
-                        <span style={{ position: "absolute" as const, top: 10, right: 10, fontSize: 10, fontWeight: 700, background: "#fef9c3", color: "#854d0e", borderRadius: 20, padding: "2px 7px" }}>⭐ Featured</span>
-                      )}
-                      <div style={{ display: "flex", alignItems: "flex-start", gap: 10, marginBottom: 10 }}>
-                        <div style={{ width: 36, height: 36, borderRadius: 9, background: "linear-gradient(135deg,#10b98120,#059669)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16, flexShrink: 0 }}>🗂️</div>
-                        <div style={{ flex: 1, minWidth: 0 }}>
-                          <div style={{ fontSize: 13, fontWeight: 700, color: "#0f172a", whiteSpace: "nowrap" as const, overflow: "hidden", textOverflow: "ellipsis", paddingRight: proj.featured ? 70 : 0 }}>{proj.title}</div>
-                          <div style={{ display: "flex", alignItems: "center", gap: 5, marginTop: 3 }}>
-                            <span style={{ fontSize: 10, fontWeight: 700, background: sc.bg, color: sc.color, borderRadius: 20, padding: "2px 7px" }}>{proj.status ?? "draft"}</span>
-                            {proj.category && <span style={{ fontSize: 10, color: "#94a3b8", fontWeight: 600 }}>{catLabels[proj.category] ?? proj.category}</span>}
+            ) : (() => {
+              const statusColors: Record<string, { bg: string; color: string }> = {
+                live:          { bg: "#ecfdf5", color: "#059669" },
+                completed:     { bg: "#eff6ff", color: "#2563eb" },
+                "in-progress": { bg: "#fff7ed", color: "#c2410c" },
+                internal:      { bg: "#f5f3ff", color: "#7c3aed" },
+                prototype:     { bg: "#fef9c3", color: "#854d0e" },
+                archived:      { bg: "#f8fafc", color: "#64748b" },
+              };
+              const catLabels: Record<string, string> = {
+                "web-application":  "Web App", "mobile-app": "Mobile",
+                "ecommerce": "E-Commerce", "job-portal": "Job Portal",
+                "healthcare": "Healthcare", "education": "EdTech",
+                "community": "Community", "corporate-website": "Corporate",
+                "internal-product": "Internal", "saas": "SaaS",
+                "whatsapp-crm": "WA CRM", "dashboard": "Dashboard", "api-backend": "API",
+              };
+              return (
+                <div style={{ borderRadius: 10, overflow: "hidden", border: "1px solid #f1f5f9" }}>
+                  {/* Table header */}
+                  <div style={{ display: "grid", gridTemplateColumns: "1fr 90px 90px 180px 90px", gap: 0, background: "#f8fafc", padding: "7px 14px", borderBottom: "1px solid #f1f5f9" }}>
+                    {["Project", "Status", "Category", "Live URL", "Actions"].map(h => (
+                      <div key={h} style={{ fontSize: 10, fontWeight: 700, color: "#94a3b8", textTransform: "uppercase" as const, letterSpacing: 0.5 }}>{h}</div>
+                    ))}
+                  </div>
+                  {projectsList.docs.map((proj: any, i: number) => {
+                    const sc = statusColors[proj.status ?? "archived"] ?? statusColors.archived;
+                    return (
+                      <div key={proj.id} className="dd-row-link"
+                           style={{ display: "grid", gridTemplateColumns: "1fr 90px 90px 180px 90px", gap: 0, padding: "9px 14px", borderBottom: i < projectsList.docs.length - 1 ? "1px solid #f8fafc" : "none", alignItems: "center", background: "#fff" }}>
+                        {/* Title */}
+                        <div style={{ display: "flex", alignItems: "center", gap: 8, minWidth: 0 }}>
+                          <span style={{ fontSize: 14, flexShrink: 0 }}>{proj.projectEmoji || "🗂️"}</span>
+                          <div style={{ minWidth: 0 }}>
+                            <div style={{ fontSize: 13, fontWeight: 600, color: "#0f172a", whiteSpace: "nowrap" as const, overflow: "hidden", textOverflow: "ellipsis" }}>{proj.title}</div>
+                            {proj.featured && <span style={{ fontSize: 9, color: "#854d0e", fontWeight: 700 }}>⭐ Featured</span>}
                           </div>
                         </div>
-                      </div>
-                      {proj.summary && (
-                        <p style={{ margin: "0 0 10px", fontSize: 12, color: "#64748b", lineHeight: 1.5, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical" as any, overflow: "hidden" }}>{proj.summary}</p>
-                      )}
-                      {proj.liveUrl && (
-                        <a href={proj.liveUrl} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: 11, color: "#0ea5e9", textDecoration: "none", fontWeight: 600, marginBottom: 10, background: "#f0f9ff", padding: "3px 9px", borderRadius: 6 }}>
-                          🔗 {proj.liveUrl.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}
-                        </a>
-                      )}
-                      <div style={{ display: "flex", gap: 6, borderTop: "1px solid #f1f5f9", paddingTop: 10, marginTop: proj.liveUrl ? 0 : 2 }}>
-                        <a href={`/admin/collections/projects/${proj.id}`} style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", gap: 5, background: "#eff6ff", color: "#2563eb", textDecoration: "none", borderRadius: 8, padding: "7px 10px", fontSize: 12, fontWeight: 700 }}>
-                          ✏️ Edit
-                        </a>
-                        {proj.liveUrl && (
-                          <a href={proj.liveUrl} target="_blank" rel="noopener noreferrer" style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", gap: 5, background: "#f0fdf4", color: "#16a34a", textDecoration: "none", borderRadius: 8, padding: "7px 10px", fontSize: 12, fontWeight: 700 }}>
-                            🌐 Visit
+                        {/* Status */}
+                        <span style={{ fontSize: 10, fontWeight: 700, background: sc.bg, color: sc.color, borderRadius: 20, padding: "3px 8px", display: "inline-block", width: "fit-content" }}>{proj.status ?? "draft"}</span>
+                        {/* Category */}
+                        <span style={{ fontSize: 11, color: "#64748b", fontWeight: 500 }}>{catLabels[proj.category ?? ""] ?? proj.category ?? "—"}</span>
+                        {/* URL */}
+                        {proj.liveUrl ? (
+                          <a href={proj.liveUrl} target="_blank" rel="noopener noreferrer" style={{ fontSize: 11, color: "#0ea5e9", textDecoration: "none", fontWeight: 500, whiteSpace: "nowrap" as const, overflow: "hidden", textOverflow: "ellipsis", display: "block" }}>
+                            🔗 {proj.liveUrl.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}
                           </a>
-                        )}
-                        <a href={`/admin/collections/projects/${proj.id}`} style={{ display: "flex", alignItems: "center", justifyContent: "center", background: "#fef2f2", color: "#ef4444", textDecoration: "none", borderRadius: 8, padding: "7px 12px", fontSize: 14, fontWeight: 700 }} title="Delete (opens project, use the Delete button at top)">
-                          🗑
-                        </a>
+                        ) : <span style={{ fontSize: 11, color: "#cbd5e1" }}>—</span>}
+                        {/* Actions */}
+                        <div style={{ display: "flex", gap: 5 }}>
+                          <a href={`/admin/collections/projects/${proj.id}`} style={{ fontSize: 11, fontWeight: 600, color: "#2563eb", background: "#eff6ff", borderRadius: 6, padding: "4px 9px", textDecoration: "none" }}>Edit</a>
+                          {proj.liveUrl && (
+                            <a href={proj.liveUrl} target="_blank" rel="noopener noreferrer" style={{ fontSize: 11, fontWeight: 600, color: "#16a34a", background: "#f0fdf4", borderRadius: 6, padding: "4px 9px", textDecoration: "none" }}>Live</a>
+                          )}
+                        </div>
                       </div>
-                    </div>
-                  );
-                })}
-              </div>
-            )}
+                    );
+                  })}
+                </div>
+              );
+            })()}
           </div>
 
         </div>
