@@ -54,10 +54,10 @@ const STATUS_STYLES: Record<string, { bg: string; color: string; label: string }
 };
 
 const stats = [
-  { value: "30+", label: "Live Platforms" },
-  { value: "120K+", label: "End Users" },
-  { value: "8+", label: "Years Experience" },
-  { value: "UAE & India", label: "Markets Served" },
+  { value: "UAE", label: "& India Markets" },
+  { value: "Web", label: "Mobile · SaaS · ERP" },
+  { value: "Full", label: "Stack Delivery" },
+  { value: "Open", label: "Source Stack" },
 ];
 
 /* eslint-disable @typescript-eslint/no-explicit-any */

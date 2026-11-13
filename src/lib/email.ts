@@ -1,57 +1,15 @@
 /**
  * Email notification helper for Ddotsmedia CMS.
  *
- * Uses nodemailer. Install it first:
- *   npm install nodemailer
- *   npm install --save-dev @types/nodemailer
+ * Uses Resend (already in package.json — no install needed).
+ * Configure via environment variables:
+ *   RESEND_API_KEY=re_xxxxxxxxxxxx
+ *   EMAIL_FROM="Ddotsmedia CMS <noreply@ddotsmedia.com>"
+ *   EMAIL_NOTIFY_TO=admin@ddotsmedia.com
  *
- * Then configure via .env.local:
- *   EMAIL_HOST=smtp.example.com
- *   EMAIL_PORT=465
- *   EMAIL_SECURE=true
- *   EMAIL_USER=no-reply@ddotsmedia.ae
- *   EMAIL_PASS=<smtp-password>
- *   EMAIL_FROM="Ddotsmedia CMS <no-reply@ddotsmedia.ae>"
- *   EMAIL_NOTIFY_TO=admin@ddotsmedia.ae
- *
- * When EMAIL_HOST is not set, notifications are skipped (dev mode).
+ * When RESEND_API_KEY is not set, notifications are skipped (dev mode).
  * Never commit .env.local or any secrets to source control.
  */
-
-type MailOptions = {
-  from: string;
-  to: string;
-  subject: string;
-  html: string;
-};
-
-type Transporter = {
-  sendMail: (opts: MailOptions) => Promise<unknown>;
-};
-
-function getTransporter(): Transporter | null {
-  const host = process.env.EMAIL_HOST;
-  if (!host) return null;
-
-  try {
-    // eslint-disable-next-line @typescript-eslint/no-require-imports, @typescript-eslint/no-var-requires
-    const nm = require("nodemailer") as {
-      createTransport: (opts: object) => Transporter;
-    };
-    return nm.createTransport({
-      host,
-      port: Number(process.env.EMAIL_PORT ?? 465),
-      secure: process.env.EMAIL_SECURE !== "false",
-      auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASS,
-      },
-    });
-  } catch {
-    console.warn("[email] nodemailer not installed — run: npm install nodemailer");
-    return null;
-  }
-}
 
 type LeadNotificationParams = {
   type: "contact" | "quote" | "consultation";
@@ -79,16 +37,31 @@ function subjectFor(type: LeadNotificationParams["type"]): string {
 
 const cmsUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
-export async function sendLeadNotificationEmail(params: LeadNotificationParams): Promise<void> {
-  const transporter = getTransporter();
-  if (!transporter) return;
+function getResend() {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) return null;
+  try {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const { Resend } = require("resend") as { Resend: new (key: string) => { emails: { send: (opts: object) => Promise<unknown> } } };
+    return new Resend(apiKey);
+  } catch {
+    console.warn("[email] resend not available");
+    return null;
+  }
+}
 
-  const to = process.env.EMAIL_NOTIFY_TO ?? process.env.EMAIL_USER;
+export async function sendLeadNotificationEmail(params: LeadNotificationParams): Promise<void> {
+  const resend = getResend();
+  if (!resend) return;
+
+  const to = process.env.EMAIL_NOTIFY_TO;
   if (!to) return;
 
+  const from = process.env.EMAIL_FROM ?? "Ddotsmedia CMS <noreply@ddotsmedia.com>";
+
   try {
-    await transporter.sendMail({
-      from: process.env.EMAIL_FROM ?? `"Ddotsmedia CMS" <${process.env.EMAIL_USER}>`,
+    await resend.emails.send({
+      from,
       to,
       subject: subjectFor(params.type),
       html: `
@@ -117,15 +90,17 @@ export async function sendLeadNotificationEmail(params: LeadNotificationParams):
 export async function sendApplicationNotificationEmail(
   params: ApplicationNotificationParams
 ): Promise<void> {
-  const transporter = getTransporter();
-  if (!transporter) return;
+  const resend = getResend();
+  if (!resend) return;
 
-  const to = process.env.EMAIL_NOTIFY_TO ?? process.env.EMAIL_USER;
+  const to = process.env.EMAIL_NOTIFY_TO;
   if (!to) return;
 
+  const from = process.env.EMAIL_FROM ?? "Ddotsmedia CMS <noreply@ddotsmedia.com>";
+
   try {
-    await transporter.sendMail({
-      from: process.env.EMAIL_FROM ?? `"Ddotsmedia CMS" <${process.env.EMAIL_USER}>`,
+    await resend.emails.send({
+      from,
       to,
       subject: `[Ddotsmedia CMS] New Job Application — ${params.position}`,
       html: `

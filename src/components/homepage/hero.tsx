@@ -81,8 +81,8 @@ export function Hero() {
             {/* Trust signals */}
             <div style={{ display: "flex", flexWrap: "wrap" as const, gap: "16px 24px", paddingTop: 24, borderTop: "1px solid rgba(255,255,255,0.08)" }}>
               {[
-                { icon: CheckCircle2, label: "10+ Years Experience" },
-                { icon: Zap, label: "30+ Live Platforms" },
+                { icon: CheckCircle2, label: "UAE-Based Team" },
+                { icon: Zap, label: "Full Stack Delivery" },
                 { icon: Shield, label: "Security by Default" },
               ].map(({ icon: Icon, label }) => (
                 <div key={label} style={{ display: "flex", alignItems: "center", gap: 7, color: "rgba(255,255,255,0.5)", fontSize: 13, fontWeight: 500 }}>

@@ -16,9 +16,9 @@ const SEED_PROJECTS = [
     summary: "A full-featured job listing and recruitment platform serving the Kerala and UAE job markets, connecting employers with top talent.",
     liveUrl: "https://ddotsmediajobs.com",
     highlights: [
-      { text: "10,000+ job listings" },
+      { text: "Job listings portal" },
       { text: "Employer dashboard" },
-      { text: "Resume parsing" },
+      { text: "Resume management" },
       { text: "SMS alerts" },
     ],
     technologies: [
@@ -115,7 +115,7 @@ const SEED_PROJECTS = [
       { text: "Community groups" },
       { text: "Event listings" },
       { text: "Classifieds" },
-      { text: "120K+ members" },
+      { text: "Member profiles" },
     ],
     technologies: [
       { name: "Next.js", role: "frontend" },
@@ -133,10 +133,10 @@ const SEED_PROJECTS = [
     projectEmoji: "💬",
     accentColor: "#059669",
     screenshotPath: "/images/preview-gayathi.jpg",
-    summary: "An enterprise-grade WhatsApp CRM built for broadcast marketing — managing 73+ groups and 120K+ contacts with automation.",
+    summary: "An enterprise-grade WhatsApp CRM built for broadcast marketing — multi-group management, automation and analytics.",
     liveUrl: "https://gayathi.ae",
     highlights: [
-      { text: "73+ WA groups" },
+      { text: "Multi-group management" },
       { text: "Broadcast automation" },
       { text: "Contact segmentation" },
       { text: "Analytics" },
