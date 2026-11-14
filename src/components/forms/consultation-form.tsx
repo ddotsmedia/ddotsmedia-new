@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { CheckCircle, AlertCircle, Loader2 } from "lucide-react";
+import { TurnstileWidget, Honeypot, antiBotFields } from "@/components/forms/turnstile";
 
 const schema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
@@ -36,7 +37,7 @@ export function ConsultationForm() {
       const res = await fetch("/api/leads/consultation", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        body: JSON.stringify({ ...data, ...antiBotFields() }),
       });
       if (!res.ok) throw new Error();
       setStatus("success");
@@ -135,6 +136,9 @@ export function ConsultationForm() {
         </label>
       </div>
       {errors.consent && <p className="text-xs text-red-600 -mt-4">{errors.consent.message}</p>}
+
+      <Honeypot />
+      <TurnstileWidget />
 
       <Button type="submit" size="lg" disabled={status === "loading"} className="w-full sm:w-auto">
         {status === "loading" ? (

@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { CheckCircle2, Loader2 } from "lucide-react";
+import { TurnstileWidget, Honeypot, antiBotFields } from "@/components/forms/turnstile";
 
 const contactSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
@@ -35,7 +36,7 @@ export function ContactForm() {
       const res = await fetch("/api/leads/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        body: JSON.stringify({ ...data, ...antiBotFields() }),
       });
       if (!res.ok) throw new Error("Submission failed");
       setStatus("success");
@@ -107,6 +108,9 @@ export function ContactForm() {
           Sorry, your message could not be sent. Please try again or email us directly.
         </div>
       )}
+
+      <Honeypot />
+      <TurnstileWidget />
 
       <Button type="submit" disabled={status === "submitting"} size="lg" className="w-full sm:w-auto">
         {status === "submitting" ? (

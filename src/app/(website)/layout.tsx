@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Header } from "@/components/navigation/header";
 import { Footer } from "@/components/layout/footer";
+import { getSiteSettings } from "@/lib/site-settings";
+import { WhatsAppButton } from "@/components/analytics/whatsapp-button";
+import { AnalyticsConsent } from "@/components/analytics/analytics-consent";
 import { siteConfig } from "@/config/site";
 import { Manrope, JetBrains_Mono, Noto_Kufi_Arabic } from "next/font/google";
 import "../globals.css";
@@ -67,7 +70,9 @@ export const metadata: Metadata = {
   },
 };
 
-export default function WebsiteLayout({ children }: { children: React.ReactNode }) {
+export default async function WebsiteLayout({ children }: { children: React.ReactNode }) {
+  const settings = await getSiteSettings();
+  const whatsapp = settings?.contact?.whatsapp ?? "";
   return (
     <html lang="en" suppressHydrationWarning className={`${manrope.variable} ${jetbrainsMono.variable} ${notoKufiArabic.variable}`}>
       <body className="antialiased bg-ink">
@@ -79,6 +84,8 @@ export default function WebsiteLayout({ children }: { children: React.ReactNode 
           {children}
         </main>
         <Footer />
+        {whatsapp && <WhatsAppButton number={whatsapp} />}
+        <AnalyticsConsent gaId={settings?.analytics?.gtagId} clarityId={settings?.analytics?.clarityId} />
       </body>
     </html>
   );

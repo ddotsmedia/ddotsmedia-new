@@ -3,6 +3,8 @@ import { z } from "zod";
 import { getPayload } from "payload";
 import config from "@payload-config";
 import { sendLeadNotificationEmail } from "@/lib/email";
+import { consumeRateLimit, clientIp } from "@/lib/rate-limit";
+import { verifyTurnstile } from "@/lib/turnstile";
 
 const contactSchema = z.object({
   name: z.string().min(2).max(100),
@@ -10,29 +12,14 @@ const contactSchema = z.object({
   phone: z.string().max(50).optional(),
   message: z.string().min(10).max(2000),
   consent: z.literal(true),
+  turnstileToken: z.string().max(2048).optional(),
+  website: z.string().max(200).optional(), // honeypot
 });
 
-// In-memory rate limiter — replace with Redis/Upstash in production
-const rateLimit = new Map<string, { count: number; reset: number }>();
-const RATE_LIMIT = 5;
-const WINDOW_MS = 15 * 60 * 1000;
-
-function checkRateLimit(ip: string): boolean {
-  const now = Date.now();
-  const record = rateLimit.get(ip);
-  if (!record || now > record.reset) {
-    rateLimit.set(ip, { count: 1, reset: now + WINDOW_MS });
-    return true;
-  }
-  if (record.count >= RATE_LIMIT) return false;
-  record.count++;
-  return true;
-}
-
 export async function POST(request: NextRequest) {
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
+  const ip = clientIp(request.headers);
 
-  if (!checkRateLimit(ip)) {
+  if (!(await consumeRateLimit(`contact:${ip}`))) {
     return NextResponse.json(
       { error: "Too many requests. Please try again later." },
       { status: 429 }
@@ -55,6 +42,11 @@ export async function POST(request: NextRequest) {
   }
 
   const { name, email, phone, message } = result.data;
+
+  if (result.data.website) return NextResponse.json({ success: true }, { status: 201 });
+  if (!(await verifyTurnstile(result.data.turnstileToken, ip))) {
+    return NextResponse.json({ error: "Human verification failed. Please try again." }, { status: 403 });
+  }
 
   try {
     const payload = await getPayload({ config });

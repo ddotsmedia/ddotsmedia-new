@@ -7,6 +7,7 @@ import { fileURLToPath } from "url";
 // ── Existing collections ───────────────────────────────────────────────────
 import { Users } from "./collections/Users";
 import { Leads } from "./collections/Leads";
+import { RateLimits } from "./collections/RateLimits";
 import { Projects } from "./collections/Projects";
 import { Posts } from "./collections/Posts";
 import { Media } from "./collections/Media";
@@ -62,6 +63,7 @@ export default buildConfig({
     FaqItems,
     // CRM & Leads
     Leads,
+    RateLimits,
     CareerApplications,
     ContactSubmissions,
     NewsletterSubscribers,

@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
-import { Mail, MapPin } from "lucide-react";
+import { Mail, MapPin, Phone, MessageCircle } from "lucide-react";
 import { getSiteSettings } from "@/lib/site-settings";
 
 export async function Footer() {
@@ -40,6 +40,24 @@ export async function Footer() {
                   info@ddotsmedia.com
                 </a>
               </div>
+              {settings?.contact?.phone && (
+                <div className="flex items-center gap-2">
+                  <Phone className="h-4 w-4 shrink-0 text-teal-400" aria-hidden="true" />
+                  <a href={`tel:${settings.contact.phone.replace(/\s/g, "")}`} className="hover:text-white transition-colors">
+                    {settings.contact.phone}
+                  </a>
+                </div>
+              )}
+              {settings?.contact?.whatsapp && (
+                <div className="flex items-center gap-2">
+                  <MessageCircle className="h-4 w-4 shrink-0 text-teal-400" aria-hidden="true" />
+                  <a href={`https://wa.me/${settings.contact.whatsapp.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
+                    WhatsApp
+                  </a>
+                </div>
+              )}
+              {settings?.contact?.officeEmirate && <div>Office: {settings.contact.officeEmirate}, UAE</div>}
+              {settings?.company?.tradeLicenceNo && <div>Trade licence: {settings.company.tradeLicenceNo}</div>}
             </div>
           </div>
 

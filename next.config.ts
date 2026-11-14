@@ -11,7 +11,7 @@ const cspReportOnly = [
   "img-src 'self' data: blob: https:",
   "media-src 'self' blob: https:",
   "connect-src 'self' https://challenges.cloudflare.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.clarity.ms",
-  "frame-src 'self' https://challenges.cloudflare.com https://www.google.com https://maps.google.com",
+  "frame-src 'self' https://challenges.cloudflare.com https://www.google.com https://maps.google.com https://cal.com https://app.cal.com",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

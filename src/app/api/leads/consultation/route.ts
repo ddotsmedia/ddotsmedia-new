@@ -3,6 +3,8 @@ import { z } from "zod";
 import { getPayload } from "payload";
 import config from "@payload-config";
 import { sendLeadNotificationEmail } from "@/lib/email";
+import { consumeRateLimit, clientIp } from "@/lib/rate-limit";
+import { verifyTurnstile } from "@/lib/turnstile";
 
 const schema = z.object({
   name: z.string().min(2).max(100),
@@ -13,26 +15,14 @@ const schema = z.object({
   message: z.string().min(10).max(2000),
   preferredTime: z.string().max(100).optional(),
   consent: z.literal(true),
+  turnstileToken: z.string().max(2048).optional(),
+  website: z.string().max(200).optional(), // honeypot
 });
 
-const ipMap = new Map<string, { count: number; reset: number }>();
-
-function checkRateLimit(ip: string): boolean {
-  const now = Date.now();
-  const entry = ipMap.get(ip);
-  if (!entry || now > entry.reset) {
-    ipMap.set(ip, { count: 1, reset: now + 15 * 60 * 1000 });
-    return true;
-  }
-  if (entry.count >= 5) return false;
-  entry.count++;
-  return true;
-}
-
 export async function POST(req: NextRequest) {
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "unknown";
+  const ip = clientIp(req.headers);
 
-  if (!checkRateLimit(ip)) {
+  if (!(await consumeRateLimit(`consultation:${ip}`))) {
     return NextResponse.json({ error: "Too many requests." }, { status: 429 });
   }
 
@@ -49,6 +39,11 @@ export async function POST(req: NextRequest) {
       { error: "Validation failed", issues: result.error.issues },
       { status: 422 }
     );
+  }
+
+  if (result.data.website) return NextResponse.json({ success: true }, { status: 201 });
+  if (!(await verifyTurnstile(result.data.turnstileToken, ip))) {
+    return NextResponse.json({ error: "Human verification failed. Please try again." }, { status: 403 });
   }
 
   const data = result.data;

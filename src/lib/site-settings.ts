@@ -7,10 +7,19 @@ export type PublicSiteSettings = {
     email?: string | null;
     phone?: string | null;
     whatsapp?: string | null;
+    officeEmirate?: string | null;
+    bookingUrl?: string | null;
     addressLine1?: string | null;
     addressLine2?: string | null;
     city?: string | null;
     country?: string | null;
+  } | null;
+  company?: {
+    tradeLicenceNo?: string | null;
+  } | null;
+  analytics?: {
+    gtagId?: string | null;
+    clarityId?: string | null;
   } | null;
   social?: {
     linkedin?: string | null;

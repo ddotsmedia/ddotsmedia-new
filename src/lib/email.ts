@@ -11,6 +11,8 @@
  * Never commit .env.local or any secrets to source control.
  */
 
+import { Resend } from "resend";
+
 type LeadNotificationParams = {
   type: "contact" | "quote" | "consultation";
   name: string;
@@ -37,17 +39,10 @@ function subjectFor(type: LeadNotificationParams["type"]): string {
 
 const cmsUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
-function getResend() {
+function getResend(): Resend | null {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) return null;
-  try {
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const { Resend } = require("resend") as { Resend: new (key: string) => { emails: { send: (opts: object) => Promise<unknown> } } };
-    return new Resend(apiKey);
-  } catch {
-    console.warn("[email] resend not available");
-    return null;
-  }
+  return new Resend(apiKey);
 }
 
 export async function sendLeadNotificationEmail(params: LeadNotificationParams): Promise<void> {
@@ -120,5 +115,47 @@ export async function sendApplicationNotificationEmail(
     });
   } catch (err) {
     console.error("[email] Failed to send application notification:", err instanceof Error ? err.message : err);
+  }
+}
+
+type VisitorAutoReplyParams = {
+  to: string;
+  name: string;
+  /** Public WhatsApp link (wa.me) from SiteSettings, if configured. */
+  whatsappUrl?: string | null;
+};
+
+/** Auto-reply to the visitor: what happens next, expected response time, WhatsApp option. */
+export async function sendVisitorAutoReply(params: VisitorAutoReplyParams): Promise<void> {
+  const resend = getResend();
+  if (!resend) return;
+
+  const from = process.env.EMAIL_FROM ?? "Ddotsmedia <noreply@ddotsmedia.com>";
+  const whatsappBlock = params.whatsappUrl
+    ? `<p style="margin-top:20px">Prefer a quicker chat? <a href="${params.whatsappUrl}" style="color:#17A094">Message us on WhatsApp</a>.</p>`
+    : "";
+
+  try {
+    await resend.emails.send({
+      from,
+      to: params.to,
+      subject: "We received your enquiry — Ddotsmedia",
+      html: `
+        <div style="font-family:sans-serif;font-size:15px;line-height:1.6;color:#1f2937">
+          <p>Hi ${params.name},</p>
+          <p>Thank you for getting in touch with Ddotsmedia Technologies. We have received your enquiry.</p>
+          <p><strong>What happens next</strong></p>
+          <ol>
+            <li>A member of our team reviews your brief.</li>
+            <li>We reply within two working days with questions or a proposal.</li>
+            <li>If your enquiry is urgent, you can reach us directly on WhatsApp.</li>
+          </ol>
+          ${whatsappBlock}
+          <p style="margin-top:24px;color:#6b7280;font-size:13px">This is an automated message. Please do not reply to this address.</p>
+        </div>
+      `,
+    });
+  } catch (err) {
+    console.error("[email] Failed to send visitor auto-reply:", err instanceof Error ? err.message : err);
   }
 }

@@ -1,13 +1,22 @@
 import type { Metadata } from "next";
 import { Badge } from "@/components/ui/badge";
 import { ConsultationForm } from "@/components/forms/consultation-form";
+import { getSiteSettings } from "@/lib/site-settings";
 
 export const metadata: Metadata = {
   title: "Book a Free Consultation — Ddotsmedia Technologies",
   description: "Book a free, no-obligation consultation with our team to discuss your technology or business challenge.",
+  alternates: { canonical: "/book-a-consultation" },
 };
 
-export default function BookConsultationPage() {
+export const revalidate = 300;
+
+export default async function BookConsultationPage() {
+  const settings = await getSiteSettings();
+  // Only https booking links are embedded; anything else falls back to the form.
+  const bookingUrl = settings?.contact?.bookingUrl;
+  const embed = bookingUrl && /^https:\/\//.test(bookingUrl) ? bookingUrl : null;
+
   return (
     <>
       <section className="pt-24 pb-16 bg-teal-950 text-white">
@@ -21,8 +30,25 @@ export default function BookConsultationPage() {
       </section>
 
       <section className="section bg-white">
-        <div className="container max-w-3xl">
-          <ConsultationForm />
+        <div className="container max-w-3xl space-y-10">
+          {embed ? (
+            <>
+              <iframe
+                src={embed}
+                title="Choose a time for a free consultation"
+                className="h-[700px] w-full rounded-xl border border-slate-200"
+                loading="lazy"
+              />
+              <details className="rounded-xl border border-slate-200 p-6">
+                <summary className="cursor-pointer font-semibold text-slate-900">Prefer to send a message instead?</summary>
+                <div className="mt-6">
+                  <ConsultationForm />
+                </div>
+              </details>
+            </>
+          ) : (
+            <ConsultationForm />
+          )}
         </div>
       </section>
     </>

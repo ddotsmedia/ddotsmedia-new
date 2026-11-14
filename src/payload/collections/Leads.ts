@@ -5,7 +5,7 @@ export const Leads: CollectionConfig = {
   admin: {
     useAsTitle: "name",
     group: "CRM & Leads",
-    defaultColumns: ["name", "email", "formType", "status", "createdAt"],
+    defaultColumns: ["name", "source", "serviceInterest", "budget", "status", "createdAt"],
     description: "Enquiries submitted through website forms. Keep this data confidential.",
   },
   access: {
@@ -44,14 +44,17 @@ export const Leads: CollectionConfig = {
       options: [
         { label: "New", value: "new" },
         { label: "Contacted", value: "contacted" },
-        { label: "Qualified", value: "qualified" },
-        { label: "Proposal Sent", value: "proposal-sent" },
+        { label: "Proposal", value: "proposal" },
         { label: "Won", value: "won" },
         { label: "Lost", value: "lost" },
       ],
     },
     { name: "assignedTo", type: "relationship", relationTo: "users" },
     { name: "source", type: "text", label: "Source / UTM" },
+    { name: "utmSource", type: "text", label: "utm_source" },
+    { name: "utmMedium", type: "text", label: "utm_medium" },
+    { name: "utmCampaign", type: "text", label: "utm_campaign" },
+    { name: "landingPage", type: "text", label: "Landing page" },
     { name: "consent", type: "checkbox", required: true, label: "User gave consent" },
     { name: "ipAddress", type: "text", admin: { description: "Stored for abuse prevention; not for profiling." } },
   ],

@@ -46,6 +46,8 @@ export default async function ContactPage() {
                   {contact?.phone && <p><span className="font-medium">Phone:</span> {contact.phone}</p>}
                   {contact?.whatsapp && <p><span className="font-medium">WhatsApp:</span> {contact.whatsapp}</p>}
                   {address && <p><span className="font-medium">Address:</span> {address}</p>}
+                  {contact?.officeEmirate && <p><span className="font-medium">Office:</span> {contact.officeEmirate}, UAE</p>}
+                  {settings?.company?.tradeLicenceNo && <p><span className="font-medium">Trade licence:</span> {settings.company.tradeLicenceNo}</p>}
                 </div>
               </div>
               <div className="rounded-xl border border-slate-200 bg-slate-50 p-6">
