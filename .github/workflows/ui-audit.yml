@@ -16,7 +16,7 @@ jobs:
         with: { node-version: 22 }
       - name: Install Playwright + axe
         run: |
-          mkdir -p /tmp/a && cd /tmp/a && npm init -y >/dev/null && npm i playwright@1.56.1 axe-core@4.10.3 >/dev/null && npx playwright install --with-deps chromium >/dev/null
+          mkdir -p /tmp/a && cd /tmp/a && npm init -y >/dev/null && npm i -s playwright@1 axe-core@4 && npx playwright install --with-deps chromium
       - name: Audit
         env:
           NODE_PATH: /tmp/a/node_modules
