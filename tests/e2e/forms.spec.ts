@@ -5,6 +5,9 @@ import { test, expect, type Page } from "@playwright/test";
 //   TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA   (server runtime)
 // Email is verified by tests/unit/lead-email.test.ts (Resend mock: notify + auto-reply).
 
+// Requires a running database + Turnstile test keys; CI (no DB) skips it.
+test.skip(!process.env.E2E_FORMS, "set E2E_FORMS=1 with a database to run form submissions");
+
 async function waitForTurnstile(page: Page) {
   await expect
     .poll(async () => page.locator('input[name="cf-turnstile-response"]').inputValue().catch(() => ""), { timeout: 20_000 })
@@ -51,7 +54,7 @@ test("consultation form submits with Turnstile test keys", async ({ page }) => {
 
   await page.getByLabel(/Full Name/).fill("Test Visitor");
   await page.getByLabel(/Email Address/).fill("visitor@example.com");
-  await page.getByLabel(/What would you like to discuss/).fill("Web application");
+  await page.getByLabel(/What would you like to discuss/).selectOption({ index: 1 });
   await page.getByLabel(/Brief overview/).fill("This is an automated end-to-end test overview.");
   await page.locator("#consent").check();
   await waitForTurnstile(page);

@@ -47,6 +47,9 @@ export const Leads: CollectionConfig = {
         { label: "Proposal", value: "proposal" },
         { label: "Won", value: "won" },
         { label: "Lost", value: "lost" },
+        // Legacy values kept so existing rows stay valid and the enum is never dropped
+        { label: "Qualified (legacy)", value: "qualified" },
+        { label: "Proposal sent (legacy)", value: "proposal-sent" },
       ],
     },
     { name: "assignedTo", type: "relationship", relationTo: "users" },

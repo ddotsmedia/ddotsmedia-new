@@ -1,12 +1,13 @@
 /**
- * Server-side Cloudflare Turnstile verification. Fails closed: if the secret is not configured
- * or the token is missing/invalid, the submission is rejected.
+ * Server-side Cloudflare Turnstile verification. Enforced only when BOTH the site key (widget shown)
+ * and the secret are configured; otherwise skipped so forms keep working (honeypot + rate limit still apply).
+ * When enforced, a missing/invalid token is rejected.
  */
 export async function verifyTurnstile(token: string | undefined, ip: string): Promise<boolean> {
   const secret = process.env.TURNSTILE_SECRET_KEY;
-  if (!secret) {
-    console.error("[turnstile] TURNSTILE_SECRET_KEY is not set; rejecting submission");
-    return false;
+  if (!secret || !process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY) {
+    console.warn("[turnstile] keys not fully configured; verification skipped");
+    return true;
   }
   if (!token) return false;
   try {

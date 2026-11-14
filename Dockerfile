@@ -20,6 +20,8 @@ COPY . .
 # Build-time env vars (non-secret; real values injected at runtime)
 ARG NEXT_PUBLIC_SITE_URL=https://ddotsmedia.com
 ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL
+ARG NEXT_PUBLIC_TURNSTILE_SITE_KEY=
+ENV NEXT_PUBLIC_TURNSTILE_SITE_KEY=$NEXT_PUBLIC_TURNSTILE_SITE_KEY
 ENV NODE_ENV=production
 # Payload & DB env vars must be available at build time for schema generation
 ARG PAYLOAD_SECRET
