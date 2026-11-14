@@ -111,7 +111,13 @@ jobs:
             ENVEOF
             chmod 600 $APP_DIR/.env.app
             # Separate override file: the server's own compose file is never edited.
-            printf 'services:\n  web:\n    env_file:\n      - .env.app\n' > $APP_DIR/docker-compose.env.yml
+            # Persistent uploads: Payload writes to /app/public/media; keep it on the host so deploys never wipe it.
+            mkdir -p $APP_DIR/media
+            if [ -z "$(ls -A $APP_DIR/media 2>/dev/null)" ] && docker ps -a --format '{{.Names}}' | grep -qx ddotsmedia-new-web; then
+              docker cp ddotsmedia-new-web:/app/public/media/. $APP_DIR/media/ 2>/dev/null || true
+            fi
+            chown -R 1001:1001 $APP_DIR/media
+            printf 'services:\n  web:\n    env_file:\n      - .env.app\n    volumes:\n      - ./media:/app/public/media\n' > $APP_DIR/docker-compose.env.yml
             cd $APP_DIR
             BASE=$(ls docker-compose.yml compose.yml compose.yaml docker-compose.yaml 2>/dev/null | head -1)
             COMPOSE_FILE="$BASE:docker-compose.env.yml"

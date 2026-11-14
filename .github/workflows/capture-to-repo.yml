@@ -1,0 +1,43 @@
+name: Capture showcase to repo
+
+# Keyless capture: screenshots + preview videos are committed to the `showcase-assets` branch,
+# then attached in Payload from a logged-in admin session. Manual only.
+on:
+  workflow_dispatch:
+    inputs:
+      sites:
+        description: "Space-separated slug=url pairs"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: capture-to-repo
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Playwright in an isolated folder (not the app's dependency tree)
+        run: |
+          mkdir -p /tmp/cap && cp scripts/capture-to-repo.cjs /tmp/cap/
+          cd /tmp/cap && npm init -y >/dev/null && npm i -s playwright@1 && npx playwright install --with-deps chromium
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: node /tmp/cap/capture-to-repo.cjs "$GITHUB_WORKSPACE/out" "$SITES"
+        env:
+          SITES: ${{ inputs.sites }}
+      - name: Commit to showcase-assets branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin showcase-assets || true
+          git worktree add -B showcase-assets /tmp/assets origin/showcase-assets 2>/dev/null || { git worktree add --detach /tmp/assets && cd /tmp/assets && git checkout --orphan showcase-assets && git rm -rfq . && cd -; }
+          mkdir -p /tmp/assets/showcase && cp -r out/* /tmp/assets/showcase/
+          cd /tmp/assets && git add showcase && git commit -qm "showcase capture" && git push origin showcase-assets
