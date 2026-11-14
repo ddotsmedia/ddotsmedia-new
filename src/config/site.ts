@@ -5,6 +5,8 @@
  * Every href here must map to a page under src/app/(website).
  */
 
+export type NavItem = { label: string; href: string; dropdown?: { label: string; href: string }[] };
+
 export const siteConfig = {
   name: "Ddotsmedia",
   fullName: "Ddotsmedia Technologies LLC",
@@ -24,15 +26,8 @@ export const siteConfig = {
     main: [
       { label: "Services", href: "/services" },
       { label: "Work", href: "/work" },
-      {
-        label: "Company",
-        href: "/about",
-        dropdown: [
-          { label: "About Us", href: "/about" },
-          { label: "Careers", href: "/careers" },
-        ],
-      },
-    ],
+      { label: "About", href: "/about" },
+    ] as NavItem[],
     cta: { label: "Start a Project", href: "/request-a-quote" },
   },
 
@@ -42,7 +37,6 @@ export const siteConfig = {
     company: [
       { label: "About Us", href: "/about" },
       { label: "Work", href: "/work" },
-      { label: "Careers", href: "/careers" },
     ],
     legal: [
       { label: "Privacy Policy", href: "/privacy-policy" },
