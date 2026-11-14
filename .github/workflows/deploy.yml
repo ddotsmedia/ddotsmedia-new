@@ -144,6 +144,15 @@ jobs:
               docker compose logs web
               exit 1
             fi
+            # Warm-up: pages prerendered during the DB-less CI build are empty. The first hit serves that copy
+            # and regenerates in the background; hit each twice so visitors only ever see live CMS content.
+            echo "--- Warming CMS pages ---"
+            for pass in 1 2; do
+              for p in / /work /services /about /contact /sitemap.xml; do
+                curl -s -o /dev/null -w "warm $pass $p %{http_code}\n" "http://127.0.0.1:3025$p" || true
+              done
+              sleep 6
+            done
             echo "--- Triggering admin page to surface RSC errors ---"
             curl -s -o /dev/null -w "admin HTTP %{http_code}\n" http://127.0.0.1:3025/admin/login || true
             sleep 3
