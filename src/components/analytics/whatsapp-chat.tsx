@@ -72,7 +72,7 @@ export function WhatsAppChat({ number }: { number: string }) {
   };
 
   return (
-    <div className="fixed right-4 bottom-[calc(var(--consent-h,0px)+1rem)] z-40 flex flex-col items-end gap-3 transition-[bottom] duration-base md:right-6 md:bottom-[calc(var(--consent-h,0px)+1.5rem)]">
+    <div className="fixed right-4 bottom-4 z-40 flex -translate-y-[var(--consent-h,0px)] flex-col items-end gap-3 transition-transform duration-base md:right-6 md:bottom-6">
       {open && (
         <div
           role="dialog"
