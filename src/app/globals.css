@@ -314,6 +314,12 @@ body {
   .showcase-shot { transition: none; }
 }
 
+/* Hero background: slow drift of the network poster on phones/tablets, where the 3D layer doesn't load. */
+@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+  .hero-drift { animation: hero-drift 18s ease-in-out infinite alternate; transform-origin: 60% 40%; will-change: transform; }
+}
+@keyframes hero-drift { from { transform: scale(1.05) translate3d(0, 0, 0) } to { transform: scale(1.18) translate3d(-3%, 2%, 0) } }
+
 /* Hero showcase: active slide's screenshots glide down; progress bar fills over the slide interval. */
 .hero-shot { object-position: top; transition: object-position 5s cubic-bezier(0.45, 0, 0.25, 1); }
 .hero-showcase .is-active .hero-shot { object-position: bottom; }

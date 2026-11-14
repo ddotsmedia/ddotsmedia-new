@@ -70,7 +70,7 @@ export async function Hero() {
         height={900}
         fetchPriority="high"
         decoding="async"
-        className="absolute inset-0 size-full object-cover opacity-60"
+        className="hero-drift absolute inset-0 size-full object-cover opacity-60"
       />
       {/* R3F sets an inline position:relative on its canvas wrapper, so the layer is pinned here. */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
@@ -81,7 +81,7 @@ export async function Hero() {
         aria-hidden="true"
       />
 
-      <div className="container relative grid grid-cols-1 items-center gap-16 lg:grid-cols-2">
+      <div className="container relative grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
         {/* Copy */}
         <div className="min-w-0">
           <div className="hero-fade">
@@ -130,12 +130,14 @@ export async function Hero() {
               ))}
             </ul>
 
-            <HeroProjectStrip items={projects.filter((p) => p.thumb).map(({ slug, title, thumb }) => ({ slug, title, thumb }))} />
+            {showcase.length === 0 && (
+              <HeroProjectStrip items={projects.filter((p) => p.thumb).map(({ slug, title, thumb }) => ({ slug, title, thumb }))} />
+            )}
           </div>
         </div>
 
         {/* Visual — in normal flow so nothing overlaps the copy or the chips */}
-        <div className="hero-fade hero-fade-d1 hidden lg:block">
+        <div className={showcase.length > 0 ? "hero-fade hero-fade-d1 min-w-0" : "hero-fade hero-fade-d1 hidden lg:block"}>
           {showcase.length > 0 ? (
             <HeroShowcase items={showcase} />
           ) : (

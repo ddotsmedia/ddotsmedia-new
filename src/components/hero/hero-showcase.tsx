@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -17,7 +17,8 @@ const INTERVAL = 5500;
 
 /**
  * Above-the-fold project showcase: browser + phone frames with real screenshots, crossfading every 5.5s.
- * The active slide's screenshot glides from top to bottom. Pauses on hover/focus; no autoplay with reduced motion.
+ * The active slide's screenshot glides from top to bottom. Pauses on hover/focus; swipeable on touch; no autoplay with reduced motion.
+ * Only the current and next slides load images, so phones don't download every screenshot up front.
  */
 export function HeroShowcase({ items }: { items: HeroShowcaseItem[] }) {
   const [active, setActive] = useState(0);
@@ -31,6 +32,9 @@ export function HeroShowcase({ items }: { items: HeroShowcaseItem[] }) {
     return () => window.clearTimeout(t);
   }, [active, paused, n, go]);
 
+  const touchX = useRef<number | null>(null);
+  const near = (i: number) => i === active || i === (active + 1) % n;
+
   const current = items[active];
   if (!current) return null;
 
@@ -41,32 +45,40 @@ export function HeroShowcase({ items }: { items: HeroShowcaseItem[] }) {
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
+      onTouchStart={(e) => (touchX.current = e.touches[0]?.clientX ?? null)}
+      onTouchEnd={(e) => {
+        const start = touchX.current;
+        const end = e.changedTouches[0]?.clientX;
+        touchX.current = null;
+        if (start == null || end == null || Math.abs(end - start) < 40) return;
+        go(active + (end < start ? 1 : -1));
+      }}
       aria-roledescription="carousel"
       aria-label="Live projects"
     >
-      <div className="relative aspect-[16/11] pr-10">
+      <div className="relative aspect-[16/11] pr-6 lg:pr-10">
         {items.map((it, i) => (
           <div
             key={it.slug}
             aria-hidden={i !== active}
-            className={cn("absolute inset-0 pr-10 transition-opacity duration-700 ease-soft", i === active ? "is-active opacity-100" : "pointer-events-none opacity-0")}
+            className={cn("absolute inset-0 pr-6 transition-opacity lg:pr-10 duration-700 ease-soft", i === active ? "is-active opacity-100" : "pointer-events-none opacity-0")}
           >
             {/* Browser */}
-            <div className="absolute inset-0 right-10 overflow-hidden rounded-xl border border-white/15 bg-ink shadow-[0_30px_80px_-20px_rgb(0_0_0/0.7)]">
+            <div className="absolute inset-0 right-6 overflow-hidden rounded-xl lg:right-10 border border-white/15 bg-ink shadow-[0_30px_80px_-20px_rgb(0_0_0/0.7)]">
               <div className="flex h-8 items-center gap-1.5 border-b border-white/10 bg-white/[0.05] px-3">
                 <span className="size-2.5 rounded-full bg-[#ff5f57]" aria-hidden="true" />
                 <span className="size-2.5 rounded-full bg-[#febc2e]" aria-hidden="true" />
                 <span className="size-2.5 rounded-full bg-[#28c840]" aria-hidden="true" />
                 {it.domain && <span className="ml-3 truncate rounded-md bg-white/5 px-3 py-0.5 font-mono text-[11px] text-white/55">{it.domain}</span>}
               </div>
-              {it.desktop && (
+              {it.desktop && near(i) && (
                 /* eslint-disable-next-line @next/next/no-img-element */
                 <img src={it.desktop} alt={`${it.title} website`} loading="lazy" decoding="async" className="hero-shot h-[calc(100%-2rem)] w-full object-cover" />
               )}
             </div>
             {/* Phone */}
-            {it.mobile && (
-              <div className="absolute -bottom-6 right-0 aspect-[9/19] w-[26%] overflow-hidden rounded-[1.4rem] border-[6px] border-[#1d2b29] bg-ink shadow-[0_24px_50px_rgb(0_0_0/0.6)]">
+            {it.mobile && near(i) && (
+              <div className="absolute -bottom-4 right-0 aspect-[9/19] w-[26%] overflow-hidden rounded-[1rem] border-[4px] lg:-bottom-6 lg:rounded-[1.4rem] lg:border-[6px] border-[#1d2b29] bg-ink shadow-[0_24px_50px_rgb(0_0_0/0.6)]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={it.mobile} alt="" loading="lazy" decoding="async" className="hero-shot size-full object-cover" />
               </div>
@@ -76,7 +88,7 @@ export function HeroShowcase({ items }: { items: HeroShowcaseItem[] }) {
       </div>
 
       {/* Caption + controls */}
-      <div className="mt-10 flex items-center justify-between gap-4">
+      <div className="mt-8 flex items-center justify-between gap-4 lg:mt-10">
         <Link href={`/work/${current.slug}`} className="group inline-flex min-w-0 items-center gap-3 rounded-full border border-white/15 bg-white/[0.04] py-2 pr-4 pl-2 text-sm transition-colors duration-base ease-soft hover:border-teal-400/60">
           <span className="rounded-full bg-teal-500/20 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-[0.08em] text-teal-300">Live</span>
           <span className="truncate font-semibold text-white">{current.title}</span>
