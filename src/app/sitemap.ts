@@ -11,7 +11,8 @@ const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://ddotsmedia.com";
 export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [services, rules] = await Promise.all([getLiveServices(), getEstimatorRules()]);
+  // A sitemap with fewer URLs beats a 500, so CMS errors fall back to empty lists here.
+  const [services, rules] = await Promise.all([getLiveServices().catch(() => []), getEstimatorRules()]);
   const estimatorReady = (rules.projectTypes ?? []).some((t) => t.enabled !== false);
   const staticPages = [
     { url: "/", priority: 1.0, changeFrequency: "weekly" as const },
@@ -31,7 +32,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: "monthly" as const,
   }));
 
-  const [projects, industries] = await Promise.all([getApprovedProjects(), getIndustries()]);
+  const [projects, industries] = await Promise.all([getApprovedProjects().catch(() => []), getIndustries().catch(() => [])]);
   const workPages = [
     ...projects.map((p) => ({ url: `/work/${p.slug}`, priority: 0.7, changeFrequency: "yearly" as const })),
     ...industries.map((i) => ({ url: `/work/industry/${i.slug}`, priority: 0.6, changeFrequency: "monthly" as const })),
