@@ -9,7 +9,26 @@ const path = require("path");
 const [outDir, list] = process.argv.slice(2);
 const sites = list.trim().split(/\s+/).map((p) => { const i = p.indexOf("="); return { slug: p.slice(0, i), url: p.slice(i + 1) }; });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const settle = async (page) => { await page.waitForLoadState("networkidle", { timeout: 20000 }).catch(() => {}); await sleep(2500); };
+// Wait for the page, close cookie notices, and hide floating widgets (chat bubbles, consent bars) for a clean shot.
+const settle = async (page) => {
+  await page.waitForLoadState("networkidle", { timeout: 20000 }).catch(() => {});
+  await sleep(2000);
+  for (const name of [/^accept all$/i, /^accept$/i, /^essential only$/i, /^got it$/i, /^allow all$/i, /^i agree$/i, /^ok$/i]) {
+    const btn = page.getByRole("button", { name }).first();
+    if (await btn.isVisible().catch(() => false)) { await btn.click({ timeout: 2000 }).catch(() => {}); break; }
+  }
+  await page.evaluate(() => {
+    for (const el of document.querySelectorAll("body *")) {
+      const cs = getComputedStyle(el);
+      if (cs.position !== "fixed" && cs.position !== "sticky") continue;
+      const r = el.getBoundingClientRect();
+      const text = (el.textContent || "").toLowerCase();
+      const floating = r.top > innerHeight * 0.45 && r.width < innerWidth * 0.9;
+      if (floating || /cookie|consent/.test(text) || /whatsapp|chat/.test(el.className + " " + (el.getAttribute("aria-label") || ""))) el.style.setProperty("display", "none", "important");
+    }
+  });
+  await sleep(600);
+};
 
 (async () => {
   const browser = await chromium.launch();

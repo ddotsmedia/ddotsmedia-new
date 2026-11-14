@@ -61,7 +61,7 @@ export default async function WorkPage() {
               {projects.map((p, i) => (
                 <Reveal key={p.id} delay={(i % 3) * 0.06} className={i === 0 ? "md:col-span-2" : undefined}>
                   <div className="h-full">
-                    <ProjectCard project={toCardData(p)} />
+                    <ProjectCard project={toCardData(p)} wide={i === 0} />
                   </div>
                 </Reveal>
               ))}

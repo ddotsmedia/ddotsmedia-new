@@ -75,7 +75,7 @@ export function DeviceStage({
   return (
     <div
       ref={wrapRef}
-      className={cn("relative mx-auto w-full max-w-4xl pb-10 [perspective:1400px]", className)}
+      className={cn("relative mx-auto w-full max-w-4xl pb-10 pr-8 md:pr-12 [perspective:1400px]", className)}
       onPointerMove={onPointerMove}
       onPointerLeave={onPointerLeave}
     >
@@ -97,7 +97,7 @@ export function DeviceStage({
         </DeviceMockup>
 
         {mobileSrc && (
-          <div className="absolute -bottom-8 -right-3 w-[32%] min-w-[120px] max-w-[190px] origin-bottom-right md:-right-8">
+          <div className="absolute -bottom-8 right-0 w-[30%] min-w-[110px] max-w-[180px] origin-bottom-right">
             <DeviceMockup variant="phone" className="w-full max-w-none border-[7px] rounded-[1.8rem]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={mobileSrc} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover object-top" />

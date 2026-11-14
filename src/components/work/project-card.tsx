@@ -2,8 +2,9 @@
 
 import React, { useEffect, useRef } from "react";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Globe } from "lucide-react";
 import { FeatureCard } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 
 export interface ProjectCardData {
   slug: string;
@@ -15,67 +16,66 @@ export interface ProjectCardData {
   technologies: string[];
   poster?: string | null;
   previewImage?: string | null;
+  desktopShot?: string | null;
+  mobileShot?: string | null;
+  liveUrl?: string | null;
   videoWebm?: string | null;
   videoMp4?: string | null;
   favicon?: string | null;
 }
 
-/** Project tile: poster image; video plays on hover (desktop) or when in view (mobile). */
-export function ProjectCard({ project }: { project: ProjectCardData }) {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const hasVideo = Boolean(project.videoWebm || project.videoMp4);
-  const poster = project.poster ?? project.previewImage ?? undefined;
+const host = (u?: string | null) => {
+  try {
+    return u ? new URL(u).hostname.replace(/^www\./, "") : null;
+  } catch {
+    return null;
+  }
+};
 
-  // Mobile: play while in view. Desktop: hover handlers below.
+/**
+ * Showcase tile: browser frame with the full-page desktop screenshot that scrolls top->bottom on hover
+ * (or while in view on touch), plus an overlapping phone frame. Fixed preview height so tiles never stretch.
+ */
+export function ProjectCard({ project, wide = false }: { project: ProjectCardData; wide?: boolean }) {
+  const ref = useRef<HTMLAnchorElement>(null);
+  const desktop = project.desktopShot ?? project.poster ?? project.previewImage ?? null;
+  const domain = host(project.liveUrl);
+
+  // Touch devices have no hover: run the scroll while the tile is in view.
   useEffect(() => {
-    const video = videoRef.current;
-    if (!video || !hasVideo) return;
-    if (!window.matchMedia("(max-width: 767px)").matches) return;
-    const io = new IntersectionObserver(([entry]) => {
-      if (entry?.isIntersecting) void video.play().catch(() => undefined);
-      else video.pause();
-    }, { threshold: 0.6 });
-    io.observe(video);
+    const el = ref.current;
+    if (!el || window.matchMedia("(hover: hover)").matches) return;
+    const io = new IntersectionObserver(([e]) => el.classList.toggle("is-inview", Boolean(e?.isIntersecting)), { threshold: 0.6 });
+    io.observe(el);
     return () => io.disconnect();
-  }, [hasVideo]);
-
-  const play = () => {
-    if (window.matchMedia("(hover: hover)").matches) void videoRef.current?.play().catch(() => undefined);
-  };
-  const pause = () => {
-    videoRef.current?.pause();
-  };
+  }, []);
 
   return (
-    <Link
-      href={`/work/${project.slug}`}
-      className="group block h-full rounded-card focus-visible:outline-accent-yellow"
-      onMouseEnter={play}
-      onFocus={play}
-      onMouseLeave={pause}
-      onBlur={pause}
-    >
-      <FeatureCard className="flex h-full flex-col overflow-hidden p-0 transition-transform duration-base ease-soft group-hover:-translate-y-1">
-        <div className="relative aspect-[16/10] overflow-hidden border-b border-white/10 bg-deep">
-          {hasVideo ? (
-            <video
-              ref={videoRef}
-              poster={poster}
-              preload="none"
-              muted
-              loop
-              playsInline
-              aria-hidden="true"
-              className="absolute inset-0 size-full object-cover object-top"
-            >
-              {project.videoWebm && <source src={project.videoWebm} type="video/webm" />}
-              {project.videoMp4 && <source src={project.videoMp4} type="video/mp4" />}
-            </video>
-          ) : poster ? (
-            /* eslint-disable-next-line @next/next/no-img-element */
-            <img src={poster} alt="" loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover object-top transition-transform duration-slower ease-soft group-hover:scale-[1.03]" />
+    <Link ref={ref} href={`/work/${project.slug}`} className="showcase-card group block h-full rounded-card focus-visible:outline-accent-yellow">
+      <FeatureCard className="flex h-full flex-col overflow-hidden p-0 transition-[transform,box-shadow] duration-base ease-soft group-hover:-translate-y-1 group-hover:shadow-[0_24px_60px_-20px_rgb(23_160_148/0.45)]">
+        {/* Stage */}
+        <div className="showcase-stage relative h-64 overflow-hidden border-b border-white/10 md:h-72">
+          {desktop ? (
+            <>
+              <div className={cn("absolute top-6 left-6 bottom-0 overflow-hidden rounded-t-xl border border-white/15 bg-ink shadow-2xl", project.mobileShot ? "right-16 md:right-20" : "right-6")}>
+                <div className="flex h-7 items-center gap-1.5 border-b border-white/10 bg-white/[0.04] px-3">
+                  <span className="size-2 rounded-full bg-[#ff5f57]" aria-hidden="true" />
+                  <span className="size-2 rounded-full bg-[#febc2e]" aria-hidden="true" />
+                  <span className="size-2 rounded-full bg-[#28c840]" aria-hidden="true" />
+                  {domain && <span className="ml-2 truncate font-mono text-[10px] text-white/45">{domain}</span>}
+                </div>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={desktop} alt={`${project.title} website`} loading="lazy" decoding="async" className="showcase-shot h-[calc(100%-1.75rem)] w-full object-cover" />
+              </div>
+              {project.mobileShot && (
+                <div className={cn("absolute bottom-[-10%] right-4 aspect-[9/19] overflow-hidden rounded-[1.1rem] border-[5px] border-[#1d2b29] bg-ink shadow-[0_18px_40px_rgb(0_0_0/0.55)] transition-transform duration-slow ease-soft group-hover:-translate-y-2", wide ? "w-[22%] md:w-[15%]" : "w-[28%]")}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={project.mobileShot} alt="" loading="lazy" decoding="async" className="showcase-shot size-full object-cover" />
+                </div>
+              )}
+            </>
           ) : (
-            <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-teal-900/60 to-ink p-6 text-center">
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center">
               {project.favicon && (
                 /* eslint-disable-next-line @next/next/no-img-element */
                 <img src={project.favicon} alt="" width={40} height={40} loading="lazy" className="size-10 rounded-tile bg-white/10 p-1" />
@@ -85,13 +85,22 @@ export function ProjectCard({ project }: { project: ProjectCardData }) {
           )}
         </div>
 
+        {/* Copy */}
         <div className="flex flex-1 flex-col gap-3 p-6">
-          <div className="text-[11px] font-bold uppercase tracking-[0.08em] text-teal-300">
-            {project.industry ?? (project.kind === "own-product" ? "Own product" : "Client project")}
-            {project.completedYear ? ` · ${project.completedYear}` : ""}
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-teal-300">
+              {project.industry ?? (project.kind === "own-product" ? "Our product" : "Client project")}
+              {project.completedYear ? ` · ${project.completedYear}` : ""}
+            </span>
+            {domain && (
+              <span className="inline-flex items-center gap-1 font-mono text-[11px] text-white/45">
+                <Globe className="size-3" aria-hidden="true" />
+                {domain}
+              </span>
+            )}
           </div>
-          <h3 className="text-lg font-bold text-white">{project.title}</h3>
-          {project.summary && <p className="text-sm leading-relaxed text-white/55">{project.summary}</p>}
+          <h3 className="text-xl font-bold text-white">{project.title}</h3>
+          {project.summary && <p className="line-clamp-3 text-sm leading-relaxed text-white/60">{project.summary}</p>}
           {project.technologies.length > 0 && (
             <ul className="flex flex-wrap gap-1.5" aria-label="Tech stack">
               {project.technologies.slice(0, 4).map((t) => (
@@ -100,7 +109,7 @@ export function ProjectCard({ project }: { project: ProjectCardData }) {
             </ul>
           )}
           <span className="mt-auto inline-flex items-center gap-1.5 pt-2 text-sm font-bold text-teal-300 transition-colors duration-fast ease-soft group-hover:text-white">
-            View case study <ArrowRight className="size-4" aria-hidden="true" />
+            View case study <ArrowRight className="size-4 transition-transform duration-base ease-soft group-hover:translate-x-1" aria-hidden="true" />
           </span>
         </div>
       </FeatureCard>

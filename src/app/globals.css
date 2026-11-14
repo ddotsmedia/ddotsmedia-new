@@ -303,3 +303,13 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .hero-word, .hero-fade { animation: none }
 }
+
+/* Showcase tiles: tall screenshots glide from top to bottom on hover / in view (object-position is animatable). */
+.showcase-stage { background: radial-gradient(120% 90% at 20% 0%, rgb(23 160 148 / 0.28), transparent 60%), linear-gradient(180deg, #0b1f1c, #071311); }
+.showcase-shot { object-position: top; transition: object-position 7s cubic-bezier(0.45, 0, 0.25, 1); }
+.showcase-card:hover .showcase-shot,
+.showcase-card:focus-visible .showcase-shot,
+.showcase-card.is-inview .showcase-shot { object-position: bottom; }
+@media (prefers-reduced-motion: reduce) {
+  .showcase-shot { transition: none; }
+}
