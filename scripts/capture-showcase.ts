@@ -1,12 +1,12 @@
 /**
  * Captures showcase assets for approved projects and attaches them via the Payload REST API.
  *
- * Per project (clientApproved only, with liveUrl):
+ * Per project (captureStatus pending, or one --id; liveUrl required):
  *   - desktop full-page 1440x900 (capped to 4000px) → WebP
  *   - mobile full-page 390x844 (capped to 4000px) → WebP
  *   - 8s smooth-scroll recording at 1280x800 → WebM (VP9, crf 38) + MP4 (H.264, crf 28), each ≤ 1.5 MB
  *   - poster: first video frame → AVIF
- * Uploads each file to /api/media and PATCHes the project. Failures are logged and skipped.
+ * Uploads each file to /api/media and PATCHes the project (captureStatus done, or failed + captureError).
  *
  * Env: SITE_URL (e.g. https://ddotsmedia.com), PAYLOAD_API_KEY (Users API key, admin or content-editor).
  * Requires ffmpeg on PATH. Run via workflow_dispatch (.github/workflows/capture-showcase.yml).
@@ -17,7 +17,6 @@ import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { chromium, type Browser, type Page } from "playwright";
 import sharp from "sharp";
-import projectList from "./projects.json";
 
 const execFileAsync = promisify(execFile);
 const SITE_URL = (process.env.SITE_URL ?? "").replace(/\/$/, "");
@@ -27,16 +26,30 @@ const MAX_BYTES = 1.5 * 1024 * 1024;
 const MAX_HEIGHT = 4000;
 const VIDEO_SECONDS = 8;
 
-type Entry = { slug: string; title: string; liveUrl?: string; clientApproved?: boolean };
+type Entry = { id: string | number; slug: string; title: string; liveUrl?: string | null };
 type Files = { desktopShot?: string; mobileShot?: string; previewVideo?: string; previewVideoMp4?: string; poster?: string };
 
 const authHeader = { Authorization: `users API-Key ${API_KEY}` };
 
-async function findProjectId(slug: string): Promise<string | null> {
-  const res = await fetch(`${SITE_URL}/api/projects?where[slug][equals]=${encodeURIComponent(slug)}&limit=1&depth=0`);
-  if (!res.ok) return null;
-  const json = (await res.json()) as { docs: { id: string | number }[] };
-  return json.docs[0] ? String(json.docs[0].id) : null;
+/** Authenticated read (API key), so pending and not-yet-public projects are visible to the job. */
+async function listPending(): Promise<Entry[]> {
+  const res = await fetch(`${SITE_URL}/api/projects?where[captureStatus][equals]=pending&limit=100&depth=0`, { headers: authHeader });
+  if (!res.ok) throw new Error(`list pending failed: ${res.status}`);
+  return ((await res.json()) as { docs: Entry[] }).docs;
+}
+
+async function getProject(id: string): Promise<Entry> {
+  const res = await fetch(`${SITE_URL}/api/projects/${encodeURIComponent(id)}?depth=0`, { headers: authHeader });
+  if (!res.ok) throw new Error(`project ${id} not found: ${res.status}`);
+  return (await res.json()) as Entry;
+}
+
+async function markFailed(id: string | number, message: string): Promise<void> {
+  try {
+    await patchProject(String(id), { captureStatus: "failed", captureError: message.slice(0, 500) });
+  } catch (err) {
+    console.error(`  could not mark failed: ${(err as Error).message}`);
+  }
 }
 
 async function uploadMedia(file: string, mime: string, alt: string): Promise<string> {
@@ -50,7 +63,7 @@ async function uploadMedia(file: string, mime: string, alt: string): Promise<str
   return String(json.doc.id);
 }
 
-async function patchProject(id: string, data: Record<string, string>): Promise<void> {
+async function patchProject(id: string, data: Record<string, unknown>): Promise<void> {
   const res = await fetch(`${SITE_URL}/api/projects/${id}`, {
     method: "PATCH",
     headers: { ...authHeader, "Content-Type": "application/json" },
@@ -153,32 +166,47 @@ async function captureProject(browser: Browser, entry: Entry, base: string): Pro
 
 const MIME: Record<string, string> = { ".webp": "image/webp", ".avif": "image/avif", ".webm": "video/webm", ".mp4": "video/mp4" };
 
+/** Modes: --id <id> (one project) or --pending (every project with captureStatus = pending). */
 async function main() {
   if (!SITE_URL || !API_KEY) throw new Error("SITE_URL and PAYLOAD_API_KEY must be set");
   await mkdir(OUT, { recursive: true });
 
-  // Only client-approved projects are captured. Drafts are never visited or uploaded.
-  const entries = (projectList as Entry[]).filter((p) => p.clientApproved === true && p.liveUrl);
-  console.log(`${entries.length} approved project(s) with a live URL`);
+  const args = process.argv.slice(2);
+  const idArg = args.indexOf("--id");
+  let entries: Entry[];
+  if (idArg >= 0 && args[idArg + 1]) entries = [await getProject(args[idArg + 1] as string)];
+  else if (args.includes("--pending")) entries = await listPending();
+  else throw new Error("Use --id <id> or --pending");
+
+  // Projects without a live URL cannot be captured.
+  const queue = entries.filter((p) => {
+    if (p.liveUrl) return true;
+    void markFailed(p.id, "no liveUrl");
+    return false;
+  });
+  console.log(`${queue.length} project(s) to capture`);
 
   const browser = await chromium.launch();
   try {
-    for (const entry of entries) {
+    for (const entry of queue) {
       console.log(`→ ${entry.slug}`);
       try {
-        const id = await findProjectId(entry.slug);
-        if (!id) throw new Error("project not found on server (not seeded or not approved)");
         const files = await captureProject(browser, entry, path.join(OUT, entry.slug));
 
-        const data: Record<string, string> = {};
+        const data: Record<string, unknown> = {};
         for (const [field, file] of Object.entries(files) as [keyof Files, string][]) {
           const mime = MIME[path.extname(file)] ?? "application/octet-stream";
           data[field] = await uploadMedia(file, mime, `${entry.title} — ${field}`);
         }
-        await patchProject(id, data);
+        data.captureStatus = "done";
+        data.captureError = null;
+        data.lastCapturedAt = new Date().toISOString();
+        await patchProject(String(entry.id), data);
         console.log(`  ok ${entry.slug}`);
       } catch (err) {
-        console.error(`  fail ${entry.slug}: ${(err as Error).message}`);
+        const message = (err as Error).message;
+        console.error(`  fail ${entry.slug}: ${message}`);
+        await markFailed(entry.id, message);
       }
     }
   } finally {

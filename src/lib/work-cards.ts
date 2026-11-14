@@ -25,5 +25,6 @@ export function toCardData(p: Project): ProjectCardData {
     previewImage: mediaUrl(p.previewImage as never),
     videoWebm: mediaUrl(p.previewVideo as never),
     videoMp4: mediaUrl(p.previewVideoMp4 as never),
+    favicon: p.siteFavicon ?? null,
   };
 }

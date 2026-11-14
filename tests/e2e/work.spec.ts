@@ -13,6 +13,14 @@ test("draft project slug returns 404", async ({ request }) => {
   expect(res.status()).toBe(404);
 });
 
+test("public project card always has a visual (poster, video, or favicon tile)", async ({ page }) => {
+  await page.goto("/work");
+  const card = page.locator('a[href^="/work/"]').filter({ has: page.locator("h3") }).first();
+  if ((await card.count()) === 0) test.skip(true, "no approved projects");
+  // Either a poster/video element, or the fallback tile that shows the project title.
+  await expect(card.locator("img, video, span.font-bold").first()).toBeVisible();
+});
+
 test("carousel: ArrowRight changes the slide", async ({ page }) => {
   await page.goto("/");
   const carousel = page.getByRole("region", { name: "Featured work" });

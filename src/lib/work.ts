@@ -34,6 +34,7 @@ export interface Project {
   previewVideoMp4?: MediaDoc | number | string | null;
   poster?: MediaDoc | number | string | null;
   featured?: boolean | null;
+  siteFavicon?: string | null;
   industries?: (Industry | number | string)[] | null;
   relatedServices?: ({ id: number | string; slug: string; title: string } | number | string)[] | null;
   technologies?: { name: string; role?: string | null }[] | null;
@@ -58,7 +59,7 @@ export type LayoutBlock =
       afterLabel?: string | null;
     };
 
-const PUBLISHED = { status: { not_in: ["archived", "draft"] } };
+const PUBLISHED = { status: { not_in: ["draft", "internal", "prototype", "archived"] } };
 
 /** Approved, non-archived projects. Optional filters by industry id or service id. */
 export async function getApprovedProjects(filter?: { industryId?: number | string; serviceId?: number | string; featuredOnly?: boolean }): Promise<Project[]> {

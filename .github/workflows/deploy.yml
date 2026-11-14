@@ -107,6 +107,7 @@ jobs:
             EMAIL_FROM=${{ secrets.EMAIL_FROM }}
             EMAIL_NOTIFY_TO=${{ secrets.EMAIL_NOTIFY_TO }}
             TURNSTILE_SECRET_KEY=${{ secrets.TURNSTILE_SECRET_KEY }}
+            DISPATCH_TOKEN=${{ secrets.DISPATCH_TOKEN }}
             ENVEOF
             chmod 600 $APP_DIR/.env.app
             # Separate override file: the server's own compose file is never edited.

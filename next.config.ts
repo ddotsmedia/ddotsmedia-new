@@ -30,6 +30,7 @@ const nextConfig: NextConfig = {
   output: "standalone",
   reactStrictMode: false,
   poweredByHeader: false,
+  serverExternalPackages: ["sharp"],
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "**.ddotsmedia.com" },

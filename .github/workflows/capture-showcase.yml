@@ -1,9 +1,14 @@
 name: Capture showcase assets
 
-# Manual only. Captures screenshots and preview videos of approved projects and attaches them in Payload.
+# Captures screenshots and preview videos for projects with captureStatus = pending, and attaches them in Payload.
+# Triggers: a new/changed project (repository_dispatch from Payload), manual run, and hourly sweep.
 # No deploy step.
 on:
+  repository_dispatch:
+    types: [capture-project]
   workflow_dispatch:
+  schedule:
+    - cron: "17 * * * *"
 
 jobs:
   capture:
@@ -21,7 +26,12 @@ jobs:
       - run: npm ci --legacy-peer-deps
       - run: npx playwright install --with-deps chromium
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
-      - run: npx tsx scripts/capture-showcase.ts
+      - name: Capture one project (dispatch)
+        if: github.event_name == 'repository_dispatch'
+        run: npx tsx scripts/capture-showcase.ts --id "${{ github.event.client_payload.id }}"
+      - name: Capture all pending (manual or hourly)
+        if: github.event_name != 'repository_dispatch'
+        run: npx tsx scripts/capture-showcase.ts --pending
       - uses: actions/upload-artifact@v4
         if: always()
         with:

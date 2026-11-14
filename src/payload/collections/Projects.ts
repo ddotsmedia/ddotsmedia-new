@@ -1,17 +1,26 @@
 import type { CollectionConfig, Where } from "payload";
 import { projectLayoutBlocks } from "../blocks/project-blocks";
+import { validateHttpsUrl } from "../../lib/url";
+import { beforeChangeProject, afterChangeProject, afterDeleteProject } from "../hooks/project-preview";
+
+const projectHooks = {
+  beforeChange: [beforeChangeProject],
+  afterChange: [afterChangeProject],
+  afterDelete: [afterDeleteProject],
+};
 
 /** Public visibility: client-approved and published (not draft or archived). */
 const PUBLIC_PROJECT_WHERE: Where = {
-  and: [{ clientApproved: { equals: true } }, { status: { not_in: ["archived", "draft"] } }],
+  and: [{ clientApproved: { equals: true } }, { status: { not_in: ["draft", "internal", "prototype", "archived"] } }],
 };
 
 export const Projects: CollectionConfig = {
   slug: "projects",
+  hooks: projectHooks,
   admin: {
     useAsTitle: "title",
     group: "Portfolio",
-    defaultColumns: ["title", "category", "status", "featured", "updatedAt"],
+    defaultColumns: ["title", "liveUrl", "captureStatus", "clientApproved", "status"],
     description: "Manage your portfolio projects — add screenshots, tech stack, live URLs and case studies.",
     listSearchableFields: ["title", "summary", "liveUrl"],
     pagination: { defaultLimit: 20 },
@@ -46,8 +55,7 @@ export const Projects: CollectionConfig = {
     {
       name: "status",
       type: "select",
-      required: true,
-      defaultValue: "draft",
+      defaultValue: "live",
       admin: { position: "sidebar" },
       options: [
         { label: "📝 Draft",        value: "draft" },
@@ -124,7 +132,7 @@ export const Projects: CollectionConfig = {
     {
       name: "kind",
       type: "select",
-      required: true,
+      required: false,
       defaultValue: "client",
       options: [
         { label: "Client project", value: "client" },
@@ -133,13 +141,37 @@ export const Projects: CollectionConfig = {
       admin: { position: "sidebar" },
     },
     {
+      name: "captureStatus",
+      type: "select",
+      label: "Preview capture",
+      options: [
+        { label: "Pending", value: "pending" },
+        { label: "Done", value: "done" },
+        { label: "Failed", value: "failed" },
+      ],
+      admin: { position: "sidebar", readOnly: true },
+    },
+    { name: "captureError", type: "textarea", label: "Capture error", admin: { position: "sidebar", readOnly: true } },
+    { name: "siteFavicon", type: "text", label: "Site favicon URL", admin: { position: "sidebar", readOnly: true } },
+    { name: "lastCapturedAt", type: "date", label: "Last captured", admin: { position: "sidebar", readOnly: true, date: { pickerAppearance: "dayAndTime" } } },
+    {
+      name: "publicStatus",
+      type: "ui",
+      admin: { position: "sidebar", components: { Field: "@/payload/components/PublicStatus" } },
+    },
+    {
+      name: "recapture",
+      type: "ui",
+      admin: { position: "sidebar", components: { Field: "@/payload/components/RecapturePreview" } },
+    },
+    {
       name: "clientApproved",
       type: "checkbox",
       defaultValue: false,
-      label: "✅ Client approved — publish on /work",
+      label: "Show on website",
       admin: {
         position: "sidebar",
-        description: "Nothing renders publicly until this is ticked. Own products must still be approved by their owner.",
+        description: "Off by default. Only projects that are on, not draft/internal/prototype/archived, appear publicly.",
       },
     },
     {
@@ -183,7 +215,7 @@ export const Projects: CollectionConfig = {
                 {
                   name: "title",
                   type: "text",
-                  required: true,
+                  required: false,
                   label: "Project Title",
                   admin: {
                     description: "The name shown on cards and in the page title.",
@@ -194,7 +226,7 @@ export const Projects: CollectionConfig = {
                 {
                   name: "slug",
                   type: "text",
-                  required: true,
+                  required: false,
                   unique: true,
                   label: "URL Slug",
                   admin: {
@@ -208,7 +240,7 @@ export const Projects: CollectionConfig = {
             {
               name: "summary",
               type: "textarea",
-              required: true,
+              required: false,
               maxLength: 300,
               label: "Short Description",
               admin: {
@@ -224,6 +256,8 @@ export const Projects: CollectionConfig = {
                   name: "liveUrl",
                   type: "text",
                   label: "🌐 Live URL",
+                  required: true,
+                  validate: validateHttpsUrl,
                   admin: {
                     description: "Full URL including https://",
                     width: "60%",
@@ -301,7 +335,7 @@ export const Projects: CollectionConfig = {
                 {
                   name: "text",
                   type: "text",
-                  required: true,
+                  required: false,
                   label: "Highlight",
                   admin: { placeholder: "e.g. 10,000+ registered job seekers" },
                 },
@@ -321,7 +355,7 @@ export const Projects: CollectionConfig = {
                     {
                       name: "name",
                       type: "text",
-                      required: true,
+                      required: false,
                       label: "Technology",
                       admin: { width: "60%", placeholder: "e.g. Next.js, PostgreSQL, Docker" },
                     },
@@ -418,7 +452,7 @@ export const Projects: CollectionConfig = {
               },
               maxRows: 10,
               fields: [
-                { name: "image",   type: "upload", relationTo: "media", required: true, label: "Screenshot" },
+                { name: "image",   type: "upload", relationTo: "media", required: false, label: "Screenshot" },
                 { name: "caption", type: "text",   label: "Caption", admin: { placeholder: "Brief description of what this screenshot shows" } },
               ],
             },

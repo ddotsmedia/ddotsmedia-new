@@ -17,6 +17,7 @@ export interface ProjectCardData {
   previewImage?: string | null;
   videoWebm?: string | null;
   videoMp4?: string | null;
+  favicon?: string | null;
 }
 
 /** Project tile: poster image; video plays on hover (desktop) or when in view (mobile). */
@@ -73,7 +74,15 @@ export function ProjectCard({ project }: { project: ProjectCardData }) {
           ) : poster ? (
             /* eslint-disable-next-line @next/next/no-img-element */
             <img src={poster} alt="" loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover object-top transition-transform duration-slower ease-soft group-hover:scale-[1.03]" />
-          ) : null}
+          ) : (
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-teal-900/60 to-ink p-6 text-center">
+              {project.favicon && (
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img src={project.favicon} alt="" width={40} height={40} loading="lazy" className="size-10 rounded-tile bg-white/10 p-1" />
+              )}
+              <span className="text-sm font-bold text-white/80">{project.title}</span>
+            </div>
+          )}
         </div>
 
         <div className="flex flex-1 flex-col gap-3 p-6">
