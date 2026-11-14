@@ -190,12 +190,10 @@ const SEED_SERVICE_PAGES = [
 ];
 
 export async function POST(req: NextRequest) {
-  // Seed is disabled unless SEED_SECRET is set; secret travels in a header, never the URL
-  const secret = process.env.SEED_SECRET;
-  if (!secret) return NextResponse.json({ error: "Not found" }, { status: 404 });
-  if (req.headers.get("x-seed-secret") !== secret) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  // Admin-only: authenticated Payload session (cookie or bearer) with role "admin".
+  const authPayload = await getPayload({ config: configPromise });
+  const { user } = await authPayload.auth({ headers: req.headers });
+  if (user?.role !== "admin") return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   const payload = await getPayload({ config: configPromise });
   const results: any[] = [];

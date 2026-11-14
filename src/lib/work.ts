@@ -52,13 +52,13 @@ export type LayoutBlock =
       afterLabel?: string | null;
     };
 
-const NOT_ARCHIVED = { status: { not_equals: "archived" } };
+const PUBLISHED = { status: { not_in: ["archived", "draft"] } };
 
 /** Approved, non-archived projects. Optional filters by industry id or service id. */
 export async function getApprovedProjects(filter?: { industryId?: number | string; serviceId?: number | string }): Promise<Project[]> {
   try {
     const payload = await getPayload({ config: configPromise });
-    const and: Record<string, unknown>[] = [{ clientApproved: { equals: true } }, NOT_ARCHIVED];
+    const and: Record<string, unknown>[] = [{ clientApproved: { equals: true } }, PUBLISHED];
     if (filter?.industryId !== undefined) and.push({ industries: { contains: filter.industryId } });
     if (filter?.serviceId !== undefined) and.push({ relatedServices: { contains: filter.serviceId } });
     const result = await payload.find({
@@ -81,7 +81,7 @@ export async function getApprovedProjectBySlug(slug: string): Promise<Project | 
     const payload = await getPayload({ config: configPromise });
     const result = await payload.find({
       collection: "projects",
-      where: { and: [{ slug: { equals: slug } }, { clientApproved: { equals: true } }, NOT_ARCHIVED] as never },
+      where: { and: [{ slug: { equals: slug } }, { clientApproved: { equals: true } }, PUBLISHED] as never },
       limit: 1,
       depth: 2,
     });

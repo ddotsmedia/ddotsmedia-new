@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const industry = await getIndustryBySlug(slug);
   if (!industry) return { title: "Industry not found" };
   return {
-    title: `${industry.name} Case Studies | Ddotsmedia`,
+    title: `${industry.name} Case Studies`,
     description: industry.description || `Ddotsmedia projects for ${industry.name} businesses.`,
     alternates: { canonical: `/work/industry/${slug}` },
   };

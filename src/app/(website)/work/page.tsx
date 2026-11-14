@@ -8,7 +8,7 @@ import { Heading } from "@/components/ui/heading";
 import { ProjectGrid } from "@/components/work/project-grid";
 
 export const metadata: Metadata = {
-  title: "Work — Case Studies & Projects | Ddotsmedia",
+  title: "Work — Case Studies & Projects",
   description: "Client projects and own products delivered by Ddotsmedia Technologies in the UAE.",
   alternates: { canonical: "/work" },
 };

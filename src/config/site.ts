@@ -19,7 +19,7 @@ export const siteConfig = {
   nav: {
     main: [
       { label: "Services", href: "/services" },
-      { label: "Portfolio", href: "/work" },
+      { label: "Work", href: "/work" },
       {
         label: "Company",
         href: "/about",
@@ -37,7 +37,7 @@ export const siteConfig = {
     services: [{ label: "All Services", href: "/services" }],
     company: [
       { label: "About Us", href: "/about" },
-      { label: "Portfolio", href: "/work" },
+      { label: "Work", href: "/work" },
       { label: "Careers", href: "/careers" },
     ],
     legal: [

@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const service = await getLiveServiceBySlug(slug);
   if (!service) return { title: "Service not found" };
-  const title = `${service.title} Company in UAE | DDotsMedia`;
+  const title = `${service.title} Company in UAE`;
   const description = service.seo?.description || service.shortDescription;
   const url = `${siteConfig.url}/services/${service.slug}`;
   return {

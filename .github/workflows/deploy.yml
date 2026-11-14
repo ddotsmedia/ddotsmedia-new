@@ -98,6 +98,21 @@ jobs:
               cd /opt/ddotsmedia-web && docker compose down
             fi
             echo "${{ secrets.GHCR_TOKEN }}" | docker login ghcr.io -u ddotsmedia --password-stdin
+            # App env (email) from GitHub secrets — written only inside /opt/ddotsmedia-web, mode 600.
+            mkdir -p /opt/ddotsmedia-web
+            umask 077
+            cat > /opt/ddotsmedia-web/.env.app <<'ENVEOF'
+            RESEND_API_KEY=${{ secrets.RESEND_API_KEY }}
+            EMAIL_FROM=${{ secrets.EMAIL_FROM }}
+            EMAIL_NOTIFY_TO=${{ secrets.EMAIL_NOTIFY_TO }}
+            ENVEOF
+            chmod 600 /opt/ddotsmedia-web/.env.app
+            # Idempotent: reference the env file from the web service only if not already present.
+            WEB_COMPOSE=/opt/ddotsmedia-web/docker-compose.yml
+            if [ -f "$WEB_COMPOSE" ] && ! grep -q "\.env\.app" "$WEB_COMPOSE"; then
+              cp "$WEB_COMPOSE" "$WEB_COMPOSE.bak"
+              sed -i '/^  web:/a\    env_file:\n      - .env.app' "$WEB_COMPOSE"
+            fi
             cd /opt/ddotsmedia-new
             docker compose pull web
             docker compose up -d

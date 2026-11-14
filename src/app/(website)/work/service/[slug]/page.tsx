@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const service = await getLiveServiceBySlug(slug);
   if (!service) return { title: "Service not found" };
   return {
-    title: `${service.title} Case Studies | Ddotsmedia`,
+    title: `${service.title} Case Studies`,
     description: `Ddotsmedia case studies for ${service.title.toLowerCase()} in the UAE.`,
     alternates: { canonical: `/work/service/${slug}` },
   };

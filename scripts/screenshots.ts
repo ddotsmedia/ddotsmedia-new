@@ -5,14 +5,13 @@
  * NOTHING IS UPLOADED OR PUBLISHED. Review the files and upload them manually to Payload Media.
  *
  * Usage:  npm run screenshots
- * Env:    SITE_URL (default http://localhost:3001) — Payload REST is read from here.
+ * Input:  scripts/projects.json (slug, liveUrl). Only list projects the client has approved.
  */
-import { mkdir } from "node:fs/promises";
+import { mkdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { chromium } from "playwright";
 import sharp from "sharp";
 
-const SITE_URL = process.env.SITE_URL ?? "http://localhost:3001";
 const OUT_DIR = path.resolve(process.cwd(), "screenshots");
 
 const VIEWPORTS = [
@@ -25,12 +24,10 @@ interface ProjectRow {
   liveUrl?: string | null;
 }
 
+/** Reads scripts/projects.json: [{ "slug": "...", "liveUrl": "https://..." }]. */
 async function fetchProjects(): Promise<ProjectRow[]> {
-  // Public REST read only returns clientApproved projects.
-  const res = await fetch(`${SITE_URL}/api/projects?limit=200&depth=0`);
-  if (!res.ok) throw new Error(`Projects request failed: ${res.status}`);
-  const json = (await res.json()) as { docs: ProjectRow[] };
-  return json.docs;
+  const file = path.resolve(process.cwd(), "scripts/projects.json");
+  return JSON.parse(await readFile(file, "utf8")) as ProjectRow[];
 }
 
 async function main() {

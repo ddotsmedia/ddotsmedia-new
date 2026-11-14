@@ -70,7 +70,7 @@ export const metadata: Metadata = {
 export default function WebsiteLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning className={`${manrope.variable} ${jetbrainsMono.variable} ${notoKufiArabic.variable}`}>
-      <body className="antialiased">
+      <body className="antialiased bg-ink">
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>

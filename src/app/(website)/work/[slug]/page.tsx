@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!project) return { title: "Case study not found" };
   const description = project.summary || `${project.title} — case study by Ddotsmedia Technologies.`;
   return {
-    title: `${project.title} — Case Study | Ddotsmedia`,
+    title: `${project.title} — Case Study`,
     description,
     alternates: { canonical: `/work/${project.slug}` },
   };

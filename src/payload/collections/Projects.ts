@@ -1,5 +1,10 @@
-import type { CollectionConfig } from "payload";
+import type { CollectionConfig, Where } from "payload";
 import { projectLayoutBlocks } from "../blocks/project-blocks";
+
+/** Public visibility: client-approved and published (not draft or archived). */
+const PUBLIC_PROJECT_WHERE: Where = {
+  and: [{ clientApproved: { equals: true } }, { status: { not_in: ["archived", "draft"] } }],
+};
 
 export const Projects: CollectionConfig = {
   slug: "projects",
@@ -13,7 +18,7 @@ export const Projects: CollectionConfig = {
   },
   access: {
     // Public visitors only ever see projects the client has approved.
-    read: ({ req }) => (req.user ? true : { clientApproved: { equals: true } }),
+    read: ({ req }) => (req.user ? true : PUBLIC_PROJECT_WHERE),
     create: ({ req }) => ["admin", "content-editor"].includes(req.user?.role ?? ""),
     update: ({ req }) => ["admin", "content-editor"].includes(req.user?.role ?? ""),
     delete: ({ req }) => req.user?.role === "admin",
@@ -42,9 +47,10 @@ export const Projects: CollectionConfig = {
       name: "status",
       type: "select",
       required: true,
-      defaultValue: "live",
+      defaultValue: "draft",
       admin: { position: "sidebar" },
       options: [
+        { label: "📝 Draft",        value: "draft" },
         { label: "🟢 Live",         value: "live" },
         { label: "✅ Completed",     value: "completed" },
         { label: "🔧 In Progress",   value: "in-progress" },
