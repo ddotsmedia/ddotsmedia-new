@@ -33,9 +33,11 @@ const SEED_JOBS = [
   },
 ];
 
-export async function GET(req: NextRequest) {
-  const token = req.nextUrl.searchParams.get("token");
-  if (token !== process.env.SEED_SECRET && token !== process.env.PAYLOAD_SECRET) {
+export async function POST(req: NextRequest) {
+  // Seed is disabled unless SEED_SECRET is set; secret travels in a header, never the URL
+  const secret = process.env.SEED_SECRET;
+  if (!secret) return NextResponse.json({ error: "Not found" }, { status: 404 });
+  if (req.headers.get("x-seed-secret") !== secret) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 

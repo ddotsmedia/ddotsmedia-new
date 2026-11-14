@@ -150,11 +150,12 @@ const SEED_PROJECTS = [
   },
 ];
 
-export async function GET(req: NextRequest) {
-  // Basic security: require a secret token
-  const token = req.nextUrl.searchParams.get("token");
-  if (token !== process.env.SEED_SECRET && token !== process.env.PAYLOAD_SECRET) {
-    return NextResponse.json({ error: "Unauthorized — pass ?token=<PAYLOAD_SECRET>" }, { status: 401 });
+export async function POST(req: NextRequest) {
+  // Seed is disabled unless SEED_SECRET is set; secret travels in a header, never the URL
+  const secret = process.env.SEED_SECRET;
+  if (!secret) return NextResponse.json({ error: "Not found" }, { status: 404 });
+  if (req.headers.get("x-seed-secret") !== secret) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
   try {
