@@ -12,6 +12,10 @@ export const siteConfig = {
   description:
     "Software development, digital transformation and IT solutions for ambitious businesses in the UAE.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://ddotsmedia.com",
+  // Fallbacks when Site Settings is empty or unavailable (owner-provided).
+  phone: "+971509379212",
+  whatsapp: "+971509379212",
+  email: "info@ddotsmedia.com",
   locale: "en-AE",
   twitterHandle: "@ddotsmedia",
 

@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { Menu, X, ChevronDown } from "lucide-react";
+import { Menu, X, ChevronDown, Phone, Mail, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
@@ -9,7 +9,22 @@ import { Logo } from "@/components/brand/logo";
 
 const linkClass = "block rounded-tile px-3 py-2 text-sm font-medium text-white/80 transition-colors duration-fast ease-soft hover:bg-white/10 hover:text-white";
 
-export function Header() {
+export interface HeaderContact {
+  phone: string;
+  whatsapp: string;
+  email: string;
+}
+
+/** "+971509379212" -> "+971 50 937 9212" for display; links use the raw digits. */
+function prettyUae(n: string) {
+  const d = n.replace(/\D/g, "");
+  const m = d.match(/^971(\d{2})(\d{3})(\d{4})$/);
+  return m ? `+971 ${m[1]} ${m[2]} ${m[3]}` : n;
+}
+
+export function Header({ contact }: { contact: HeaderContact }) {
+  const tel = contact.phone.replace(/[^\d+]/g, "");
+  const wa = contact.whatsapp.replace(/\D/g, "");
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
@@ -28,6 +43,32 @@ export function Header() {
         scrolled ? "border-b border-white/10 bg-ink/80 backdrop-blur-md" : "bg-transparent"
       )}
     >
+      {/* Contact bar: folds away once the page is scrolled */}
+      <div className={cn("overflow-hidden border-b border-white/10 bg-deep/90 text-xs transition-[max-height,opacity] duration-base ease-soft", scrolled ? "max-h-0 border-transparent opacity-0" : "max-h-10 opacity-100")}>
+        <div className="container flex h-9 items-center justify-between gap-4">
+          <a href={`mailto:${contact.email}`} className="hidden items-center gap-1.5 text-white/60 transition-colors duration-fast hover:text-white sm:inline-flex">
+            <Mail className="size-3.5" aria-hidden="true" /> {contact.email}
+          </a>
+          <div className="flex w-full items-center justify-between gap-4 sm:w-auto sm:justify-end">
+            {tel && (
+              <a href={`tel:${tel}`} className="inline-flex items-center gap-1.5 font-semibold text-white/85 transition-colors duration-fast hover:text-white" aria-label={`Call ${prettyUae(contact.phone)}`}>
+                <Phone className="size-3.5 text-teal-300" aria-hidden="true" /> {prettyUae(contact.phone)}
+              </a>
+            )}
+            {wa && (
+              <a
+                href={`https://wa.me/${wa}?text=${encodeURIComponent("Hello Ddotsmedia, I'd like to discuss a project.")}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full bg-whatsapp/15 px-2.5 py-0.5 font-semibold text-[#4ade80] transition-colors duration-fast hover:bg-whatsapp/25"
+              >
+                <MessageCircle className="size-3.5" aria-hidden="true" /> WhatsApp
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+
       <nav className="container flex h-16 items-center justify-between md:h-18" aria-label="Main navigation">
         <Link href="/" className="flex items-center gap-2" aria-label="Ddotsmedia home">
           <Logo />

@@ -4,7 +4,7 @@ import { OrganizationJsonLd } from "@/components/seo/json-ld";
 import { Header } from "@/components/navigation/header";
 import { Footer } from "@/components/layout/footer";
 import { getSiteSettings } from "@/lib/site-settings";
-import { WhatsAppButton } from "@/components/analytics/whatsapp-button";
+import { WhatsAppChat } from "@/components/analytics/whatsapp-chat";
 import { AnalyticsConsent } from "@/components/analytics/analytics-consent";
 import { siteConfig } from "@/config/site";
 import { Manrope, JetBrains_Mono, Noto_Kufi_Arabic } from "next/font/google";
@@ -75,7 +75,12 @@ export const metadata: Metadata = {
 
 export default async function WebsiteLayout({ children }: { children: React.ReactNode }) {
   const settings = await getSiteSettings();
-  const whatsapp = settings?.contact?.whatsapp ?? "";
+  const whatsapp = settings?.contact?.whatsapp || siteConfig.whatsapp;
+  const contact = {
+    phone: settings?.contact?.phone || siteConfig.phone,
+    whatsapp,
+    email: settings?.contact?.email || siteConfig.email,
+  };
   return (
     <html lang="en" suppressHydrationWarning className={`${manrope.variable} ${jetbrainsMono.variable} ${notoKufiArabic.variable}`}>
       <body className="antialiased bg-ink">
@@ -83,12 +88,12 @@ export default async function WebsiteLayout({ children }: { children: React.Reac
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
-        <Header />
+        <Header contact={contact} />
         <main id="main-content" tabIndex={-1} className="flex flex-col min-h-screen">
           {children}
         </main>
         <Footer />
-        {whatsapp && <WhatsAppButton number={whatsapp} />}
+        {whatsapp && <WhatsAppChat number={whatsapp} />}
         <AnalyticsConsent gaId={settings?.analytics?.gtagId} clarityId={settings?.analytics?.clarityId} />
       </body>
     </html>
