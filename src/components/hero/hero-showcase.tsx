@@ -109,7 +109,7 @@ export function HeroProjectStrip({ items }: { items: { slug: string; title: stri
   return (
     <div className="mt-8 lg:hidden">
       <div className="mb-3 text-[11px] font-bold uppercase tracking-[0.1em] text-teal-300">Live projects</div>
-      <ul className="-mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none]">
+      <ul className="-mx-4 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none]">
         {items.map((it) => (
           <li key={it.slug} className="w-40 shrink-0 snap-start">
             <Link href={`/work/${it.slug}`} className="block overflow-hidden rounded-xl border border-white/12 bg-deep">
