@@ -10,8 +10,34 @@ on:
   schedule:
     - cron: "17 * * * *"
 
+concurrency:
+  group: capture-showcase
+  cancel-in-progress: false
+
 jobs:
+  # Cheap gate: skip the heavy job when the key is missing or (hourly) nothing is pending.
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      pending: ${{ steps.c.outputs.pending }}
+    steps:
+      - id: c
+        env:
+          SITE_URL: https://ddotsmedia.com
+          PAYLOAD_API_KEY: ${{ secrets.PAYLOAD_API_KEY }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ -z "$PAYLOAD_API_KEY" ]; then echo "::notice::PAYLOAD_API_KEY not set; skipping"; echo "pending=0" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ "$EVENT" != "schedule" ]; then echo "pending=1" >> "$GITHUB_OUTPUT"; exit 0; fi
+          n=$(curl -sf -H "Authorization: users API-Key $PAYLOAD_API_KEY" \
+            "$SITE_URL/api/projects?where%5BcaptureStatus%5D%5Bequals%5D=pending&limit=1&depth=0" | jq -r '.totalDocs // 0') || n=0
+          echo "pending projects: $n"
+          echo "pending=$n" >> "$GITHUB_OUTPUT"
+
   capture:
+    needs: check
+    if: needs.check.outputs.pending != '0'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
