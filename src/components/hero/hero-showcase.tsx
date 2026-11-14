@@ -11,6 +11,8 @@ export interface HeroShowcaseItem {
   domain: string | null;
   desktop: string | null;
   mobile: string | null;
+  /** Small placeholder shown in the frames until the full screenshot loads. */
+  thumb?: string | null;
 }
 
 const INTERVAL = 5500;
@@ -73,14 +75,14 @@ export function HeroShowcase({ items }: { items: HeroShowcaseItem[] }) {
               </div>
               {it.desktop && near(i) && (
                 /* eslint-disable-next-line @next/next/no-img-element */
-                <img src={it.desktop} alt={`${it.title} website`} loading="lazy" decoding="async" className="hero-shot h-[calc(100%-2rem)] w-full object-cover" />
+                <img src={it.desktop} alt={`${it.title} website`} style={it.thumb ? { backgroundImage: `url(${it.thumb})` } : undefined} loading="lazy" decoding="async" className="hero-shot h-[calc(100%-2rem)] w-full bg-cover bg-top object-cover" />
               )}
             </div>
             {/* Phone */}
             {it.mobile && near(i) && (
               <div className="absolute -bottom-4 right-0 aspect-[9/19] w-[26%] overflow-hidden rounded-[1rem] border-[4px] lg:-bottom-6 lg:rounded-[1.4rem] lg:border-[6px] border-[#1d2b29] bg-ink shadow-[0_24px_50px_rgb(0_0_0/0.6)]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={it.mobile} alt="" loading="lazy" decoding="async" className="hero-shot size-full object-cover" />
+                <img src={it.mobile} alt="" style={it.thumb ? { backgroundImage: `url(${it.thumb})` } : undefined} loading="lazy" decoding="async" className="hero-shot size-full bg-cover bg-top object-cover" />
               </div>
             )}
           </div>
