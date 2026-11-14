@@ -11,8 +11,9 @@ export const metadata: Metadata = {
 
 export const revalidate = 300;
 
-export default async function RequestQuotePage() {
+export default async function RequestQuotePage({ searchParams }: { searchParams: Promise<{ service?: string; budget?: string }> }) {
   const services = await getLiveServices();
+  const { service, budget } = await searchParams;
   return (
     <>
       <section className="pt-24 pb-16 bg-teal-950 text-white">
@@ -27,7 +28,7 @@ export default async function RequestQuotePage() {
 
       <section className="section bg-white">
         <div className="container max-w-3xl">
-          <ProjectBriefForm services={services.map((s) => ({ title: s.title }))} />
+          <ProjectBriefForm services={services.map((s) => ({ title: s.title }))} initial={{ serviceType: service, budget }} />
         </div>
       </section>
     </>

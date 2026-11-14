@@ -40,7 +40,20 @@ const STEP_FIELDS: (keyof BriefForm)[][] = [
 
 const STEP_TITLES = ["Service", "Goals", "Budget & timeline", "Your details"];
 
-export function ProjectBriefForm({ services }: { services: { title: string }[] }) {
+export function ProjectBriefForm({
+  services,
+  initial,
+}: {
+  services: { title: string }[];
+  /** Prefill from /estimate (service, budget bucket). When present, the saved draft is not restored. */
+  initial?: { serviceType?: string; budget?: string };
+}) {
+  const hasInitial = Boolean(initial?.serviceType || initial?.budget);
+  const prefilledBudget = (BUDGET_OPTIONS as readonly string[]).includes(initial?.budget ?? "") ? initial?.budget : undefined;
+  const serviceOptions = [
+    ...services.map((s) => s.title),
+    ...(initial?.serviceType && !services.some((s) => s.title === initial.serviceType) ? [initial.serviceType] : []),
+  ];
   const [step, setStep] = useState(0);
   const [status, setStatus] = useState<"idle" | "submitting" | "done" | "error">("idle");
   const [error, setError] = useState<string | null>(null);
@@ -56,14 +69,14 @@ export function ProjectBriefForm({ services }: { services: { title: string }[] }
   } = useForm<BriefForm>({
     resolver: zodResolver(briefSchema),
     mode: "onTouched",
-    defaultValues: { serviceType: "", goals: [], budget: undefined, timeline: undefined, consent: undefined } as unknown as BriefForm,
+    defaultValues: { serviceType: initial?.serviceType ?? "", goals: [], budget: prefilledBudget, timeline: undefined, consent: undefined } as unknown as BriefForm,
   });
 
   // Restore draft from sessionStorage (per tab; cleared after a successful send).
   useEffect(() => {
     try {
       const raw = sessionStorage.getItem(DRAFT_KEY);
-      if (raw) reset(JSON.parse(raw) as BriefForm);
+      if (raw && !hasInitial) reset(JSON.parse(raw) as BriefForm);
     } catch {
       // ignore corrupt drafts
     }
@@ -137,8 +150,8 @@ export function ProjectBriefForm({ services }: { services: { title: string }[] }
           <Label htmlFor="serviceType">Service</Label>
           <select id="serviceType" {...register("serviceType")} className="h-11 w-full rounded-md border border-slate-300 bg-white px-3 text-sm">
             <option value="">Select a service</option>
-            {services.map((s) => (
-              <option key={s.title} value={s.title}>{s.title}</option>
+            {serviceOptions.map((title) => (
+              <option key={title} value={title}>{title}</option>
             ))}
             <option value="Not sure yet">Not sure yet</option>
           </select>

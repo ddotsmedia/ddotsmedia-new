@@ -1,0 +1,39 @@
+import type { Metadata } from "next";
+import { Badge } from "@/components/ui/badge";
+import { EstimatorForm, type EstimatorOptions } from "@/components/estimate/estimator-form";
+import { getEstimatorRules } from "@/lib/estimator";
+
+export const metadata: Metadata = {
+  title: "Project Cost Estimator — Ddotsmedia Technologies",
+  description: "Get an indicative AED price range for your project in minutes, then request an exact quote.",
+  alternates: { canonical: "/estimate" },
+};
+
+export const revalidate = 300;
+
+export default async function EstimatePage() {
+  const rules = await getEstimatorRules();
+  const options: EstimatorOptions = {
+    projectTypes: (rules.projectTypes ?? []).filter((t) => t.enabled !== false).map((t) => ({ key: t.key, label: t.label })),
+    addOns: (rules.addOns ?? []).map((a) => ({ key: a.key, label: a.label, unitLabel: a.unitLabel ?? "unit", maxUnits: a.maxUnits ?? 20 })),
+  };
+
+  return (
+    <>
+      <section className="pt-24 pb-16 bg-teal-950 text-white">
+        <div className="container max-w-3xl">
+          <Badge className="mb-4 bg-teal-600/20 text-teal-300 border-teal-600/30">Estimator</Badge>
+          <h1 className="text-heading-1 font-bold text-white mb-5">Project cost estimator</h1>
+          <p className="text-white/70 text-xl leading-relaxed">
+            Choose a project type and scope to see an indicative AED range. The exact price comes from a proposal.
+          </p>
+        </div>
+      </section>
+      <section className="section bg-white">
+        <div className="container max-w-3xl">
+          <EstimatorForm options={options} />
+        </div>
+      </section>
+    </>
+  );
+}

@@ -33,6 +33,7 @@ import { JobListings } from "./collections/JobListings";
 import { SiteSettings } from "./globals/SiteSettings";
 import { CompanySettings } from "./globals/CompanySettings";
 import { StatsNumbers } from "./globals/StatsNumbers";
+import { EstimatorRules } from "./globals/EstimatorRules";
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
@@ -80,7 +81,7 @@ export default buildConfig({
     Partners,
   ],
 
-  globals: [SiteSettings, CompanySettings, StatsNumbers],
+  globals: [SiteSettings, CompanySettings, StatsNumbers, EstimatorRules],
 
   editor: lexicalEditor({}),
 

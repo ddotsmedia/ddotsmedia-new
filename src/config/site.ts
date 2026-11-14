@@ -34,7 +34,7 @@ export const siteConfig = {
 
   // Footer links
   footer: {
-    services: [{ label: "All Services", href: "/services" }],
+    services: [{ label: "All Services", href: "/services" }, { label: "Cost estimator", href: "/estimate" }],
     company: [
       { label: "About Us", href: "/about" },
       { label: "Work", href: "/work" },

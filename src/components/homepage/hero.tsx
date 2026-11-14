@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, ChevronRight, CheckCircle2, Zap, Shield } from "lucide-react";
 import { DeviceMockup } from "@/components/ui/device-mockup";
+import { NetworkGate } from "@/components/hero/network-gate";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Heading } from "@/components/ui/heading";
 import { Reveal, StaggerWords } from "@/components/ui/reveal";
@@ -29,6 +30,18 @@ export function Hero() {
       aria-labelledby="hero-heading"
       className="hero-glow relative flex min-h-screen items-center overflow-hidden pt-28 pb-20 text-white md:pb-28"
     >
+      {/* Static poster is the LCP visual; the interactive 3D layer mounts over it only on capable desktops. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/hero-network-poster.svg"
+        alt=""
+        width={1600}
+        height={900}
+        fetchPriority="high"
+        decoding="async"
+        className="absolute inset-0 size-full object-cover opacity-60"
+      />
+      <NetworkGate />
       <div
         className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgb(255_255_255/0.03)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/0.03)_1px,transparent_1px)] bg-[length:72px_72px]"
         aria-hidden="true"
