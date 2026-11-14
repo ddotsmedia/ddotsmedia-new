@@ -42,7 +42,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const description = service.seo?.description || service.shortDescription;
   const name = service.title.toLowerCase();
   return pageMeta({
+    // A custom SEO title is already complete; don't append the brand suffix to it.
     title: service.seo?.title || title,
+    absoluteTitle: Boolean(service.seo?.title),
     description,
     path: `/services/${service.slug}`,
     keywords: [...(SERVICE_KEYWORDS[service.slug] ?? []), `${name} UAE`, `${name} Abu Dhabi`, `${name} Dubai`],

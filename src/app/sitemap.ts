@@ -6,6 +6,9 @@ const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://ddotsmedia.com";
 
 // Only routes that exist under src/app/(website). Payload docs are not listed
 // because no dynamic project/service detail pages exist yet.
+// CI builds without a database, so refresh hourly to include CMS services and projects.
+export const revalidate = 3600;
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const services = await getLiveServices();
   const staticPages = [
