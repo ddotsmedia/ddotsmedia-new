@@ -1,4 +1,5 @@
 import type { CollectionConfig } from "payload";
+import { projectLayoutBlocks } from "../blocks/project-blocks";
 
 export const Projects: CollectionConfig = {
   slug: "projects",
@@ -11,7 +12,8 @@ export const Projects: CollectionConfig = {
     pagination: { defaultLimit: 20 },
   },
   access: {
-    read: () => true,
+    // Public visitors only ever see projects the client has approved.
+    read: ({ req }) => (req.user ? true : { clientApproved: { equals: true } }),
     create: ({ req }) => ["admin", "content-editor"].includes(req.user?.role ?? ""),
     update: ({ req }) => ["admin", "content-editor"].includes(req.user?.role ?? ""),
     delete: ({ req }) => req.user?.role === "admin",
@@ -113,6 +115,42 @@ export const Projects: CollectionConfig = {
     },
 
     // ── TABS ─────────────────────────────────────────────────────────────────
+    {
+      name: "kind",
+      type: "select",
+      required: true,
+      defaultValue: "client",
+      options: [
+        { label: "Client project", value: "client" },
+        { label: "Own product", value: "own-product" },
+      ],
+      admin: { position: "sidebar" },
+    },
+    {
+      name: "clientApproved",
+      type: "checkbox",
+      defaultValue: false,
+      label: "✅ Client approved — publish on /work",
+      admin: {
+        position: "sidebar",
+        description: "Nothing renders publicly until this is ticked. Own products must still be approved by their owner.",
+      },
+    },
+    {
+      name: "industries",
+      type: "relationship",
+      relationTo: "industries",
+      hasMany: true,
+      label: "Industries",
+      admin: { position: "sidebar" },
+    },
+    {
+      name: "layout",
+      type: "blocks",
+      label: "Case study layout",
+      blocks: projectLayoutBlocks,
+      admin: { description: "Optional structured sections shown on the /work/[slug] page." },
+    },
     {
       type: "tabs",
       tabs: [

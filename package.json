@@ -9,6 +9,7 @@
     "lint": "eslint",
     "type-check": "tsc --noEmit",
     "test:e2e": "playwright test",
+    "screenshots": "tsx scripts/screenshots.ts",
     "payload": "payload"
   },
   "dependencies": {

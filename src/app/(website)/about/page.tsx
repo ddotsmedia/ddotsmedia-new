@@ -91,7 +91,7 @@ export default function AboutPage() {
               <Link href="/contact">Contact Us <ArrowRight className="h-4 w-4" /></Link>
             </Button>
             <Button asChild variant="outline">
-              <Link href="/portfolio">View Our Work</Link>
+              <Link href="/work">View Our Work</Link>
             </Button>
           </div>
         </div>

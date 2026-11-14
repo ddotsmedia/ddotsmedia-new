@@ -1,5 +1,6 @@
 import { MetadataRoute } from "next";
 import { getLiveServices } from "@/lib/services";
+import { getApprovedProjects, getIndustries } from "@/lib/work";
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://ddotsmedia.com";
 
@@ -10,7 +11,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPages = [
     { url: "/", priority: 1.0, changeFrequency: "weekly" as const },
     { url: "/services", priority: 0.9, changeFrequency: "monthly" as const },
-    { url: "/portfolio", priority: 0.8, changeFrequency: "monthly" as const },
+    { url: "/work", priority: 0.8, changeFrequency: "monthly" as const },
     { url: "/about", priority: 0.9, changeFrequency: "monthly" as const },
     { url: "/careers", priority: 0.6, changeFrequency: "monthly" as const },
     { url: "/contact", priority: 0.9, changeFrequency: "yearly" as const },
@@ -27,7 +28,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: "monthly" as const,
   }));
 
-  return [...staticPages, ...servicePages].map(({ url, priority, changeFrequency }) => ({
+  const [projects, industries] = await Promise.all([getApprovedProjects(), getIndustries()]);
+  const workPages = [
+    ...projects.map((p) => ({ url: `/work/${p.slug}`, priority: 0.7, changeFrequency: "yearly" as const })),
+    ...industries.map((i) => ({ url: `/work/industry/${i.slug}`, priority: 0.6, changeFrequency: "monthly" as const })),
+  ];
+
+  return [...staticPages, ...servicePages, ...workPages].map(({ url, priority, changeFrequency }) => ({
     url: `${BASE_URL}${url}`,
     lastModified: new Date(),
     changeFrequency,

@@ -1,0 +1,115 @@
+import { getPayload } from "payload";
+import configPromise from "@payload-config";
+
+export interface MediaDoc {
+  id: number | string;
+  url?: string | null;
+  alt?: string | null;
+  width?: number | null;
+  height?: number | null;
+}
+
+export interface Industry {
+  id: number | string;
+  name: string;
+  slug: string;
+  description?: string | null;
+}
+
+export interface Project {
+  id: number | string;
+  title: string;
+  slug: string;
+  summary?: string | null;
+  kind?: "client" | "own-product" | null;
+  category?: string | null;
+  status?: string | null;
+  clientApproved?: boolean | null;
+  completedYear?: number | null;
+  liveUrl?: string | null;
+  previewImage?: MediaDoc | number | string | null;
+  industries?: (Industry | number | string)[] | null;
+  relatedServices?: ({ id: number | string; slug: string; title: string } | number | string)[] | null;
+  technologies?: { name: string; role?: string | null }[] | null;
+  layout?: LayoutBlock[] | null;
+}
+
+export type LayoutBlock =
+  | { blockType: "challenge"; title?: string | null; body: string }
+  | { blockType: "feature-gallery"; items: { image: MediaDoc | number | string; caption: string }[] }
+  | { blockType: "architecture"; intro?: string | null; stack: { name: string; role?: string | null }[] }
+  | { blockType: "result"; metric: string; label: string; source: string; date: string }
+  | {
+      blockType: "quote";
+      testimonial: { quote: string; clientName: string; clientRole?: string | null; company?: string | null } | number | string;
+      permissionGranted: boolean;
+    }
+  | {
+      blockType: "before-after";
+      beforeImage: MediaDoc | number | string;
+      afterImage: MediaDoc | number | string;
+      beforeLabel?: string | null;
+      afterLabel?: string | null;
+    };
+
+const NOT_ARCHIVED = { status: { not_equals: "archived" } };
+
+/** Approved, non-archived projects. Optional filters by industry id or service id. */
+export async function getApprovedProjects(filter?: { industryId?: number | string; serviceId?: number | string }): Promise<Project[]> {
+  try {
+    const payload = await getPayload({ config: configPromise });
+    const and: Record<string, unknown>[] = [{ clientApproved: { equals: true } }, NOT_ARCHIVED];
+    if (filter?.industryId !== undefined) and.push({ industries: { contains: filter.industryId } });
+    if (filter?.serviceId !== undefined) and.push({ relatedServices: { contains: filter.serviceId } });
+    const result = await payload.find({
+      collection: "projects",
+      where: { and: and as never },
+      sort: "-completedYear",
+      limit: 100,
+      depth: 1,
+    });
+    return result.docs as unknown as Project[];
+  } catch (err) {
+    console.error("[work] project list failed:", err);
+    return [];
+  }
+}
+
+/** One approved project with relations populated (depth 2 for quote testimonials and media). */
+export async function getApprovedProjectBySlug(slug: string): Promise<Project | null> {
+  try {
+    const payload = await getPayload({ config: configPromise });
+    const result = await payload.find({
+      collection: "projects",
+      where: { and: [{ slug: { equals: slug } }, { clientApproved: { equals: true } }, NOT_ARCHIVED] as never },
+      limit: 1,
+      depth: 2,
+    });
+    return (result.docs[0] as unknown as Project) ?? null;
+  } catch (err) {
+    console.error("[work] project lookup failed:", err);
+    return null;
+  }
+}
+
+export async function getIndustries(): Promise<Industry[]> {
+  try {
+    const payload = await getPayload({ config: configPromise });
+    const result = await payload.find({ collection: "industries", sort: "order", limit: 100, depth: 0 });
+    return result.docs as unknown as Industry[];
+  } catch (err) {
+    console.error("[work] industries failed:", err);
+    return [];
+  }
+}
+
+export async function getIndustryBySlug(slug: string): Promise<Industry | null> {
+  try {
+    const payload = await getPayload({ config: configPromise });
+    const result = await payload.find({ collection: "industries", where: { slug: { equals: slug } }, limit: 1, depth: 0 });
+    return (result.docs[0] as unknown as Industry) ?? null;
+  } catch (err) {
+    console.error("[work] industry lookup failed:", err);
+    return null;
+  }
+}

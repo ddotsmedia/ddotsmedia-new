@@ -7,7 +7,7 @@ export default function NotFound() {
   const links = [
     { label: "Home", href: "/" },
     { label: "Services", href: "/services" },
-    { label: "Portfolio", href: "/portfolio" },
+    { label: "Portfolio", href: "/work" },
     { label: "Contact", href: "/contact" },
   ];
 

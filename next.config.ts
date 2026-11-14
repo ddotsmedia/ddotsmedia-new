@@ -52,6 +52,7 @@ const nextConfig: NextConfig = {
     ];
     return [
       ...toServices.map((source) => ({ source, destination: "/services", permanent: true })),
+      { source: "/portfolio", destination: "/work", permanent: true },
       { source: "/services/software-development", destination: "/services/custom-software", permanent: true },
       { source: "/services/web-app-development", destination: "/services/web-development", permanent: true },
       { source: "/services/erp-crm", destination: "/services/erp-development", permanent: true },

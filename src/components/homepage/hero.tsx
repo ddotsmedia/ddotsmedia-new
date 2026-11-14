@@ -67,7 +67,7 @@ export function Hero() {
                 Start a Project <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
               <Link
-                href="/portfolio"
+                href="/work"
                 className="inline-flex items-center gap-2 rounded-tile border border-white/20 px-7 py-3.5 text-sm font-semibold text-white/85 transition-colors duration-base ease-soft hover:border-white/40 hover:text-white"
               >
                 View Our Work <ChevronRight className="size-4" aria-hidden="true" />
