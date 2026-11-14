@@ -5,6 +5,7 @@ import { Menu, X, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
+import { Logo } from "@/components/brand/logo";
 
 const linkClass = "block rounded-tile px-3 py-2 text-sm font-medium text-white/80 transition-colors duration-fast ease-soft hover:bg-white/10 hover:text-white";
 
@@ -29,8 +30,7 @@ export function Header() {
     >
       <nav className="container flex h-16 items-center justify-between md:h-18" aria-label="Main navigation">
         <Link href="/" className="flex items-center gap-2" aria-label="Ddotsmedia home">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo-dark.svg" alt="Ddotsmedia Technologies" className="h-10 w-auto" />
+          <Logo />
         </Link>
 
         <ul className="hidden items-center gap-1 lg:flex" role="list">

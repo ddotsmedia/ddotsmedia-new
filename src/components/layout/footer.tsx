@@ -3,6 +3,7 @@ import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import { Mail, MapPin, Phone, MessageCircle } from "lucide-react";
 import { getSiteSettings } from "@/lib/site-settings";
+import { Logo } from "@/components/brand/logo";
 
 export async function Footer() {
   const year = 2026; // Updated via CI/CD build
@@ -22,8 +23,7 @@ export async function Footer() {
           {/* Brand */}
           <div className="col-span-2 md:col-span-4 lg:col-span-1">
             <div className="mb-3">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/logo-dark.svg" alt="Ddotsmedia Technologies" className="h-9 w-auto" />
+              <Logo size="lg" />
             </div>
             <p className="text-white/50 text-sm leading-relaxed mb-5 max-w-xs">
               Technology partner for digital transformation. UAE-based software & IT solutions.
