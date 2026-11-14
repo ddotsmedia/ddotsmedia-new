@@ -135,7 +135,7 @@ export function WhatsAppChat({ number }: { number: string }) {
       )}
 
       {teaser && !open && (
-        <div className="relative max-w-[16rem] rounded-xl bg-white px-4 py-3 text-sm text-slate-800 shadow-xl">
+        <div className="relative hidden max-w-[16rem] rounded-xl bg-white px-4 py-3 md:block text-sm text-slate-800 shadow-xl">
           <button type="button" onClick={dismissTeaser} aria-label="Dismiss" className="absolute -top-2 -left-2 rounded-full bg-slate-700 p-0.5 text-white">
             <X className="size-3.5" aria-hidden="true" />
           </button>
@@ -151,9 +151,9 @@ export function WhatsAppChat({ number }: { number: string }) {
         }}
         aria-expanded={open}
         aria-label={open ? "Close WhatsApp chat" : "Chat with us on WhatsApp"}
-        className={cn("relative inline-flex size-14 items-center justify-center rounded-full bg-whatsapp text-white shadow-xl transition-transform hover:scale-105")}
+        className={cn("relative inline-flex size-12 items-center md:size-14 justify-center rounded-full bg-whatsapp text-white shadow-xl transition-transform hover:scale-105")}
       >
-        {open ? <X className="size-7" aria-hidden="true" /> : <MessageCircle className="size-7" aria-hidden="true" />}
+        {open ? <X className="size-6 md:size-7" aria-hidden="true" /> : <MessageCircle className="size-6 md:size-7" aria-hidden="true" />}
         {!open && <span className="absolute right-0.5 top-0.5 size-3 rounded-full border-2 border-ink bg-accent-yellow" aria-hidden="true" />}
       </button>
     </div>

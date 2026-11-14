@@ -59,7 +59,7 @@ export async function Hero() {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="hero-glow relative flex min-h-screen items-center overflow-hidden pt-28 pb-20 text-white md:pb-28"
+      className="hero-glow relative flex min-h-screen items-center overflow-hidden pt-24 pb-16 text-white md:pt-28 md:pb-28"
     >
       {/* Static poster is the LCP visual; the interactive 3D layer mounts over it only on capable desktops. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -70,7 +70,7 @@ export async function Hero() {
         height={900}
         fetchPriority="high"
         decoding="async"
-        className="hero-drift absolute inset-0 size-full object-cover opacity-60"
+        className="hero-drift absolute inset-0 size-full object-cover opacity-25 lg:opacity-60"
       />
       {/* R3F sets an inline position:relative on its canvas wrapper, so the layer is pinned here. */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
@@ -85,7 +85,7 @@ export async function Hero() {
         {/* Copy */}
         <div className="min-w-0">
           <div className="hero-fade">
-            <Eyebrow className="mb-8">
+            <Eyebrow className="mb-6 lg:mb-8">
               <span className="size-1.5 animate-pulse rounded-full bg-teal-400" aria-hidden="true" />
               UAE-Based Technology Partner
             </Eyebrow>
@@ -102,28 +102,28 @@ export async function Hero() {
           </Heading>
 
           <div className="hero-fade hero-fade-d2">
-            <p className="mb-10 max-w-[36ch] text-lg leading-relaxed text-white/65">
+            <p className="mb-8 max-w-[36ch] text-base leading-relaxed text-white/70 sm:text-lg lg:mb-10">
               Websites, mobile apps, e-commerce and custom software for businesses in Abu Dhabi, Dubai and across the UAE.
             </p>
 
-            <div className="mb-12 flex flex-wrap gap-4">
+            <div className="mb-8 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:gap-4 lg:mb-12">
               <Link
                 href="/request-a-quote"
-                className="inline-flex items-center gap-2 rounded-tile bg-teal-600 px-7 py-3.5 text-sm font-bold text-white shadow-[0_0_32px_rgb(23_160_148/0.5)] transition-colors duration-base ease-soft hover:bg-teal-500"
+                className="inline-flex items-center justify-center gap-2 rounded-tile bg-teal-600 px-4 py-3.5 sm:px-7 text-sm font-bold text-white shadow-[0_0_32px_rgb(23_160_148/0.5)] transition-colors duration-base ease-soft hover:bg-teal-500"
               >
                 Start a Project <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
               <Link
                 href="/work"
-                className="inline-flex items-center gap-2 rounded-tile border border-white/20 px-7 py-3.5 text-sm font-semibold text-white/85 transition-colors duration-base ease-soft hover:border-white/40 hover:text-white"
+                className="inline-flex items-center justify-center gap-2 rounded-tile border border-white/20 px-4 py-3.5 sm:px-7 text-sm font-semibold text-white/85 transition-colors duration-base ease-soft hover:border-white/40 hover:text-white"
               >
                 View Our Work <ChevronRight className="size-4" aria-hidden="true" />
               </Link>
             </div>
 
-            <ul className="flex flex-wrap gap-x-6 gap-y-3 border-t border-white/10 pt-6">
+            <ul className="grid grid-cols-3 gap-2 border-t border-white/10 pt-5 sm:flex sm:flex-wrap sm:gap-x-6 sm:gap-y-3 sm:pt-6">
               {trust.map(({ icon: Icon, label }) => (
-                <li key={label} className="flex items-center gap-2 text-sm font-medium text-white/50">
+                <li key={label} className="flex flex-col items-center gap-1.5 text-center text-xs font-medium text-white/55 sm:flex-row sm:gap-2 sm:text-left sm:text-sm sm:text-white/50">
                   <Icon className="size-3.5 text-teal-300" aria-hidden="true" />
                   {label}
                 </li>
