@@ -1,0 +1,19 @@
+name: HTTP probe (read-only)
+on:
+  push:
+    branches: [ui-audit]
+    paths: [".github/workflows/probe.yml"]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Headers
+        run: |
+          for u in https://ddotsmedia.com/work https://ddotsmedia.com/ http://ddotsmedia.com/work https://www.ddotsmedia.com/work; do
+            echo "===== $u (default)"; curl -s -o /dev/null -D - --max-time 15 "$u" | grep -iE "^(HTTP|location|server|strict|alt-svc|set-cookie|x-|cache|via|cf-)" || true
+            echo "----- $u (http1.1, Chrome UA)"; curl -s --http1.1 -o /dev/null -D - --max-time 15 -A "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36 Chrome-Lighthouse" "$u" | grep -iE "^(HTTP|location|server|strict|alt-svc|set-cookie|x-|via|cf-)" || true
+          done
+          echo "===== ALPN"; curl -sI --http2 https://ddotsmedia.com/ -o /dev/null -w "negotiated http_version=%{http_version}\n"
+          echo "===== timing"; curl -s -o /dev/null -w "dns=%{time_namelookup} connect=%{time_connect} tls=%{time_appconnect} ttfb=%{time_starttransfer} total=%{time_total}\n" https://ddotsmedia.com/work
