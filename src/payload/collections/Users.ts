@@ -7,6 +7,7 @@ export const Users: CollectionConfig = {
     verify: false,
     maxLoginAttempts: 5,
     lockTime: 15 * 60 * 1000, // 15 minutes
+    useAPIKey: true, // enables "Authorization: users API-Key <key>" for scripted uploads
   },
   admin: {
     useAsTitle: "name",

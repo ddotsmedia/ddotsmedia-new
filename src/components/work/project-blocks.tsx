@@ -3,6 +3,7 @@ import { Section } from "@/components/ui/section";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { FeatureCard } from "@/components/ui/card";
 import { BeforeAfterSlider } from "@/components/ui/before-after-slider";
+import { Lightbox } from "@/components/work/lightbox";
 import type { LayoutBlock, MediaDoc } from "@/lib/work";
 
 function mediaUrl(m: MediaDoc | number | string | null | undefined): string | null {
@@ -40,19 +41,12 @@ export function ProjectBlocks({ blocks }: { blocks: LayoutBlock[] }) {
             return (
               <Section key={i} tone="deep">
                 <div className="container">
-                  <div className="grid gap-6 md:grid-cols-2">
-                    {block.items.map((item, j) => {
+                  <Lightbox
+                    images={block.items.flatMap((item) => {
                       const src = mediaUrl(item.image);
-                      if (!src) return null;
-                      return (
-                        <figure key={j} className="overflow-hidden rounded-card border border-white/10 bg-elevated/50">
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img src={src} alt={mediaAlt(item.image, item.caption)} loading="lazy" className="aspect-[16/10] w-full object-cover" />
-                          <figcaption className="px-5 py-4 text-sm text-white/60">{item.caption}</figcaption>
-                        </figure>
-                      );
+                      return src ? [{ src, alt: mediaAlt(item.image, item.caption), caption: item.caption }] : [];
                     })}
-                  </div>
+                  />
                 </div>
               </Section>
             );

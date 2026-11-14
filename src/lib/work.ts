@@ -28,6 +28,12 @@ export interface Project {
   completedYear?: number | null;
   liveUrl?: string | null;
   previewImage?: MediaDoc | number | string | null;
+  desktopShot?: MediaDoc | number | string | null;
+  mobileShot?: MediaDoc | number | string | null;
+  previewVideo?: MediaDoc | number | string | null;
+  previewVideoMp4?: MediaDoc | number | string | null;
+  poster?: MediaDoc | number | string | null;
+  featured?: boolean | null;
   industries?: (Industry | number | string)[] | null;
   relatedServices?: ({ id: number | string; slug: string; title: string } | number | string)[] | null;
   technologies?: { name: string; role?: string | null }[] | null;
@@ -55,12 +61,13 @@ export type LayoutBlock =
 const PUBLISHED = { status: { not_in: ["archived", "draft"] } };
 
 /** Approved, non-archived projects. Optional filters by industry id or service id. */
-export async function getApprovedProjects(filter?: { industryId?: number | string; serviceId?: number | string }): Promise<Project[]> {
+export async function getApprovedProjects(filter?: { industryId?: number | string; serviceId?: number | string; featuredOnly?: boolean }): Promise<Project[]> {
   try {
     const payload = await getPayload({ config: configPromise });
     const and: Record<string, unknown>[] = [{ clientApproved: { equals: true } }, PUBLISHED];
     if (filter?.industryId !== undefined) and.push({ industries: { contains: filter.industryId } });
     if (filter?.serviceId !== undefined) and.push({ relatedServices: { contains: filter.serviceId } });
+    if (filter?.featuredOnly) and.push({ featured: { equals: true } });
     const result = await payload.find({
       collection: "projects",
       where: { and: and as never },

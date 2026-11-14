@@ -1,16 +1,20 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { getApprovedProjectBySlug, getApprovedProjects, type MediaDoc } from "@/lib/work";
+import { getApprovedProjectBySlug, getApprovedProjects, type Project } from "@/lib/work";
+import { toCardData, publicSummary } from "@/lib/work-cards";
+import { mediaUrl } from "@/components/work/media";
 import { siteConfig } from "@/config/site";
 import { Section } from "@/components/ui/section";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Heading } from "@/components/ui/heading";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
-import { DeviceMockup } from "@/components/ui/device-mockup";
 import { CtaBand } from "@/components/ui/cta-band";
 import { ProjectBlocks } from "@/components/work/project-blocks";
+import { DeviceStage } from "@/components/work/device-stage";
+import { ProjectNav } from "@/components/work/project-nav";
 
 export const revalidate = 300;
 
@@ -25,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const project = await getApprovedProjectBySlug(slug);
   if (!project) return { title: "Case study not found" };
-  const description = project.summary || `${project.title} — case study by Ddotsmedia Technologies.`;
+  const description = publicSummary(project.summary) || `${project.title} — case study by Ddotsmedia Technologies.`;
   return {
     title: `${project.title} — Case Study`,
     description,
@@ -33,34 +37,49 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+function Fact({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div>
+      <dt className="text-[11px] font-bold uppercase tracking-[0.08em] text-white/40">{label}</dt>
+      <dd className="mt-1 text-sm text-white/80">{children}</dd>
+    </div>
+  );
+}
+
 export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
   const project = await getApprovedProjectBySlug(slug);
   if (!project) notFound();
 
-  const preview = project.previewImage as MediaDoc | null | undefined;
-  const previewUrl = preview && typeof preview === "object" && preview.url ? preview.url : null;
-  const techs = project.technologies ?? [];
+  const all = await getApprovedProjects();
+  const idx = all.findIndex((p) => p.slug === project.slug);
+  const neighbour = (p: Project | undefined) => (p ? { slug: p.slug, title: p.title } : null);
+  const prev = idx > 0 ? neighbour(all[idx - 1]) : null;
+  const next = idx >= 0 && idx < all.length - 1 ? neighbour(all[idx + 1]) : null;
+
+  const card = toCardData(project);
+  const summary = publicSummary(project.summary);
   const services = (project.relatedServices ?? []).filter(
     (s): s is { id: number | string; slug: string; title: string } => typeof s === "object" && s !== null
   );
   const industries = (project.industries ?? []).filter(
     (i): i is { id: number | string; name: string; slug: string } => typeof i === "object" && i !== null && "slug" in i
   );
+  const hasStack = card.technologies.length > 0;
 
   return (
     <>
       <section aria-labelledby="project-heading" className="hero-glow relative overflow-hidden pt-32 pb-20 text-white md:pb-28">
         <div className="container">
           <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Work", href: "/work" }, { label: project.title }]} />
-          <div className="mt-8 grid items-center gap-14 lg:grid-cols-2">
+          <div className="mt-8 grid items-start gap-14 lg:grid-cols-[1fr_1.6fr]">
             <div>
               <Eyebrow className="mb-6">
                 {project.kind === "own-product" ? "Own product" : "Client project"}
                 {project.completedYear ? ` · ${project.completedYear}` : ""}
               </Eyebrow>
               <Heading as="h1" id="project-heading" size="display" className="mb-6">{project.title}</Heading>
-              {project.summary && <p className="mb-8 max-w-[52ch] text-lg leading-relaxed text-white/65">{project.summary}</p>}
+              {summary && <p className="mb-8 max-w-[52ch] text-lg leading-relaxed text-white/65">{summary}</p>}
               {project.liveUrl && (
                 <a
                   href={project.liveUrl}
@@ -72,43 +91,68 @@ export default async function ProjectPage({ params }: Props) {
                 </a>
               )}
             </div>
-            {previewUrl && (
-              <DeviceMockup variant="browser" title={project.liveUrl || project.title} screenshot={{ src: previewUrl, alt: `${project.title} screenshot` }} />
-            )}
+            <DeviceStage
+              desktopSrc={mediaUrl(project.desktopShot as never)}
+              mobileSrc={mediaUrl(project.mobileShot as never)}
+              alt={`${project.title} website`}
+              title={project.liveUrl ?? project.title}
+            />
           </div>
-
-          {(services.length > 0 || industries.length > 0) && (
-            <ul className="mt-10 flex flex-wrap gap-2" aria-label="Related services and industries">
-              {services.map((s) => (
-                <li key={s.slug}>
-                  <Link href={`/services/${s.slug}`} className="rounded-tile border border-teal-500/30 bg-teal-500/10 px-3 py-1 text-xs font-semibold text-teal-300">{s.title}</Link>
-                </li>
-              ))}
-              {industries.map((i) => (
-                <li key={i.slug}>
-                  <Link href={`/work/industry/${i.slug}`} className="rounded-tile border border-white/15 px-3 py-1 text-xs font-semibold text-white/70">{i.name}</Link>
-                </li>
-              ))}
-            </ul>
-          )}
         </div>
       </section>
 
-      {project.layout && project.layout.length > 0 && <ProjectBlocks blocks={project.layout} />}
-
-      {techs.length > 0 && (
-        <Section tone="deep" labelledBy="stack-heading">
-          <div className="container">
-            <Eyebrow className="mb-5">Tech stack</Eyebrow>
-            <h2 id="stack-heading" className="sr-only">Technologies used</h2>
-            <ul className="flex flex-wrap gap-2">
-              {techs.map((t) => (
-                <li key={t.name} className="rounded-tile border border-white/10 bg-white/[0.03] px-3 py-1.5 font-mono text-sm text-white/75">{t.name}</li>
-              ))}
-            </ul>
+      <Section tone="deep" className="!py-16">
+        <div className="container grid gap-12 lg:grid-cols-[1fr_280px]">
+          <div className="min-w-0">
+            {project.layout && project.layout.length > 0 ? (
+              <ProjectBlocks blocks={project.layout} />
+            ) : null}
           </div>
-        </Section>
+          <aside className="lg:sticky lg:top-28 lg:self-start">
+            <dl className="space-y-5 rounded-panel border border-white/10 bg-elevated/50 p-6">
+              {industries.length > 0 && <Fact label="Industry">{industries.map((i) => i.name).join(", ")}</Fact>}
+              {services.length > 0 && (
+                <Fact label="Services">
+                  <ul className="space-y-1">
+                    {services.map((s) => (
+                      <li key={s.slug}><Link href={`/services/${s.slug}`} className="text-teal-300 hover:text-white">{s.title}</Link></li>
+                    ))}
+                  </ul>
+                </Fact>
+              )}
+              {hasStack && (
+                <Fact label="Stack">
+                  <ul className="flex flex-wrap gap-1.5">
+                    {card.technologies.map((t) => (
+                      <li key={t} className="rounded-tile border border-white/10 px-2 py-0.5 font-mono text-[11px] text-white/70">{t}</li>
+                    ))}
+                  </ul>
+                </Fact>
+              )}
+              {project.completedYear && <Fact label="Year">{project.completedYear}</Fact>}
+              {project.liveUrl && (
+                <Fact label="Live site">
+                  <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="break-all text-teal-300 hover:text-white">{project.liveUrl.replace(/^https?:\/\//, "")}</a>
+                </Fact>
+              )}
+            </dl>
+          </aside>
+        </div>
+      </Section>
+
+      {(services.length > 0 || industries.length > 0) && (
+        <div className="container pb-4">
+          <ul className="flex flex-wrap gap-2" aria-label="Related services and industries">
+            {services.map((s) => (
+              <li key={s.slug}>
+                <Link href={`/services/${s.slug}`} className="rounded-tile border border-teal-500/30 bg-teal-500/10 px-3 py-1 text-xs font-semibold text-teal-300">{s.title}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
+
+      <ProjectNav prev={prev} next={next} />
 
       <Section tone="ink">
         <div className="container">

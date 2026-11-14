@@ -1,0 +1,30 @@
+name: Capture showcase assets
+
+# Manual only. Captures screenshots and preview videos of approved projects and attaches them in Payload.
+# No deploy step.
+on:
+  workflow_dispatch:
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      SITE_URL: https://ddotsmedia.com
+      PAYLOAD_API_KEY: ${{ secrets.PAYLOAD_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci --legacy-peer-deps
+      - run: npx playwright install --with-deps chromium
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: npx tsx scripts/capture-showcase.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: showcase-out
+          path: showcase-out/
+          retention-days: 7

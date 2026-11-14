@@ -1,1 +1,110 @@
-[]
+[
+  {
+    "title": "Ddotsmedia Jobs", "slug": "ddotsmediajobs", "liveUrl": "https://ddotsmediajobs.com",
+    "kind": "own-product", "clientApproved": true, "status": "live", "featured": true,
+    "category": "job-portal",
+    "summary": "A job listing and recruitment platform connecting employers with candidates."
+  },
+  {
+    "title": "Ddots Jobs", "slug": "ddotsjobs", "liveUrl": "https://ddotsjobs.com",
+    "kind": "own-product", "clientApproved": true, "status": "live", "featured": true,
+    "category": "job-portal",
+    "summary": "[OWNER TO REVIEW] Summary pending."
+  },
+  {
+    "title": "Ddotsmedia HR", "slug": "ddotsmediahr", "liveUrl": "https://ddotsmediahr.com",
+    "kind": "own-product", "clientApproved": true, "status": "live", "featured": true,
+    "category": "saas",
+    "summary": "[OWNER TO REVIEW] Summary pending."
+  },
+  {
+    "title": "Ddots Shop", "slug": "ddotshop", "liveUrl": "https://ddotshop.com",
+    "kind": "own-product", "clientApproved": true, "status": "live", "featured": true,
+    "category": "ecommerce",
+    "summary": "[OWNER TO REVIEW] Summary pending."
+  },
+  {
+    "title": "AI Tools", "slug": "aitools", "liveUrl": "https://aitools.ddotsmedia.com",
+    "kind": "own-product", "clientApproved": true, "status": "live", "featured": true,
+    "category": "saas",
+    "summary": "[OWNER TO REVIEW] Summary pending."
+  },
+  {
+    "title": "Ddotsmedia ERP", "slug": "ddotsmediaerp", "liveUrl": "https://ddotsmediaerp.com",
+    "kind": "own-product", "clientApproved": true, "status": "live", "featured": true,
+    "category": "internal-product",
+    "summary": "[OWNER TO REVIEW] Summary pending."
+  },
+  {
+    "title": "Ddots Realty", "slug": "ddotsrealty", "liveUrl": "https://ddotsrealty.com",
+    "kind": "own-product", "clientApproved": true, "status": "live", "featured": true,
+    "category": "corporate-website",
+    "summary": "[OWNER TO REVIEW] Summary pending."
+  },
+  {
+    "title": "AyurConnect", "slug": "ayurconnect", "liveUrl": "https://ayurconnect.com",
+    "kind": "client", "clientApproved": false, "status": "draft", "featured": false,
+    "category": "healthcare",
+    "summary": "A digital wellness platform for the Ayurveda sector, connecting practitioners, clinics and patients."
+  },
+  {
+    "title": "Abu Dhabi Malayalees", "slug": "abudhabimalayalees", "liveUrl": "https://abudhabimalayalees.com",
+    "kind": "client", "clientApproved": false, "status": "draft", "featured": false,
+    "category": "community",
+    "summary": "A community platform for Malayalam-speaking residents in Abu Dhabi: events, groups and listings."
+  },
+  {
+    "title": "UAE Malayalees", "slug": "uaemalayalees", "liveUrl": "https://uaemalayalees.com",
+    "kind": "client", "clientApproved": false, "status": "draft", "featured": false,
+    "category": "community",
+    "summary": "[OWNER TO REVIEW] Summary pending."
+  },
+  {
+    "title": "Bayrotna", "slug": "bayrotna", "liveUrl": "https://bayrotna.ae",
+    "kind": "client", "clientApproved": false, "status": "draft", "featured": false,
+    "category": "corporate-website",
+    "summary": "[OWNER TO REVIEW] Summary pending."
+  },
+  {
+    "title": "Gayathi CRM", "slug": "gayathi", "liveUrl": "https://gayathi.ae",
+    "kind": "client", "clientApproved": false, "status": "draft", "featured": false,
+    "category": "whatsapp-crm",
+    "summary": "A WhatsApp CRM for broadcast messaging, contact segmentation and automation."
+  },
+  {
+    "title": "Kayakalpam Vaidyasala", "slug": "kayakalpamvaidyasala", "liveUrl": "https://kayakalpamvaidyasala.com",
+    "kind": "client", "clientApproved": false, "status": "draft", "featured": false,
+    "category": "healthcare",
+    "summary": "[OWNER TO REVIEW] Summary pending."
+  },
+  {
+    "title": "Coffee Beans World", "slug": "coffeebeansworld", "liveUrl": "https://coffeebeansworld.ae",
+    "kind": "client", "clientApproved": false, "status": "draft", "featured": false,
+    "category": "ecommerce",
+    "summary": "[OWNER TO REVIEW] Summary pending."
+  },
+  {
+    "title": "Milestones Coffee", "slug": "milestonescoffee", "liveUrl": "https://milestonescoffee.ae",
+    "kind": "client", "clientApproved": false, "status": "draft", "featured": false,
+    "category": "ecommerce",
+    "summary": "[OWNER TO REVIEW] Summary pending."
+  },
+  {
+    "title": "Synergy Typing", "slug": "synergytyping", "liveUrl": "https://synergytyping.com",
+    "kind": "client", "clientApproved": false, "status": "draft", "featured": false,
+    "category": "education",
+    "summary": "An online typing education and practice platform with lessons and progress tracking."
+  },
+  {
+    "title": "Synergy Business", "slug": "synergybusiness", "liveUrl": "https://synergybusiness.ae",
+    "kind": "client", "clientApproved": false, "status": "draft", "featured": false,
+    "category": "corporate-website",
+    "summary": "[OWNER TO REVIEW] Summary pending."
+  },
+  {
+    "title": "Malayali Doctor", "slug": "malayalidoctor", "liveUrl": "https://malayalidoctor.com",
+    "kind": "client", "clientApproved": false, "status": "draft", "featured": false,
+    "category": "healthcare",
+    "summary": "[OWNER TO REVIEW] Summary pending."
+  }
+]

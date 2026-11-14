@@ -3,7 +3,7 @@ import React from "react";
 import { getPayload } from "payload";
 import configPromise from "@payload-config";
 import { LiveRefresh, ProjectsCarousel } from "./AdminDashboardClient";
-import SeedServicesButton from "./SeedServicesButton";
+import SeedButton from "./SeedServicesButton";
 
 const zero = { totalDocs: 0, docs: [] as any[] };
 async function sf(payload: any, args: any) {
@@ -474,7 +474,8 @@ export default async function AdminDashboard(): Promise<React.ReactElement> {
             ];
             return (
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginBottom: 12 }}>
-                <SeedServicesButton />
+                <SeedButton endpoint="/api/admin/seed-services" label="Seed services" />
+                <SeedButton endpoint="/api/admin/seed-projects" label="Seed projects" />
                 {sections.map((section) => (
                   <div key={section.label} style={{ background: "#fff", borderRadius: 12, padding: "14px 16px", boxShadow: "0 1px 3px rgba(0,0,0,0.05)", border: "1px solid #f1f5f9" }}>
                     {/* Section header */}

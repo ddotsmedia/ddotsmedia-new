@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { getApprovedProjects, getIndustries } from "@/lib/work";
 import { getLiveServices } from "@/lib/services";
+import { toCardData } from "@/lib/work-cards";
 import { Section } from "@/components/ui/section";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Heading } from "@/components/ui/heading";
-import { ProjectGrid } from "@/components/work/project-grid";
+import { FeatureCard } from "@/components/ui/card";
+import { ProjectCard } from "@/components/work/project-card";
+import { FilterChips } from "@/components/work/filter-chips";
+import { Reveal } from "@/components/ui/reveal";
 
 export const metadata: Metadata = {
   title: "Work — Case Studies & Projects",
@@ -15,10 +18,14 @@ export const metadata: Metadata = {
 
 export const revalidate = 300;
 
-const chip = "rounded-tile border border-white/15 px-3 py-1.5 text-sm font-medium text-white/70 transition-colors duration-fast ease-soft hover:border-teal-400/50 hover:text-white";
-
 export default async function WorkPage() {
   const [projects, industries, services] = await Promise.all([getApprovedProjects(), getIndustries(), getLiveServices()]);
+
+  const filters = [
+    { href: "/work", label: "All" },
+    ...industries.map((i) => ({ href: `/work/industry/${i.slug}`, label: i.name })),
+    ...services.map((s) => ({ href: `/work/service/${s.slug}`, label: s.title })),
+  ];
 
   return (
     <>
@@ -38,32 +45,27 @@ export default async function WorkPage() {
         <div className="container">
           <h2 id="work-grid-heading" className="sr-only">Case studies</h2>
 
-          {(industries.length > 0 || services.length > 0) && (
-            <nav aria-label="Filter case studies" className="mb-12 flex flex-col gap-5">
-              {industries.length > 0 && (
-                <ul className="flex flex-wrap gap-2" aria-label="By industry">
-                  {industries.map((i) => (
-                    <li key={i.slug}><Link href={`/work/industry/${i.slug}`} className={chip}>{i.name}</Link></li>
-                  ))}
-                </ul>
-              )}
-              {services.length > 0 && (
-                <ul className="flex flex-wrap gap-2" aria-label="By service">
-                  {services.map((s) => (
-                    <li key={s.slug}><Link href={`/work/service/${s.slug}`} className={chip}>{s.title}</Link></li>
-                  ))}
-                </ul>
-              )}
+          {filters.length > 1 && (
+            <nav aria-label="Filter case studies" className="mb-12">
+              <FilterChips items={filters} label="Filter case studies" />
             </nav>
           )}
 
           {projects.length === 0 ? (
-            <div className="rounded-panel border border-white/10 bg-elevated/50 px-6 py-16 text-center">
+            <FeatureCard spotlight={false} className="px-6 py-16 text-center">
               <h3 className="mb-3 text-xl font-bold text-white">Selected work — coming soon</h3>
               <p className="text-white/55">Case studies will be published here shortly.</p>
-            </div>
+            </FeatureCard>
           ) : (
-            <ProjectGrid projects={projects} />
+            <div className="grid gap-6 md:grid-cols-3">
+              {projects.map((p, i) => (
+                <Reveal key={p.id} delay={(i % 3) * 0.06} className={i === 0 ? "md:col-span-2" : undefined}>
+                  <div className="h-full">
+                    <ProjectCard project={toCardData(p)} />
+                  </div>
+                </Reveal>
+              ))}
+            </div>
           )}
         </div>
       </Section>
