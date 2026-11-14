@@ -24,5 +24,12 @@ export const FaqItems: CollectionConfig = {
       defaultValue: "general",
     },
     { name: "order", type: "number", defaultValue: 0, admin: { description: "Display order (lower = first)" } },
+    {
+      name: "service",
+      type: "relationship",
+      relationTo: "services",
+      label: "Service page",
+      admin: { description: "Shows this FAQ on the matching /services/[slug] page" },
+    },
   ],
 };

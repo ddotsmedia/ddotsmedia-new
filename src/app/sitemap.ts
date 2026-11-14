@@ -1,10 +1,12 @@
 import { MetadataRoute } from "next";
+import { getLiveServices } from "@/lib/services";
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://ddotsmedia.com";
 
 // Only routes that exist under src/app/(website). Payload docs are not listed
 // because no dynamic project/service detail pages exist yet.
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const services = await getLiveServices();
   const staticPages = [
     { url: "/", priority: 1.0, changeFrequency: "weekly" as const },
     { url: "/services", priority: 0.9, changeFrequency: "monthly" as const },
@@ -19,7 +21,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: "/cookie-policy", priority: 0.3, changeFrequency: "yearly" as const },
   ];
 
-  return staticPages.map(({ url, priority, changeFrequency }) => ({
+  const servicePages = services.map((s) => ({
+    url: `/services/${s.slug}`,
+    priority: 0.7,
+    changeFrequency: "monthly" as const,
+  }));
+
+  return [...staticPages, ...servicePages].map(({ url, priority, changeFrequency }) => ({
     url: `${BASE_URL}${url}`,
     lastModified: new Date(),
     changeFrequency,

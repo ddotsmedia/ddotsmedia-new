@@ -1,123 +1,111 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getPayload } from "payload";
-import configPromise from "@payload-config";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
+import { getLiveServices, type ServiceDoc, type ServiceGroup } from "@/lib/services";
+import { Section } from "@/components/ui/section";
+import { Eyebrow } from "@/components/ui/eyebrow";
+import { Heading } from "@/components/ui/heading";
+import { FeatureCard } from "@/components/ui/card";
+import { CtaBand } from "@/components/ui/cta-band";
+import { Reveal } from "@/components/ui/reveal";
 
 export const metadata: Metadata = {
   title: "Services — Software Development, IT & Digital Marketing UAE",
   description: "Ddotsmedia Technologies offers software development, IT infrastructure, digital marketing and HR consultancy services for UAE businesses.",
+  alternates: { canonical: "/services" },
 };
 
-const CATEGORY_LABELS: Record<string, string> = {
-  "software-development": "Software & Digital Product Development",
-  "it-support": "IT Infrastructure & Managed Services",
-  "digital-marketing": "Digital Growth & Business Services",
-  "hr-recruitment": "HR & Recruitment",
-  "design-branding": "Design & Branding",
-  "cloud": "Cloud Solutions",
-  "data-analytics": "Data & Analytics",
-  "cybersecurity": "Cybersecurity",
-};
+// Services are CMS-managed; refresh every 5 minutes.
+export const revalidate = 300;
 
-const CATEGORY_ORDER = [
-  "software-development",
-  "it-support",
-  "digital-marketing",
-  "hr-recruitment",
-  "design-branding",
-  "cloud",
-  "data-analytics",
-  "cybersecurity",
+const GROUPS: { key: ServiceGroup; title: string; blurb: string }[] = [
+  { key: "build", title: "Build", blurb: "Products, platforms and business systems we design and develop." },
+  { key: "run", title: "Run", blurb: "Infrastructure and automation that keep your systems running." },
+  { key: "grow", title: "Grow", blurb: "Commerce and customer tools that help your business expand." },
 ];
 
 export default async function ServicesPage() {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const servicesByCategory: Record<string, any[]> = {};
+  const services = await getLiveServices();
 
-  try {
-    const payload = await getPayload({ config: configPromise });
-    const result = await payload.find({
-      collection: "services",
-      where: { status: { not_equals: "hidden" } },
-      sort: "order",
-      limit: 100,
-      depth: 0,
-    });
-
-    for (const svc of result.docs) {
-      const cat = (svc.category as string) ?? "software-development";
-      if (!servicesByCategory[cat]) servicesByCategory[cat] = [];
-      servicesByCategory[cat].push(svc);
-    }
-  } catch (err) {
-    console.error("[services] CMS fetch failed:", err);
-  }
-
-  const categories = CATEGORY_ORDER.filter((c) => servicesByCategory[c]?.length);
+  // Services without a group are listed under Build so they are never hidden.
+  const byGroup = (key: ServiceGroup) =>
+    services.filter((s: ServiceDoc) => (s.group ?? "build") === key);
 
   return (
     <>
-      <section className="pt-24 pb-16 bg-teal-950 text-white">
+      <section aria-labelledby="services-hub-heading" className="hero-glow relative overflow-hidden pt-32 pb-20 text-white md:pb-28">
         <div className="container">
-          <Badge className="mb-4 bg-teal-600/20 text-teal-300 border-teal-600/30">Services</Badge>
-          <h1 className="text-heading-1 font-bold text-white mb-5 max-w-3xl">
-            What We Deliver
-          </h1>
-          <p className="text-white/70 text-xl max-w-2xl leading-relaxed">
-            Technology services across software development, IT infrastructure and digital growth — tailored for UAE businesses.
+          <Eyebrow className="mb-6">Services</Eyebrow>
+          <Heading as="h1" id="services-hub-heading" size="display" className="mb-6 max-w-3xl">
+            What We <span className="text-gradient">Deliver</span>
+          </Heading>
+          <p className="max-w-2xl text-lg leading-relaxed text-white/65">
+            Technology services across building, running and growing your business — tailored for UAE companies.
           </p>
         </div>
       </section>
 
-      <section className="section bg-white">
-        <div className="container space-y-16">
-          {categories.length === 0 && (
-            <div className="text-center py-16 rounded-xl border border-slate-200 bg-slate-50">
-              <h2 className="text-heading-3 font-bold text-slate-900 mb-3">Services coming soon</h2>
-              <p className="text-slate-500">Our full service catalogue will be published here shortly.</p>
+      <Section tone="ink" labelledBy="services-grid-heading">
+        <div className="container">
+          <h2 id="services-grid-heading" className="sr-only">All services</h2>
+
+          {services.length === 0 ? (
+            <div className="rounded-panel border border-white/10 bg-elevated/50 px-6 py-16 text-center">
+              <h3 className="mb-3 text-xl font-bold text-white">Services coming soon</h3>
+              <p className="text-white/55">Our full service catalogue will be published here shortly.</p>
+            </div>
+          ) : (
+            <div className="grid gap-14">
+              {GROUPS.map((group) => {
+                const items = byGroup(group.key);
+                if (items.length === 0) return null;
+                return (
+                  <div key={group.key}>
+                    <div className="mb-8 max-w-2xl">
+                      <Heading as="h3" size="card" className="mb-2 text-teal-300">{group.title}</Heading>
+                      <p className="text-white/55">{group.blurb}</p>
+                    </div>
+                    <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+                      {items.map((svc, i) => (
+                        <Reveal key={svc.slug} delay={(i % 3) * 0.06}>
+                          <Link href={`/services/${svc.slug}`} className="group block h-full">
+                            <FeatureCard className="flex h-full flex-col">
+                              <div className="mb-2 flex items-start justify-between gap-3">
+                                <h4 className="font-bold text-white">{svc.title}</h4>
+                                {svc.status === "coming-soon" && (
+                                  <span className="shrink-0 rounded-tile border border-accent-yellow/30 bg-accent-yellow/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.06em] text-accent-yellow">
+                                    Soon
+                                  </span>
+                                )}
+                              </div>
+                              <p className="mb-5 text-sm leading-relaxed text-white/55">{svc.shortDescription}</p>
+                              <span className="mt-auto inline-flex items-center gap-1.5 text-sm font-bold text-teal-300 transition-colors duration-fast ease-soft group-hover:text-white">
+                                Learn more <ArrowRight className="size-4" aria-hidden="true" />
+                              </span>
+                            </FeatureCard>
+                          </Link>
+                        </Reveal>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           )}
-
-          {categories.map((cat) => (
-            <div key={cat}>
-              <h2 className="text-heading-3 font-bold text-slate-900 mb-8 pb-4 border-b border-slate-100">
-                {CATEGORY_LABELS[cat] ?? cat}
-              </h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                {servicesByCategory[cat].map((svc) => (
-                  <div
-                    key={svc.slug}
-                    className="p-6 rounded-xl border border-slate-200 bg-white"
-                  >
-                    <div className="flex items-start justify-between mb-2">
-                      <h3 className="font-semibold text-slate-900">
-                        {svc.title}
-                      </h3>
-                      {svc.status === "coming-soon" && (
-                        <span className="text-[10px] font-semibold bg-amber-50 text-amber-700 border border-amber-200 rounded px-1.5 py-0.5 ml-2 shrink-0">
-                          Soon
-                        </span>
-                      )}
-                    </div>
-                    <p className="text-sm text-slate-500 leading-relaxed mb-3">{svc.shortDescription}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
         </div>
-      </section>
+      </Section>
 
-      <section className="section bg-slate-50 border-t border-slate-200">
-        <div className="container text-center max-w-xl mx-auto">
-          <h2 className="text-heading-3 font-bold text-slate-900 mb-4">Not Sure What You Need?</h2>
-          <p className="text-slate-500 mb-6">We&apos;re happy to discuss your situation and recommend the right approach — with no obligation.</p>
-          <Button asChild><Link href="/book-a-consultation">Book a Free Consultation <ArrowRight className="h-4 w-4" /></Link></Button>
+      <Section tone="ink">
+        <div className="container">
+          <CtaBand
+            eyebrow="Not sure yet?"
+            labelledBy="services-cta-heading"
+            title={<>Not sure what you <span className="text-gradient">need?</span></>}
+            body="We are happy to discuss your situation and recommend the right approach, with no obligation."
+            primary={{ href: "/book-a-consultation", label: "Book a Free Consultation" }}
+          />
         </div>
-      </section>
+      </Section>
     </>
   );
 }

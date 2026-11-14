@@ -35,6 +35,36 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "**.ddotsmedia.com" },
     ],
   },
+  // 301s for retired URLs (dead nav/footer links and old seeded slugs) → nearest live page.
+  async redirects() {
+    const toServices = [
+      "/services/it-infrastructure",
+      "/services/it-support",
+      "/services/networking",
+      "/services/cctv",
+      "/services/business-email",
+      "/services/seo",
+      "/services/digital-marketing",
+      "/services/hr-recruitment",
+      "/solutions",
+      "/products",
+      "/it-support",
+    ];
+    return [
+      ...toServices.map((source) => ({ source, destination: "/services", permanent: true })),
+      { source: "/services/software-development", destination: "/services/custom-software", permanent: true },
+      { source: "/services/web-app-development", destination: "/services/web-development", permanent: true },
+      { source: "/services/erp-crm", destination: "/services/erp-development", permanent: true },
+      { source: "/services/cloud-infrastructure", destination: "/services/cloud-devops", permanent: true },
+      { source: "/solutions/erp-crm", destination: "/services/erp-development", permanent: true },
+      { source: "/solutions/automation", destination: "/services/ai-automation", permanent: true },
+      { source: "/solutions/cloud-devops", destination: "/services/cloud-devops", permanent: true },
+      { source: "/solutions/ecommerce", destination: "/services/ecommerce-development", permanent: true },
+      { source: "/insights", destination: "/about", permanent: true },
+      { source: "/approach", destination: "/about", permanent: true },
+      { source: "/why-ddotsmedia", destination: "/about", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

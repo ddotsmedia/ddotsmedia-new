@@ -29,6 +29,14 @@ export const Projects: CollectionConfig = {
       },
     },
     {
+      name: "relatedServices",
+      type: "relationship",
+      relationTo: "services",
+      hasMany: true,
+      label: "Related services",
+      admin: { position: "sidebar", description: "Shown as case studies on matching service pages." },
+    },
+    {
       name: "status",
       type: "select",
       required: true,

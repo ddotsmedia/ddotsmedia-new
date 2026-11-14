@@ -47,8 +47,9 @@ export const Services: CollectionConfig = {
       name: "status",
       type: "select",
       required: true,
-      defaultValue: "active",
+      defaultValue: "draft",
       options: [
+        { label: "Draft", value: "draft" },
         { label: "Active", value: "active" },
         { label: "Coming Soon", value: "coming-soon" },
         { label: "Hidden", value: "hidden" },
@@ -119,6 +120,38 @@ export const Services: CollectionConfig = {
       type: "text",
       defaultValue: "/get-a-quote",
       label: "Call-to-action URL",
+    },
+    {
+      name: "group",
+      type: "select",
+      label: "Hub group",
+      options: [
+        { label: "Build", value: "build" },
+        { label: "Run", value: "run" },
+        { label: "Grow", value: "grow" },
+      ],
+      admin: { description: "Which column this service appears under on /services" },
+    },
+    {
+      name: "problems",
+      type: "array",
+      label: "Problems we solve",
+      fields: [
+        { name: "title", type: "text", required: true },
+        { name: "description", type: "textarea" },
+      ],
+    },
+    {
+      name: "techStack",
+      type: "array",
+      label: "Tech stack",
+      fields: [{ name: "name", type: "text", required: true }],
+    },
+    {
+      name: "reviewNote",
+      type: "text",
+      label: "Review note",
+      admin: { description: "Internal. Placeholder copy must keep [OWNER TO REVIEW] until approved. Not shown on the site." },
     },
     {
       name: "seo",
