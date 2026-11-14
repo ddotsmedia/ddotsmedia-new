@@ -11,3 +11,14 @@ export function mediaSizeUrl(m: unknown, size: "thumbnail" | "card" | "hero"): s
   const doc = m as { url?: string | null; sizes?: Record<string, { url?: string | null } | undefined> };
   return doc.sizes?.[size]?.url ?? doc.url ?? null;
 }
+
+/**
+ * Resized WebP of a local image via Next's image optimizer (cached on the server after the first hit).
+ * Full-page screenshots are 300–700 KB originals but render in small frames; this cuts them to a fraction.
+ * Widths must be in Next's default size list (384, 640, 828, 1080…).
+ */
+export function optimizedUrl(url: string | null | undefined, width: 384 | 640 | 828 | 1080): string | null {
+  if (!url) return null;
+  if (!url.startsWith("/") || url.startsWith("/_next/") || /\.(svg|gif)(\?|$)/i.test(url)) return url;
+  return `/_next/image?url=${encodeURIComponent(url)}&w=${width}&q=75`;
+}

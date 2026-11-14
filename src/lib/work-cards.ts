@@ -1,4 +1,4 @@
-import { mediaUrl } from "@/components/work/media";
+import { mediaUrl, optimizedUrl } from "@/components/work/media";
 import type { Industry, Project } from "@/lib/work";
 import type { ProjectCardData } from "@/components/work/project-card";
 
@@ -23,8 +23,8 @@ export function toCardData(p: Project): ProjectCardData {
     technologies: (p.technologies ?? []).map((t) => t.name),
     poster: mediaUrl(p.poster as never),
     previewImage: mediaUrl(p.previewImage as never),
-    desktopShot: mediaUrl((p as { desktopShot?: unknown }).desktopShot as never),
-    mobileShot: mediaUrl((p as { mobileShot?: unknown }).mobileShot as never),
+    desktopShot: optimizedUrl(mediaUrl((p as { desktopShot?: unknown }).desktopShot as never), 828),
+    mobileShot: optimizedUrl(mediaUrl((p as { mobileShot?: unknown }).mobileShot as never), 384),
     liveUrl: p.liveUrl ?? null,
     videoWebm: mediaUrl(p.previewVideo as never),
     videoMp4: mediaUrl(p.previewVideoMp4 as never),

@@ -1,6 +1,6 @@
 import { getApprovedProjects } from "@/lib/work";
 import { publicSummary, toCardData } from "@/lib/work-cards";
-import { mediaUrl } from "@/components/work/media";
+import { mediaUrl, optimizedUrl } from "@/components/work/media";
 import { Section } from "@/components/ui/section";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Heading } from "@/components/ui/heading";
@@ -16,8 +16,8 @@ export async function FeaturedWork() {
     title: p.title,
     summary: publicSummary(p.summary),
     industry: toCardData(p).industry ?? null,
-    desktopSrc: mediaUrl(p.desktopShot as never),
-    mobileSrc: mediaUrl(p.mobileShot as never),
+    desktopSrc: optimizedUrl(mediaUrl(p.desktopShot as never), 1080),
+    mobileSrc: optimizedUrl(mediaUrl(p.mobileShot as never), 384),
   }));
 
   return (

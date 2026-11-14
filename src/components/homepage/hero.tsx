@@ -7,7 +7,7 @@ import { Heading } from "@/components/ui/heading";
 import { HeroWords } from "@/components/ui/hero-intro";
 import { HeroShowcase, HeroProjectStrip, type HeroShowcaseItem } from "@/components/hero/hero-showcase";
 import { getApprovedProjects } from "@/lib/work";
-import { mediaUrl, mediaSizeUrl } from "@/components/work/media";
+import { mediaUrl, mediaSizeUrl, optimizedUrl } from "@/components/work/media";
 
 const trust = [
   { icon: CheckCircle2, label: "UAE-Based Team" },
@@ -44,8 +44,8 @@ async function heroProjects() {
       slug: p.slug,
       title: p.title,
       domain: host(p.liveUrl),
-      desktop: mediaUrl(p.desktopShot as never) ?? mediaUrl(p.poster as never),
-      mobile: mediaUrl(p.mobileShot as never),
+      desktop: optimizedUrl(mediaUrl(p.desktopShot as never) ?? mediaUrl(p.poster as never), 828),
+      mobile: optimizedUrl(mediaUrl(p.mobileShot as never), 384),
       thumb: mediaSizeUrl(p.poster ?? p.previewImage, "thumbnail"),
     }));
   } catch {

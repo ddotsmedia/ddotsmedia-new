@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { getApprovedProjectBySlug, getApprovedProjects, type Project } from "@/lib/work";
 import { toCardData, publicSummary } from "@/lib/work-cards";
-import { mediaUrl } from "@/components/work/media";
+import { mediaUrl, optimizedUrl } from "@/components/work/media";
 import { siteConfig } from "@/config/site";
 import { Section } from "@/components/ui/section";
 import { Eyebrow } from "@/components/ui/eyebrow";
@@ -96,8 +96,8 @@ export default async function ProjectPage({ params }: Props) {
               )}
             </div>
             <DeviceStage
-              desktopSrc={mediaUrl(project.desktopShot as never)}
-              mobileSrc={mediaUrl(project.mobileShot as never)}
+              desktopSrc={optimizedUrl(mediaUrl(project.desktopShot as never), 1080)}
+              mobileSrc={optimizedUrl(mediaUrl(project.mobileShot as never), 384)}
               alt={`${project.title} website`}
               title={project.liveUrl ?? project.title}
             />
