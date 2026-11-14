@@ -99,7 +99,7 @@ export function ShowcaseCarousel({ items }: { items: ShowcaseItem[] }) {
           >
             <div className="flex flex-col gap-5">
               {item.industry && (
-                <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-teal-300">{item.industry}</span>
+                <span className="text-xs font-bold uppercase tracking-[0.08em] text-teal-300">{item.industry}</span>
               )}
               <h3 className="text-3xl font-bold leading-tight text-white md:text-4xl">{item.title}</h3>
               {item.summary && <p className="max-w-[46ch] leading-relaxed text-white/60">{item.summary}</p>}

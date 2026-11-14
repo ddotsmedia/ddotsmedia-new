@@ -27,7 +27,10 @@ export default async function WorkPage() {
   const filters = [
     { href: "/work", label: "All" },
     ...industries.map((i) => ({ href: `/work/industry/${i.slug}`, label: i.name })),
-    ...services.map((s) => ({ href: `/work/service/${s.slug}`, label: s.title })),
+    // Only services that have at least one published project (empty filter pages aren't useful).
+    ...services
+      .filter((s) => projects.some((p) => ((p.relatedServices ?? []) as unknown[]).some((r) => (typeof r === "object" && r !== null ? (r as { id: unknown }).id : r) === s.id)))
+      .map((s) => ({ href: `/work/service/${s.slug}`, label: s.title })),
   ];
 
   return (

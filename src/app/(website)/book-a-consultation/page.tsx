@@ -22,7 +22,7 @@ export default async function BookConsultationPage() {
 
   return (
     <>
-      <section className="pt-24 pb-16 bg-teal-950 text-white">
+      <section className="pt-36 pb-16 bg-teal-950 text-white">
         <div className="container max-w-3xl">
           <Badge className="mb-4 bg-cyan-500/20 text-cyan-300 border-cyan-500/30">Free Consultation</Badge>
           <h1 className="text-heading-1 font-bold text-white mb-5">Book a Free Consultation</h1>

@@ -34,7 +34,7 @@ export function TechnologySection() {
           {techGroups.map(({ category, tone, technologies }, i) => (
             <Reveal key={category} delay={i * 0.06} className="h-full">
               <FeatureCard spotlight={false} className="h-full p-5">
-                <div className={cn("mb-4 text-[11px] font-bold uppercase tracking-[0.08em]", tone)}>{category}</div>
+                <div className={cn("mb-4 text-xs font-bold uppercase tracking-[0.08em]", tone)}>{category}</div>
                 <LogoWall items={technologies} className="grid-cols-1 gap-2" />
               </FeatureCard>
             </Reveal>

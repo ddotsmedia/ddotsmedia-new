@@ -21,12 +21,12 @@ export function ProjectNav({ prev, next }: { prev: { slug: string; title: string
       {prev ? (
         <Link href={`/work/${prev.slug}`} onClick={(e) => go(e, `/work/${prev.slug}`)} className="group inline-flex items-center gap-3 text-white/70 hover:text-white">
           <ArrowLeft className="size-4" aria-hidden="true" />
-          <span><span className="block text-xs uppercase tracking-[0.08em] text-white/40">Previous</span>{prev.title}</span>
+          <span><span className="block text-xs uppercase tracking-[0.08em] text-white/60">Previous</span>{prev.title}</span>
         </Link>
       ) : <span />}
       {next && (
         <Link href={`/work/${next.slug}`} onClick={(e) => go(e, `/work/${next.slug}`)} className="group inline-flex items-center gap-3 text-right text-white/70 hover:text-white">
-          <span><span className="block text-xs uppercase tracking-[0.08em] text-white/40">Next</span>{next.title}</span>
+          <span><span className="block text-xs uppercase tracking-[0.08em] text-white/60">Next</span>{next.title}</span>
           <ArrowRight className="size-4" aria-hidden="true" />
         </Link>
       )}

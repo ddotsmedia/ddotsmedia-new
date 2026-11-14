@@ -81,7 +81,7 @@ export async function Hero() {
         aria-hidden="true"
       />
 
-      <div className="container relative grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
+      <div className="container relative grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16 2xl:grid-cols-[1.15fr_1fr]">
         {/* Copy */}
         <div className="min-w-0">
           <div className="hero-fade">
@@ -106,7 +106,7 @@ export async function Hero() {
               Websites, mobile apps, e-commerce and custom software for businesses in Abu Dhabi, Dubai and across the UAE.
             </p>
 
-            <div className="mb-8 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:gap-4 lg:mb-12">
+            <div className="mb-8 grid grid-cols-1 gap-3 min-[380px]:grid-cols-2 sm:flex sm:flex-wrap sm:gap-4 lg:mb-12">
               <Link
                 href="/request-a-quote"
                 className="inline-flex items-center justify-center gap-2 rounded-tile bg-teal-600 px-4 py-3.5 sm:px-7 text-sm font-bold text-white shadow-[0_0_32px_rgb(23_160_148/0.5)] transition-colors duration-base ease-soft hover:bg-teal-500"

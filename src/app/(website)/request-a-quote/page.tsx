@@ -19,7 +19,7 @@ export default async function RequestQuotePage({ searchParams }: { searchParams:
   const { service, budget } = await searchParams;
   return (
     <>
-      <section className="pt-24 pb-16 bg-teal-950 text-white">
+      <section className="pt-36 pb-16 bg-teal-950 text-white">
         <div className="container max-w-3xl">
           <Badge className="mb-4 bg-teal-600/20 text-teal-300 border-teal-600/30">Get a Quote</Badge>
           <h1 className="text-heading-1 font-bold text-white mb-5">Request a Proposal</h1>

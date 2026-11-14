@@ -3,12 +3,13 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: { absolute: "Privacy Policy — Ddotsmedia Technologies LLC" },
   description: "How Ddotsmedia Technologies collects, uses and protects your personal data.",
-  robots: { index: false },
+  robots: { index: false, follow: true },
+  alternates: { canonical: "/privacy-policy" },
 };
 
 export default function PrivacyPolicyPage() {
   return (
-    <section className="pt-24 pb-20 bg-white">
+    <section className="pt-36 pb-20 bg-white">
       <div className="container max-w-3xl prose prose-slate">
         <h1>Privacy Policy</h1>
         <p className="lead">Last updated: [Date — to be confirmed by Ddotsmedia Technologies LLC]</p>

@@ -70,10 +70,12 @@ export function ConsultationForm() {
         <div className="space-y-1.5">
           <Label htmlFor="name" required>Full Name</Label>
           <Input id="name" {...register("name")} error={errors.name?.message} placeholder="Your name" />
+          {errors.name && <p className="text-xs text-red-600" role="alert">{errors.name.message}</p>}
         </div>
         <div className="space-y-1.5">
           <Label htmlFor="email" required>Email Address</Label>
           <Input id="email" type="email" {...register("email")} error={errors.email?.message} placeholder="you@company.ae" />
+          {errors.email && <p className="text-xs text-red-600" role="alert">{errors.email.message}</p>}
         </div>
         <div className="space-y-1.5">
           <Label htmlFor="phone">Phone / WhatsApp</Label>
@@ -90,7 +92,7 @@ export function ConsultationForm() {
         <select
           id="topic"
           {...register("topic")}
-          className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm ring-offset-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2"
+          className="flex h-10 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-base ring-offset-white md:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2"
         >
           <option value="">Select a topic…</option>
           <option>Starting a software project</option>
@@ -100,7 +102,7 @@ export function ConsultationForm() {
           <option>HR and recruitment</option>
           <option>Not sure — just exploring options</option>
         </select>
-        {errors.topic && <p className="text-xs text-red-600">{errors.topic.message}</p>}
+        {errors.topic && <p className="text-xs text-red-600" role="alert">{errors.topic.message}</p>}
       </div>
 
       <div className="space-y-1.5">
@@ -112,6 +114,7 @@ export function ConsultationForm() {
           placeholder="In a sentence or two, what challenge or goal would you like to discuss?"
           rows={4}
         />
+        {errors.message && <p className="text-xs text-red-600" role="alert">{errors.message.message}</p>}
       </div>
 
       <div className="space-y-1.5">
@@ -132,10 +135,10 @@ export function ConsultationForm() {
         />
         <label htmlFor="consent" className="text-sm text-slate-600">
           I agree to Ddotsmedia Technologies contacting me about my enquiry. I have read the{" "}
-          <a href="/privacy-policy" className="text-teal-600 underline">Privacy Policy</a>.
+          <a href="/privacy-policy" className="text-teal-700 underline underline-offset-2">Privacy Policy</a>.
         </label>
       </div>
-      {errors.consent && <p className="text-xs text-red-600 -mt-4">{errors.consent.message}</p>}
+      {errors.consent && <p className="text-xs text-red-600 -mt-4" role="alert">{errors.consent.message}</p>}
 
       <Honeypot />
       <TurnstileWidget />

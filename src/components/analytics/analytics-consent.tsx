@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useReducer, useSyncExternalStore } from "react";
+import React, { useEffect, useReducer, useRef, useSyncExternalStore } from "react";
 import Script from "next/script";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { Button } from "@/components/ui/button";
@@ -31,6 +31,27 @@ export function AnalyticsConsent({ gaId, clarityId }: { gaId?: string | null; cl
   const [, bump] = useReducer((n: number) => n + 1, 0);
   const choice = useSyncExternalStore(subscribeStorage, readChoice, () => null);
 
+  // Publish the banner's footprint so floating buttons (WhatsApp) can sit above it instead of underneath.
+  const bannerRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = bannerRef.current;
+    const root = document.documentElement;
+    if (!el) {
+      root.style.removeProperty("--consent-h");
+      return;
+    }
+    const update = () => root.style.setProperty("--consent-h", `${Math.ceil(window.innerHeight - el.getBoundingClientRect().top)}px`);
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    window.addEventListener("resize", update);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", update);
+      root.style.removeProperty("--consent-h");
+    };
+  }, [choice]);
+
   const save = (c: Choice) => {
     try {
       localStorage.setItem(KEY, c);
@@ -43,13 +64,14 @@ export function AnalyticsConsent({ gaId, clarityId }: { gaId?: string | null; cl
   return (
     <>
       {choice === null && (
-        <div role="dialog" aria-label="Cookie preferences" className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-2xl rounded-xl border border-slate-200 bg-white p-5 text-sm text-slate-700 shadow-xl md:inset-x-auto md:right-6 md:bottom-6">
-          <p className="mb-4 leading-relaxed">
-            We use analytics cookies (Google Analytics and Microsoft Clarity) to understand how the site is used. They load only if you accept. See our cookie policy.
+        <div ref={bannerRef} role="dialog" aria-label="Cookie preferences" className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-2xl rounded-xl border border-slate-200 bg-white p-4 text-[13px] text-slate-700 shadow-xl md:inset-x-auto md:right-6 md:bottom-6 md:p-5 md:text-sm">
+          <p className="mb-3 leading-relaxed md:mb-4">
+            We use analytics cookies (Google Analytics and Microsoft Clarity) to understand how the site is used. They load only if you accept. See our{" "}
+            <a href="/cookie-policy" className="font-semibold text-teal-700 underline underline-offset-2">cookie policy</a>.
           </p>
-          <div className="flex flex-wrap gap-3">
-            <Button size="sm" onClick={() => save("granted")}>Accept analytics</Button>
-            <Button size="sm" variant="outline" onClick={() => save("denied")}>Decline</Button>
+          <div className="flex gap-3">
+            <Button size="sm" className="h-10 flex-1 md:flex-none" onClick={() => save("granted")}>Accept analytics</Button>
+            <Button size="sm" variant="outline" className="h-10 flex-1 md:flex-none" onClick={() => save("denied")}>Decline</Button>
           </div>
         </div>
       )}

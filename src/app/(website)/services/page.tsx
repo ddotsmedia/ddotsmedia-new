@@ -76,7 +76,7 @@ export default async function ServicesPage() {
                               <div className="mb-2 flex items-start justify-between gap-3">
                                 <h4 className="font-bold text-white">{svc.title}</h4>
                                 {svc.status === "coming-soon" && (
-                                  <span className="shrink-0 rounded-tile border border-accent-yellow/30 bg-accent-yellow/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.06em] text-accent-yellow">
+                                  <span className="shrink-0 rounded-tile border border-accent-yellow/30 bg-accent-yellow/10 px-2 py-0.5 text-xs font-bold uppercase tracking-[0.06em] text-accent-yellow">
                                     Soon
                                   </span>
                                 )}

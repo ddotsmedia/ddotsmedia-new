@@ -98,7 +98,7 @@ export function ContactForm() {
         />
         <Label htmlFor="consent" className="text-sm font-normal text-slate-600 leading-relaxed">
           I agree that Ddotsmedia Technologies LLC may contact me in relation to this enquiry. See our{" "}
-          <a href="/privacy-policy" className="text-teal-600 hover:underline">Privacy Policy</a>.
+          <a href="/privacy-policy" className="text-teal-700 underline underline-offset-2">Privacy Policy</a>.
         </Label>
       </div>
       {errors.consent && <p className="text-xs text-red-500" role="alert">{errors.consent.message}</p>}

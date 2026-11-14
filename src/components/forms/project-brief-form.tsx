@@ -148,7 +148,7 @@ export function ProjectBriefForm({
         <fieldset className="space-y-3">
           <legend className="mb-2 font-semibold text-slate-900">Which service do you need?</legend>
           <Label htmlFor="serviceType">Service</Label>
-          <select id="serviceType" {...register("serviceType")} className="h-11 w-full rounded-md border border-slate-300 bg-white px-3 text-sm">
+          <select id="serviceType" {...register("serviceType")} className="h-11 w-full rounded-md border border-slate-300 bg-white px-3 text-base md:text-sm">
             <option value="">Select a service</option>
             {serviceOptions.map((title) => (
               <option key={title} value={title}>{title}</option>

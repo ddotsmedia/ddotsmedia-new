@@ -44,7 +44,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 function Fact({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div>
-      <dt className="text-[11px] font-bold uppercase tracking-[0.08em] text-white/40">{label}</dt>
+      <dt className="text-xs font-bold uppercase tracking-[0.08em] text-white/60">{label}</dt>
       <dd className="mt-1 text-sm text-white/80">{children}</dd>
     </div>
   );
@@ -128,7 +128,7 @@ export default async function ProjectPage({ params }: Props) {
                 <Fact label="Stack">
                   <ul className="flex flex-wrap gap-1.5">
                     {card.technologies.map((t) => (
-                      <li key={t} className="rounded-tile border border-white/10 px-2 py-0.5 font-mono text-[11px] text-white/70">{t}</li>
+                      <li key={t} className="rounded-tile border border-white/10 px-2 py-0.5 font-mono text-xs text-white/70">{t}</li>
                     ))}
                   </ul>
                 </Fact>

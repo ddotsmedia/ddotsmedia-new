@@ -25,25 +25,25 @@ export async function Footer() {
             <div className="mb-3">
               <Logo size="lg" />
             </div>
-            <p className="text-white/50 text-sm leading-relaxed mb-5 max-w-xs">
+            <p className="text-white/60 text-sm leading-relaxed mb-5 max-w-xs">
               Technology partner for digital transformation. UAE-based software & IT solutions.
             </p>
             {/* Contact — populated from CMS in production; placeholder shown */}
-            <div className="space-y-2 text-sm text-white/50">
+            <div className="space-y-1 text-sm text-white/60">
               <div className="flex items-start gap-2">
                 <MapPin className="h-4 w-4 mt-0.5 shrink-0 text-teal-400" />
                 <span>United Arab Emirates</span>
               </div>
               <div className="flex items-center gap-2">
                 <Mail className="h-4 w-4 shrink-0 text-teal-400" />
-                <a href="mailto:info@ddotsmedia.com" className="hover:text-white transition-colors">
+                <a href="mailto:info@ddotsmedia.com" className="inline-block py-1 transition-colors hover:text-white">
                   info@ddotsmedia.com
                 </a>
               </div>
               {settings?.contact?.phone && (
                 <div className="flex items-center gap-2">
                   <Phone className="h-4 w-4 shrink-0 text-teal-400" aria-hidden="true" />
-                  <a href={`tel:${settings.contact.phone.replace(/\s/g, "")}`} className="hover:text-white transition-colors">
+                  <a href={`tel:${settings.contact.phone.replace(/\s/g, "")}`} className="inline-block py-1 transition-colors hover:text-white">
                     {settings.contact.phone}
                   </a>
                 </div>
@@ -51,7 +51,7 @@ export async function Footer() {
               {settings?.contact?.whatsapp && (
                 <div className="flex items-center gap-2">
                   <MessageCircle className="h-4 w-4 shrink-0 text-teal-400" aria-hidden="true" />
-                  <a href={`https://wa.me/${settings.contact.whatsapp.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
+                  <a href={`https://wa.me/${settings.contact.whatsapp.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer" className="inline-block py-1 transition-colors hover:text-white">
                     WhatsApp
                   </a>
                 </div>
@@ -64,10 +64,10 @@ export async function Footer() {
           {/* Services */}
           <div>
             <h3 className="text-sm font-semibold text-white mb-4">Services</h3>
-            <ul className="space-y-2.5">
+            <ul className="space-y-1">
               {siteConfig.footer.services.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="text-sm text-white/50 hover:text-white transition-colors">
+                  <Link href={link.href} className="inline-block py-1.5 text-sm text-white/60 transition-colors hover:text-white">
                     {link.label}
                   </Link>
                 </li>
@@ -78,10 +78,10 @@ export async function Footer() {
           {/* Company */}
           <div>
             <h3 className="text-sm font-semibold text-white mb-4">Company</h3>
-            <ul className="space-y-2.5">
+            <ul className="space-y-1">
               {siteConfig.footer.company.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="text-sm text-white/50 hover:text-white transition-colors">
+                  <Link href={link.href} className="inline-block py-1.5 text-sm text-white/60 transition-colors hover:text-white">
                     {link.label}
                   </Link>
                 </li>
@@ -92,10 +92,10 @@ export async function Footer() {
           {/* Contact */}
           <div>
             <h3 className="text-sm font-semibold text-white mb-4">Get in Touch</h3>
-            <ul className="space-y-2.5">
+            <ul className="space-y-1">
               {siteConfig.footer.contact.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="text-sm text-white/50 hover:text-white transition-colors">
+                  <Link href={link.href} className="inline-block py-1.5 text-sm text-white/60 transition-colors hover:text-white">
                     {link.label}
                   </Link>
                 </li>
@@ -106,10 +106,10 @@ export async function Footer() {
           {/* Legal */}
           <div>
             <h3 className="text-sm font-semibold text-white mb-4">Legal</h3>
-            <ul className="space-y-2.5">
+            <ul className="space-y-1">
               {siteConfig.footer.legal.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="text-sm text-white/50 hover:text-white transition-colors">
+                  <Link href={link.href} className="inline-block py-1.5 text-sm text-white/60 transition-colors hover:text-white">
                     {link.label}
                   </Link>
                 </li>
@@ -122,12 +122,12 @@ export async function Footer() {
       {/* Bottom bar */}
       <div className="border-t border-white/10">
         <div className="container py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="text-xs text-white/40">
+          <p className="text-xs text-white/60">
             &copy; {year} Ddotsmedia Technologies LLC. All rights reserved.
           </p>
           <div className="flex items-center gap-4">
             {socialLinks.map((s) => (
-              <a key={s.label} href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="text-white/40 hover:text-white transition-colors text-xs font-medium">
+              <a key={s.label} href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="text-white/60 hover:text-white transition-colors text-xs font-medium">
                 {s.label}
               </a>
             ))}

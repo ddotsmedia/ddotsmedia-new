@@ -62,7 +62,7 @@ export function ProjectCard({ project, wide = false }: { project: ProjectCardDat
                   <span className="size-2 rounded-full bg-[#ff5f57]" aria-hidden="true" />
                   <span className="size-2 rounded-full bg-[#febc2e]" aria-hidden="true" />
                   <span className="size-2 rounded-full bg-[#28c840]" aria-hidden="true" />
-                  {domain && <span className="ml-2 truncate font-mono text-[10px] text-white/45">{domain}</span>}
+                  {domain && <span className="ml-2 truncate font-mono text-xs text-white/60">{domain}</span>}
                 </div>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={desktop} alt={`${project.title} website`} loading="lazy" decoding="async" className="showcase-shot h-[calc(100%-1.75rem)] w-full object-cover" />
@@ -88,12 +88,12 @@ export function ProjectCard({ project, wide = false }: { project: ProjectCardDat
         {/* Copy */}
         <div className="flex flex-1 flex-col gap-3 p-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-teal-300">
+            <span className="text-xs font-bold uppercase tracking-[0.08em] text-teal-300">
               {project.industry ?? (project.kind === "own-product" ? "Our product" : "Client project")}
               {project.completedYear ? ` · ${project.completedYear}` : ""}
             </span>
             {domain && (
-              <span className="inline-flex items-center gap-1 font-mono text-[11px] text-white/45">
+              <span className="inline-flex items-center gap-1 font-mono text-xs text-white/60">
                 <Globe className="size-3" aria-hidden="true" />
                 {domain}
               </span>
@@ -104,7 +104,7 @@ export function ProjectCard({ project, wide = false }: { project: ProjectCardDat
           {project.technologies.length > 0 && (
             <ul className="flex flex-wrap gap-1.5" aria-label="Tech stack">
               {project.technologies.slice(0, 4).map((t) => (
-                <li key={t} className="rounded-tile border border-white/10 px-2 py-0.5 font-mono text-[11px] text-white/60">{t}</li>
+                <li key={t} className="rounded-tile border border-white/10 px-2 py-0.5 font-mono text-xs text-white/60">{t}</li>
               ))}
             </ul>
           )}

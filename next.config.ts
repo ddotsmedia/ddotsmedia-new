@@ -64,6 +64,7 @@ const nextConfig: NextConfig = {
       { source: "/solutions/ecommerce", destination: "/services/ecommerce-development", permanent: true },
       { source: "/insights", destination: "/about", permanent: false },
       { source: "/careers", destination: "/contact", permanent: true },
+      { source: "/get-a-quote", destination: "/request-a-quote", permanent: true },
       { source: "/careers/:path*", destination: "/contact", permanent: true },
       { source: "/approach", destination: "/about", permanent: true },
       { source: "/why-ddotsmedia", destination: "/about", permanent: true },

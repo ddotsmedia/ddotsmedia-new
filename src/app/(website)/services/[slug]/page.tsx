@@ -55,6 +55,8 @@ export default async function ServicePage({ params }: Props) {
   const { slug } = await params;
   const service = await getLiveServiceBySlug(slug);
   if (!service) notFound();
+  // Old CMS default pointed at a route that never existed.
+  const ctaHref = !service.ctaHref || service.ctaHref === "/get-a-quote" ? "/request-a-quote" : service.ctaHref;
 
   const [settings, faqs, caseStudies] = await Promise.all([
     getSiteSettings(),
@@ -121,7 +123,7 @@ export default async function ServicePage({ params }: Props) {
             <p className="mb-10 max-w-[55ch] text-lg leading-relaxed text-white/65">{service.shortDescription}</p>
             <div className="flex flex-wrap gap-4">
               <Link
-                href={service.ctaHref || "/request-a-quote"}
+                href={ctaHref}
                 className="inline-flex items-center gap-2 rounded-tile bg-teal-600 px-7 py-3.5 text-sm font-bold text-white shadow-[0_0_32px_rgb(23_160_148/0.5)] transition-colors duration-base ease-soft hover:bg-teal-500"
               >
                 {service.ctaLabel || "Get a Quote"} <ArrowRight className="size-4" aria-hidden="true" />
@@ -254,7 +256,7 @@ export default async function ServicePage({ params }: Props) {
             labelledBy="service-cta-heading"
             title={<>Talk to us about <span className="text-gradient">{service.title}</span></>}
             body="Tell us about your project and we will discuss the right approach for your business in the UAE."
-            primary={{ href: service.ctaHref || "/request-a-quote", label: service.ctaLabel || "Get a Quote" }}
+            primary={{ href: ctaHref, label: service.ctaLabel || "Get a Quote" }}
             secondary={
               whatsapp
                 ? { href: `https://wa.me/${whatsapp}`, label: "Chat on WhatsApp" }

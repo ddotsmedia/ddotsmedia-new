@@ -35,7 +35,14 @@ export function EstimatorForm({ options }: { options: EstimatorOptions }) {
   const typeLabel = options.projectTypes.find((t) => t.key === projectType)?.label ?? "";
 
   if (options.projectTypes.length === 0) {
-    return <p className="text-slate-600">Pricing is being prepared. Please request a quote and we will reply within two working days.</p>;
+    return (
+      <div className="rounded-xl border border-slate-200 bg-slate-50 p-6">
+        <p className="mb-4 text-slate-700">Instant pricing is being prepared. Tell us about your project and we will send a quote within two working days.</p>
+        <Button asChild>
+          <Link href="/request-a-quote">Request a quote</Link>
+        </Button>
+      </div>
+    );
   }
 
   async function calculate(e: React.FormEvent) {
@@ -67,7 +74,7 @@ export function EstimatorForm({ options }: { options: EstimatorOptions }) {
       <form onSubmit={calculate} className="space-y-8" noValidate>
         <div className="space-y-2">
           <Label htmlFor="projectType">Project type</Label>
-          <select id="projectType" value={projectType} onChange={(e) => setProjectType(e.target.value)} className="h-11 w-full rounded-md border border-slate-300 bg-white px-3 text-sm">
+          <select id="projectType" value={projectType} onChange={(e) => setProjectType(e.target.value)} className="h-11 w-full rounded-md border border-slate-300 bg-white px-3 text-base md:text-sm">
             {options.projectTypes.map((t) => (
               <option key={t.key} value={t.key}>{t.label}</option>
             ))}
@@ -87,7 +94,7 @@ export function EstimatorForm({ options }: { options: EstimatorOptions }) {
                   max={a.maxUnits}
                   value={units[a.key] ?? 0}
                   onChange={(e) => setUnits((u) => ({ ...u, [a.key]: Math.max(0, Math.min(a.maxUnits, Number(e.target.value) || 0)) }))}
-                  className="h-10 w-24 rounded-md border border-slate-300 px-3 text-sm"
+                  className="h-10 w-24 rounded-md border border-slate-300 px-3 text-base md:text-sm"
                 />
               </div>
             ))}

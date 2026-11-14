@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getApprovedProjects } from "@/lib/work";
 import { getLiveServiceBySlug, getLiveServices } from "@/lib/services";
@@ -22,12 +23,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const service = await getLiveServiceBySlug(slug);
   if (!service) return { title: "Service not found" };
-  return pageMeta({
+  const meta = pageMeta({
     title: `${service.title} Case Studies`,
     description: `Ddotsmedia case studies for ${service.title.toLowerCase()} in the UAE.`,
     path: `/work/service/${slug}`,
     keywords: [`${service.title.toLowerCase()} portfolio UAE`],
   });
+  // Empty listings stay out of search results until a project is published for this service.
+  const projects = await getApprovedProjects({ serviceId: service.id });
+  return projects.length ? meta : { ...meta, robots: { index: false, follow: true } };
 }
 
 export default async function ServiceWorkPage({ params }: Props) {
@@ -48,7 +52,13 @@ export default async function ServiceWorkPage({ params }: Props) {
       <Section tone="ink">
         <div className="container">
           {projects.length === 0 ? (
-            <p className="text-white/55">No published case studies for this service yet.</p>
+            <div className="max-w-xl">
+              <p className="mb-6 text-white/70">No published case studies for this service yet. See the full service details or browse all our work.</p>
+              <div className="flex flex-wrap gap-3">
+                <Link href={`/services/${service.slug}`} className="inline-flex min-h-11 items-center rounded-tile bg-teal-600 px-5 text-sm font-semibold text-white hover:bg-teal-700">{service.title} service</Link>
+                <Link href="/work" className="inline-flex min-h-11 items-center rounded-tile border border-white/20 px-5 text-sm font-semibold text-white/85 hover:border-white/40">All work</Link>
+              </div>
+            </div>
           ) : (
             <ProjectGrid projects={projects} />
           )}

@@ -56,10 +56,10 @@ export function BeforeAfterSlider({ before, after, beforeLabel = "Before", after
         <img src={before.src} alt={before.alt} className="absolute inset-0 size-full object-cover" draggable={false} />
       </div>
 
-      <span className="pointer-events-none absolute left-3 top-3 rounded-tile bg-ink/80 px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.06em] text-white/80">
+      <span className="pointer-events-none absolute left-3 top-3 rounded-tile bg-ink/80 px-2.5 py-1 text-xs font-bold uppercase tracking-[0.06em] text-white/80">
         {beforeLabel}
       </span>
-      <span className="pointer-events-none absolute right-3 top-3 rounded-tile bg-ink/80 px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.06em] text-white/80">
+      <span className="pointer-events-none absolute right-3 top-3 rounded-tile bg-ink/80 px-2.5 py-1 text-xs font-bold uppercase tracking-[0.06em] text-white/80">
         {afterLabel}
       </span>
 

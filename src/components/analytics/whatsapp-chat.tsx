@@ -72,7 +72,7 @@ export function WhatsAppChat({ number }: { number: string }) {
   };
 
   return (
-    <div className="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-3 md:bottom-6 md:right-6">
+    <div className="fixed right-4 bottom-[calc(var(--consent-h,0px)+1rem)] z-40 flex flex-col items-end gap-3 transition-[bottom] duration-base md:right-6 md:bottom-[calc(var(--consent-h,0px)+1.5rem)]">
       {open && (
         <div
           role="dialog"
@@ -125,7 +125,7 @@ export function WhatsAppChat({ number }: { number: string }) {
               onChange={(e) => setText(e.target.value)}
               maxLength={500}
               placeholder="Type a message…"
-              className="min-w-0 flex-1 rounded-full bg-[#2a3942] px-4 py-2 text-sm text-white placeholder:text-white/45 focus:outline-none focus:ring-2 focus:ring-teal-400/60"
+              className="min-w-0 flex-1 rounded-full bg-[#2a3942] px-4 py-2 text-base text-white md:text-sm placeholder:text-white/45 focus:outline-none focus:ring-2 focus:ring-teal-400/60"
             />
             <button type="submit" aria-label="Send on WhatsApp" disabled={!text.trim()} className="inline-flex size-9 items-center justify-center rounded-full bg-whatsapp text-white disabled:opacity-40">
               <Send className="size-4" aria-hidden="true" />

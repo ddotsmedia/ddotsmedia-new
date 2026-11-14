@@ -64,7 +64,7 @@ export async function ServicesSection() {
                 <span className={cn("mb-5 inline-flex size-11 items-center justify-center rounded-tile", tile)}>
                   <Icon className="size-5" aria-hidden="true" />
                 </span>
-                <div className="mb-2 text-[11px] font-bold uppercase tracking-[0.1em] text-white/50">{badge}</div>
+                <div className="mb-2 text-xs font-bold uppercase tracking-[0.1em] text-white/50">{badge}</div>
                 <h3 className="mb-4 text-lg font-bold leading-snug text-white">{title}</h3>
                 <p className="mb-6 text-sm leading-relaxed text-white/55">{description}</p>
 

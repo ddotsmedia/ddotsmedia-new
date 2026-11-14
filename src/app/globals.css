@@ -8,7 +8,7 @@
   --color-teal-300: #6de5db;
   --color-teal-400: #34d4c7;
   --color-teal-500: #1ebdb0;
-  --color-teal-600: #17A094;
+  --color-teal-600: #128279; /* was #17A094; darkened for 4.5:1 with white (WCAG AA) */
   --color-teal-700: #136860;
   --color-teal-800: #0d4e48;
   --color-teal-900: #083531;
@@ -41,6 +41,15 @@
   --duration-slow: 400ms;
   --duration-slower: 700ms;
   --ease-soft: cubic-bezier(.2,.8,.2,1);
+
+  /* Page-level headings used by inner pages (about, contact, quote, booking, estimate) */
+  --text-heading-1: clamp(2rem, 4.5vw, 3.25rem);
+  --text-heading-1--line-height: 1.1;
+  --text-heading-1--letter-spacing: -0.02em;
+  --text-heading-2: clamp(1.5rem, 3vw, 2.25rem);
+  --text-heading-2--line-height: 1.15;
+  --text-heading-3: 1.25rem;
+  --text-heading-3--line-height: 1.3;
 
   /* Typography (loaded via next/font in src/app/(website)/layout.tsx) */
   --font-sans: var(--font-manrope), system-ui, sans-serif;
@@ -75,7 +84,7 @@
   --color-teal-900: #083531;
   --color-teal-800: #0d4e48;
   --color-teal-700: #136860;
-  --color-teal-600: #17A094;
+  --color-teal-600: #128279; /* was #17A094; darkened for 4.5:1 with white (WCAG AA) */
   --color-teal-500: #1ebdb0;
   --color-teal-400: #34d4c7;
   --color-teal-300: #6de5db;

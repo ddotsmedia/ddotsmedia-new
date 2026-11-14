@@ -71,12 +71,14 @@ export function HeroShowcase({ items }: { items: HeroShowcaseItem[] }) {
                 <span className="size-2.5 rounded-full bg-[#ff5f57]" aria-hidden="true" />
                 <span className="size-2.5 rounded-full bg-[#febc2e]" aria-hidden="true" />
                 <span className="size-2.5 rounded-full bg-[#28c840]" aria-hidden="true" />
-                {it.domain && <span className="ml-3 truncate rounded-md bg-white/5 px-3 py-0.5 font-mono text-[11px] text-white/55">{it.domain}</span>}
+                {it.domain && <span className="ml-3 truncate rounded-md bg-white/5 px-3 py-0.5 font-mono text-xs text-white/55">{it.domain}</span>}
               </div>
               {it.desktop && near(i) && (
                 /* eslint-disable-next-line @next/next/no-img-element */
                 <img src={it.desktop} alt={`${it.title} website`} style={it.thumb ? { backgroundImage: `url(${it.thumb})` } : undefined} loading="lazy" decoding="async" className="hero-shot h-[calc(100%-2rem)] w-full bg-cover bg-top object-cover" />
               )}
+              {/* Far slides show only the small thumbnail, so a slide is never blank when it comes round. */}
+              {it.desktop && !near(i) && it.thumb && <div className="h-[calc(100%-2rem)] w-full bg-cover bg-top" style={{ backgroundImage: `url(${it.thumb})` }} />}
             </div>
             {/* Phone */}
             {it.mobile && near(i) && (
@@ -92,7 +94,7 @@ export function HeroShowcase({ items }: { items: HeroShowcaseItem[] }) {
       {/* Caption + controls */}
       <div className="mt-8 flex items-center justify-between gap-4 lg:mt-10">
         <Link href={`/work/${current.slug}`} className="group inline-flex min-w-0 items-center gap-3 rounded-full border border-white/15 bg-white/[0.04] py-2 pr-4 pl-2 text-sm transition-colors duration-base ease-soft hover:border-teal-400/60">
-          <span className="rounded-full bg-teal-500/20 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-[0.08em] text-teal-300">Live</span>
+          <span className="rounded-full bg-teal-500/20 px-2.5 py-0.5 text-xs font-bold uppercase tracking-[0.08em] text-teal-300">Live</span>
           <span className="truncate font-semibold text-white">{current.title}</span>
           <ArrowUpRight className="size-4 shrink-0 text-teal-300 transition-transform duration-base ease-soft group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
         </Link>
@@ -122,7 +124,7 @@ export function HeroProjectStrip({ items }: { items: { slug: string; title: stri
   if (items.length === 0) return null;
   return (
     <div className="mt-8 lg:hidden">
-      <div className="mb-3 text-[11px] font-bold uppercase tracking-[0.1em] text-teal-300">Live projects</div>
+      <div className="mb-3 text-xs font-bold uppercase tracking-[0.1em] text-teal-300">Live projects</div>
       <ul className="-mx-4 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none]">
         {items.map((it) => (
           <li key={it.slug} className="w-40 shrink-0 snap-start">

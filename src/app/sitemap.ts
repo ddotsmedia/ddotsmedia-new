@@ -1,16 +1,18 @@
 import { MetadataRoute } from "next";
 import { getLiveServices } from "@/lib/services";
 import { getApprovedProjects, getIndustries } from "@/lib/work";
+import { getEstimatorRules } from "@/lib/estimator";
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://ddotsmedia.com";
 
 // Only routes that exist under src/app/(website). Payload docs are not listed
 // because no dynamic project/service detail pages exist yet.
-// CI builds without a database, so refresh hourly to include CMS services and projects.
-export const revalidate = 3600;
+// CI builds without a database, so a prerendered sitemap would miss every CMS page. Render per request (cheap).
+export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const services = await getLiveServices();
+  const [services, rules] = await Promise.all([getLiveServices(), getEstimatorRules()]);
+  const estimatorReady = (rules.projectTypes ?? []).some((t) => t.enabled !== false);
   const staticPages = [
     { url: "/", priority: 1.0, changeFrequency: "weekly" as const },
     { url: "/services", priority: 0.9, changeFrequency: "monthly" as const },
@@ -19,10 +21,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: "/contact", priority: 0.9, changeFrequency: "yearly" as const },
     { url: "/request-a-quote", priority: 0.8, changeFrequency: "yearly" as const },
     { url: "/book-a-consultation", priority: 0.8, changeFrequency: "yearly" as const },
-    { url: "/estimate", priority: 0.6, changeFrequency: "monthly" as const },
-    { url: "/privacy-policy", priority: 0.3, changeFrequency: "yearly" as const },
-    { url: "/terms-and-conditions", priority: 0.3, changeFrequency: "yearly" as const },
-    { url: "/cookie-policy", priority: 0.3, changeFrequency: "yearly" as const },
+    ...(estimatorReady ? [{ url: "/estimate", priority: 0.6, changeFrequency: "monthly" as const }] : []),
+    // Legal pages are noindex, so they are not listed here.
   ];
 
   const servicePages = services.map((s) => ({

@@ -118,7 +118,7 @@ export const Services: CollectionConfig = {
     {
       name: "ctaHref",
       type: "text",
-      defaultValue: "/get-a-quote",
+      defaultValue: "/request-a-quote",
       label: "Call-to-action URL",
     },
     {

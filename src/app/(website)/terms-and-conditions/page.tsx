@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: { absolute: "Terms & Conditions — Ddotsmedia Technologies LLC" },
-  robots: { index: false },
+  robots: { index: false, follow: true },
+  alternates: { canonical: "/terms-and-conditions" },
 };
 
 export default function TermsPage() {
   return (
-    <section className="pt-24 pb-20 bg-white">
+    <section className="pt-36 pb-20 bg-white">
       <div className="container max-w-3xl prose prose-slate">
         <h1>Terms and Conditions</h1>
         <p className="lead">Last updated: [Date — to be confirmed]</p>

@@ -23,7 +23,7 @@ export default async function ContactPage() {
     .join(", ");
   return (
     <>
-      <section className="pt-24 pb-16 bg-teal-950 text-white">
+      <section className="pt-36 pb-16 bg-teal-950 text-white">
         <div className="container">
           <Badge className="mb-4 bg-teal-600/20 text-teal-300 border-teal-600/30">Contact</Badge>
           <h1 className="text-heading-1 font-bold text-white mb-5 max-w-2xl">

@@ -26,7 +26,7 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
                   <div className="aspect-[16/10] border-b border-white/10 bg-deep" aria-hidden="true" />
                 )}
                 <div className="flex flex-1 flex-col gap-3 p-6">
-                  <div className="text-[11px] font-bold uppercase tracking-[0.08em] text-teal-300">
+                  <div className="text-xs font-bold uppercase tracking-[0.08em] text-teal-300">
                     {p.kind === "own-product" ? "Own product" : "Client project"}
                     {p.completedYear ? ` · ${p.completedYear}` : ""}
                   </div>

@@ -36,6 +36,19 @@ export function Header({ contact }: { contact: HeaderContact }) {
     return () => window.removeEventListener("scroll", handler);
   }, []);
 
+  // Mobile menu: Esc closes it and the page behind doesn't scroll while it's open.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
   return (
     <header
       className={cn(
@@ -46,12 +59,12 @@ export function Header({ contact }: { contact: HeaderContact }) {
       {/* Contact bar: folds away once the page is scrolled */}
       <div className={cn("overflow-hidden border-b border-white/10 bg-deep/90 text-xs transition-[max-height,opacity] duration-base ease-soft", scrolled ? "max-h-0 border-transparent opacity-0" : "max-h-10 opacity-100")}>
         <div className="container flex h-9 items-center justify-between gap-4">
-          <a href={`mailto:${contact.email}`} className="hidden items-center gap-1.5 text-white/60 transition-colors duration-fast hover:text-white sm:inline-flex">
+          <a href={`mailto:${contact.email}`} className="hidden min-h-8 items-center gap-1.5 text-white/60 transition-colors duration-fast hover:text-white sm:inline-flex">
             <Mail className="size-3.5" aria-hidden="true" /> {contact.email}
           </a>
           <div className="flex w-full items-center justify-between gap-4 sm:w-auto sm:justify-end">
             {tel && (
-              <a href={`tel:${tel}`} className="inline-flex items-center gap-1.5 font-semibold text-white/85 transition-colors duration-fast hover:text-white" aria-label={`Call ${prettyUae(contact.phone)}`}>
+              <a href={`tel:${tel}`} className="inline-flex min-h-8 items-center gap-1.5 font-semibold text-white/85 transition-colors duration-fast hover:text-white" aria-label={`Call ${prettyUae(contact.phone)}`}>
                 <Phone className="size-3.5 text-teal-300" aria-hidden="true" /> {prettyUae(contact.phone)}
               </a>
             )}
@@ -60,7 +73,7 @@ export function Header({ contact }: { contact: HeaderContact }) {
                 href={`https://wa.me/${wa}?text=${encodeURIComponent("Hello Ddotsmedia, I'd like to discuss a project.")}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full bg-whatsapp/15 px-2.5 py-0.5 font-semibold text-[#4ade80] transition-colors duration-fast hover:bg-whatsapp/25"
+                className="inline-flex items-center gap-1.5 rounded-full bg-whatsapp/15 px-3 py-1.5 font-semibold text-[#4ade80] transition-colors duration-fast hover:bg-whatsapp/25"
               >
                 <MessageCircle className="size-3.5" aria-hidden="true" /> WhatsApp
               </a>
@@ -119,7 +132,7 @@ export function Header({ contact }: { contact: HeaderContact }) {
         </div>
 
         <button
-          className="rounded-tile p-2 text-white transition-colors duration-fast hover:bg-white/10 lg:hidden"
+          className="-mr-2 inline-flex size-11 items-center justify-center rounded-tile text-white transition-colors duration-fast hover:bg-white/10 lg:hidden"
           onClick={() => setOpen(!open)}
           aria-expanded={open}
           aria-label="Toggle menu"
@@ -129,18 +142,21 @@ export function Header({ contact }: { contact: HeaderContact }) {
       </nav>
 
       {open && (
+        <div className="fixed inset-0 -z-10 bg-ink/70 backdrop-blur-sm lg:hidden" aria-hidden="true" onClick={() => setOpen(false)} />
+      )}
+      {open && (
         <div className="border-t border-white/10 bg-ink/95 backdrop-blur-md lg:hidden">
           <div className="container space-y-1 py-4">
             {siteConfig.nav.main.map((item) => (
               <div key={item.href}>
-                <Link href={item.href} className={linkClass} onClick={() => setOpen(false)}>
+                <Link href={item.href} className={cn(linkClass, "py-3 text-base")} onClick={() => setOpen(false)}>
                   {item.label}
                 </Link>
                 {item.dropdown?.map((sub) => (
                   <Link
                     key={sub.href}
                     href={sub.href}
-                    className="block rounded-tile px-3 py-2 pl-6 text-sm text-white/60 transition-colors duration-fast hover:bg-white/10 hover:text-white"
+                    className="block rounded-tile px-3 py-3 pl-6 text-sm text-white/60 transition-colors duration-fast hover:bg-white/10 hover:text-white"
                     onClick={() => setOpen(false)}
                   >
                     {sub.label}
@@ -149,7 +165,7 @@ export function Header({ contact }: { contact: HeaderContact }) {
               </div>
             ))}
             <div className="border-t border-white/10 pt-3">
-              <Button asChild className="w-full">
+              <Button asChild className="h-12 w-full">
                 <Link href={siteConfig.nav.cta.href} onClick={() => setOpen(false)}>
                   {siteConfig.nav.cta.label}
                 </Link>

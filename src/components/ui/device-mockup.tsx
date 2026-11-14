@@ -7,17 +7,19 @@ export interface DeviceMockupProps extends React.HTMLAttributes<HTMLDivElement> 
   title?: string;
   /** Screenshot shown inside browser/phone frames. Scrolls on hover (CSS only). */
   screenshot?: { src: string; alt: string; width?: number; height?: number };
+  /** Phone only: classes for the screen area (default fixed 520px tall). */
+  screenClassName?: string;
 }
 
 /** Device frames for terminal output, product screenshots and phone previews. */
-export function DeviceMockup({ variant = "window", title, screenshot, className, children, ...props }: DeviceMockupProps) {
+export function DeviceMockup({ variant = "window", title, screenshot, screenClassName, className, children, ...props }: DeviceMockupProps) {
   if (variant === "phone") {
     return (
       <div
         className={cn("group mx-auto w-[260px] rounded-[2.5rem] border-[10px] border-elevated bg-ink p-1 shadow-2xl", className)}
         {...props}
       >
-        <div className="relative h-[520px] overflow-hidden rounded-[1.9rem] bg-deep">
+        <div className={cn("relative h-[520px] overflow-hidden rounded-[1.9rem] bg-deep", screenClassName)}>
           {screenshot ? <HoverScroll screenshot={screenshot} frameRatio={2} /> : children}
         </div>
       </div>
@@ -33,7 +35,7 @@ export function DeviceMockup({ variant = "window", title, screenshot, className,
             <span className="size-2.5 rounded-full bg-accent-yellow/90" />
             <span className="size-2.5 rounded-full bg-success/90" />
           </div>
-          <div className="min-w-0 flex-1 truncate rounded-tile bg-black/30 px-3 py-1 font-mono text-[11px] text-white/40">
+          <div className="min-w-0 flex-1 truncate rounded-tile bg-black/30 px-3 py-1 font-mono text-xs text-white/60">
             {title}
           </div>
         </div>
@@ -52,7 +54,7 @@ export function DeviceMockup({ variant = "window", title, screenshot, className,
           <span className="size-2.5 rounded-full bg-accent-yellow/90" />
           <span className="size-2.5 rounded-full bg-success/90" />
         </div>
-        {title && <span className="font-mono text-[11px] text-white/40">{title}</span>}
+        {title && <span className="font-mono text-xs text-white/60">{title}</span>}
       </div>
       <div className="p-5">{children}</div>
     </div>

@@ -4,13 +4,20 @@ import { EstimatorForm, type EstimatorOptions } from "@/components/estimate/esti
 import { getEstimatorRules } from "@/lib/estimator";
 import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = pageMeta({
+const META = pageMeta({
   title: "Website & App Development Cost Estimator (AED)",
   description:
     "Estimate the cost of a website, mobile app or custom software project in the UAE in AED, then request an exact quote.",
   path: "/estimate",
   keywords: ["website cost UAE", "website price Dubai", "app development cost UAE", "website development cost Abu Dhabi"],
 });
+
+/** Kept out of search results until pricing rules are configured in the CMS. */
+export async function generateMetadata(): Promise<Metadata> {
+  const rules = await getEstimatorRules();
+  const ready = (rules.projectTypes ?? []).some((t) => t.enabled !== false);
+  return ready ? META : { ...META, robots: { index: false, follow: true } };
+}
 
 export const revalidate = 300;
 
@@ -23,7 +30,7 @@ export default async function EstimatePage() {
 
   return (
     <>
-      <section className="pt-24 pb-16 bg-teal-950 text-white">
+      <section className="pt-36 pb-16 bg-teal-950 text-white">
         <div className="container max-w-3xl">
           <Badge className="mb-4 bg-teal-600/20 text-teal-300 border-teal-600/30">Estimator</Badge>
           <h1 className="text-heading-1 font-bold text-white mb-5">Project cost estimator</h1>
