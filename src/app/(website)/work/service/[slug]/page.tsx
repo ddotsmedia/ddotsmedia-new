@@ -7,6 +7,7 @@ import { Eyebrow } from "@/components/ui/eyebrow";
 import { Heading } from "@/components/ui/heading";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { ProjectGrid } from "@/components/work/project-grid";
+import { pageMeta } from "@/lib/seo";
 
 export const revalidate = 300;
 
@@ -21,11 +22,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const service = await getLiveServiceBySlug(slug);
   if (!service) return { title: "Service not found" };
-  return {
+  return pageMeta({
     title: `${service.title} Case Studies`,
     description: `Ddotsmedia case studies for ${service.title.toLowerCase()} in the UAE.`,
-    alternates: { canonical: `/work/service/${slug}` },
-  };
+    path: `/work/service/${slug}`,
+    keywords: [`${service.title.toLowerCase()} portfolio UAE`],
+  });
 }
 
 export default async function ServiceWorkPage({ params }: Props) {

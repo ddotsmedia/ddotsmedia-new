@@ -3,12 +3,15 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "About Ddotsmedia Technologies — UAE Technology Partner",
+export const metadata: Metadata = pageMeta({
+  title: "About Us — UAE Web & Software Development Company",
   description:
-    "Learn about Ddotsmedia Technologies LLC, a UAE-based software development and IT solutions company helping businesses transform digitally.",
-};
+    "Ddotsmedia Technologies LLC is a UAE technology company building websites, apps and business software, and supporting IT for companies across the Emirates.",
+  path: "/about",
+  keywords: ["about Ddotsmedia", "Ddotsmedia Technologies LLC", "UAE technology company"],
+});
 
 export default function AboutPage() {
   return (

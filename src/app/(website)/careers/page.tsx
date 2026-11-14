@@ -6,11 +6,15 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, MapPin, Mail, Briefcase, Heart, TrendingUp, Users } from "lucide-react";
 import { CareerApplyForm } from "@/components/forms/career-apply-form";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Careers — Join Ddotsmedia Technologies",
-  description: "Open positions and career opportunities at Ddotsmedia Technologies LLC — UAE-based software and IT company.",
-};
+export const metadata: Metadata = pageMeta({
+  title: "Careers — Software & IT Jobs in UAE",
+  description:
+    "Join Ddotsmedia Technologies, a UAE software and IT company. See open roles or send a speculative application.",
+  path: "/careers",
+  keywords: ["software developer jobs UAE", "IT jobs Abu Dhabi", "web developer jobs Dubai"],
+});
 
 const TYPE_LABELS: Record<string, string> = {
   "full-time": "Full-time",

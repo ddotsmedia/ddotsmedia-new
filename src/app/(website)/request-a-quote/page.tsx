@@ -2,12 +2,15 @@ import type { Metadata } from "next";
 import { Badge } from "@/components/ui/badge";
 import { ProjectBriefForm } from "@/components/forms/project-brief-form";
 import { getLiveServices } from "@/lib/services";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Request a Quote — Ddotsmedia Technologies",
-  description: "Tell us about your project and receive a detailed proposal from our team.",
-  alternates: { canonical: "/request-a-quote" },
-};
+export const metadata: Metadata = pageMeta({
+  title: "Request a Quote — Website & App Development",
+  description:
+    "Share your project requirements and get a tailored proposal for website, mobile app, e-commerce or custom software development in the UAE — usually within two working days.",
+  path: "/request-a-quote",
+  keywords: ["website development quote UAE", "app development cost Dubai", "software development proposal Abu Dhabi"],
+});
 
 export const revalidate = 300;
 

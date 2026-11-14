@@ -103,7 +103,7 @@ export async function Hero() {
 
           <div className="hero-fade hero-fade-d2">
             <p className="mb-10 max-w-[36ch] text-lg leading-relaxed text-white/65">
-              Custom software, digital products and IT solutions for ambitious businesses in the UAE and beyond.
+              Websites, mobile apps, e-commerce and custom software for businesses in Abu Dhabi, Dubai and across the UAE.
             </p>
 
             <div className="mb-12 flex flex-wrap gap-4">

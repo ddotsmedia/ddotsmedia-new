@@ -20,6 +20,7 @@ import { CtaBand } from "@/components/ui/cta-band";
 import { Faq } from "@/components/ui/faq";
 import { Reveal } from "@/components/ui/reveal";
 import { ProcessSection } from "@/components/homepage/process-section";
+import { pageMeta } from "@/lib/seo";
 
 // Pages are static where possible; new CMS publishes appear within 5 minutes.
 export const revalidate = 300;
@@ -38,13 +39,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!service) return { title: "Service not found" };
   const title = `${service.title} Company in UAE`;
   const description = service.seo?.description || service.shortDescription;
-  const url = `${siteConfig.url}/services/${service.slug}`;
-  return {
+  const name = service.title.toLowerCase();
+  return pageMeta({
     title: service.seo?.title || title,
     description,
-    alternates: { canonical: url },
-    openGraph: { title, description, url, type: "website" },
-  };
+    path: `/services/${service.slug}`,
+    keywords: [`${name} UAE`, `${name} Abu Dhabi`, `${name} Dubai`, `${name} company UAE`, `best ${name} company in Abu Dhabi`],
+  });
 }
 
 export default async function ServicePage({ params }: Props) {

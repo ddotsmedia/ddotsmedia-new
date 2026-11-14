@@ -2,12 +2,15 @@ import type { Metadata } from "next";
 import { Badge } from "@/components/ui/badge";
 import { EstimatorForm, type EstimatorOptions } from "@/components/estimate/estimator-form";
 import { getEstimatorRules } from "@/lib/estimator";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Project Cost Estimator — Ddotsmedia Technologies",
-  description: "Get an indicative AED price range for your project in minutes, then request an exact quote.",
-  alternates: { canonical: "/estimate" },
-};
+export const metadata: Metadata = pageMeta({
+  title: "Website & App Development Cost Estimator (AED)",
+  description:
+    "Estimate the cost of a website, mobile app or custom software project in the UAE in AED, then request an exact quote.",
+  path: "/estimate",
+  keywords: ["website cost UAE", "website price Dubai", "app development cost UAE", "website development cost Abu Dhabi"],
+});
 
 export const revalidate = 300;
 

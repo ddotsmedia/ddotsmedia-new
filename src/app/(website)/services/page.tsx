@@ -8,12 +8,15 @@ import { Heading } from "@/components/ui/heading";
 import { FeatureCard } from "@/components/ui/card";
 import { CtaBand } from "@/components/ui/cta-band";
 import { Reveal } from "@/components/ui/reveal";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Services — Software Development, IT & Digital Marketing UAE",
-  description: "Ddotsmedia Technologies offers software development, IT infrastructure, digital marketing and HR consultancy services for UAE businesses.",
-  alternates: { canonical: "/services" },
-};
+export const metadata: Metadata = pageMeta({
+  title: "IT & Software Development Services in UAE",
+  description:
+    "Website development, mobile apps, e-commerce, ERP & CRM, SaaS, AI automation, cloud and UI/UX design services for businesses in Abu Dhabi, Dubai and across the UAE.",
+  path: "/services",
+  keywords: ["IT services UAE", "software development services Dubai", "web development services Abu Dhabi", "SaaS development UAE", "AI automation UAE", "UI UX design Dubai", "cloud services UAE"],
+});
 
 // Services are CMS-managed; refresh every 5 minutes.
 export const revalidate = 300;

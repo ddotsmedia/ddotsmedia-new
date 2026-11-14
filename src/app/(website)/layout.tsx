@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { CORE_KEYWORDS, LEGAL_NAME, OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/seo";
+import { OrganizationJsonLd } from "@/components/seo/json-ld";
 import { Header } from "@/components/navigation/header";
 import { Footer } from "@/components/layout/footer";
 import { getSiteSettings } from "@/lib/site-settings";
@@ -34,39 +36,40 @@ const notoKufiArabic = Noto_Kufi_Arabic({
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.url),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: `${siteConfig.name} — Technology Partner for UAE Businesses`,
-    template: `%s | ${siteConfig.name}`,
+    default: "Web & Software Development Company in UAE | Ddotsmedia",
+    template: `%s | ${SITE_NAME}`,
   },
-  description: siteConfig.description,
-  keywords: [
-    "software development UAE",
-    "web development Abu Dhabi",
-    "IT solutions UAE",
-    "digital transformation UAE",
-    "mobile app development UAE",
-    "ERP software UAE",
-    "Ddotsmedia Technologies",
-  ],
-  authors: [{ name: siteConfig.fullName }],
-  creator: siteConfig.fullName,
+  description:
+    "Ddotsmedia builds websites, mobile apps, e-commerce stores, ERP & CRM systems and custom software for businesses in Abu Dhabi, Dubai and across the UAE.",
+  keywords: CORE_KEYWORDS,
+  applicationName: SITE_NAME,
+  category: "technology",
+  authors: [{ name: LEGAL_NAME, url: SITE_URL }],
+  creator: LEGAL_NAME,
+  publisher: LEGAL_NAME,
+  formatDetection: { telephone: false, email: false, address: false },
+  alternates: { canonical: "/", languages: { "en-AE": "/", "x-default": "/" } },
   openGraph: {
     type: "website",
     locale: "en_AE",
-    url: siteConfig.url,
-    siteName: siteConfig.name,
-    title: `${siteConfig.name} — Technology Partner for UAE Businesses`,
-    description: siteConfig.description,
+    url: "/",
+    siteName: SITE_NAME,
+    title: "Web & Software Development Company in UAE | Ddotsmedia",
+    description:
+      "Websites, mobile apps, e-commerce, ERP & CRM and custom software for businesses in Abu Dhabi, Dubai and across the UAE.",
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     creator: siteConfig.twitterHandle,
+    images: [OG_IMAGE.url],
   },
   robots: {
     index: true,
     follow: true,
-    googleBot: { index: true, follow: true, "max-video-preview": -1, "max-image-preview": "large" },
+    googleBot: { index: true, follow: true, "max-video-preview": -1, "max-image-preview": "large", "max-snippet": -1 },
   },
 };
 
@@ -76,6 +79,7 @@ export default async function WebsiteLayout({ children }: { children: React.Reac
   return (
     <html lang="en" suppressHydrationWarning className={`${manrope.variable} ${jetbrainsMono.variable} ${notoKufiArabic.variable}`}>
       <body className="antialiased bg-ink">
+        <OrganizationJsonLd settings={settings} />
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>

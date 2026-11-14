@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy — Ddotsmedia Technologies LLC",
+  title: { absolute: "Privacy Policy — Ddotsmedia Technologies LLC" },
   description: "How Ddotsmedia Technologies collects, uses and protects your personal data.",
   robots: { index: false },
 };

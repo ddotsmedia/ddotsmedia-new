@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Terms & Conditions — Ddotsmedia Technologies LLC",
+  title: { absolute: "Terms & Conditions — Ddotsmedia Technologies LLC" },
   robots: { index: false },
 };
 

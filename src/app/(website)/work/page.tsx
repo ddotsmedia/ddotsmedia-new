@@ -9,12 +9,15 @@ import { FeatureCard } from "@/components/ui/card";
 import { ProjectCard } from "@/components/work/project-card";
 import { FilterChips } from "@/components/work/filter-chips";
 import { Reveal } from "@/components/ui/reveal";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Work — Case Studies & Projects",
-  description: "Client projects and own products delivered by Ddotsmedia Technologies in the UAE.",
-  alternates: { canonical: "/work" },
-};
+export const metadata: Metadata = pageMeta({
+  title: "Portfolio — Websites & Apps We Have Built",
+  description:
+    "Live websites, web platforms and apps designed and built by Ddotsmedia — job portals, healthcare, community and business platforms for the UAE and Kerala.",
+  path: "/work",
+  keywords: ["web development portfolio UAE", "website design portfolio Abu Dhabi", "case studies software company UAE"],
+});
 
 export const revalidate = 300;
 

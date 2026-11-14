@@ -2,14 +2,18 @@ import type { Metadata } from "next";
 import { Badge } from "@/components/ui/badge";
 import { ContactForm } from "@/components/forms/contact-form";
 import { getSiteSettings } from "@/lib/site-settings";
+import { pageMeta } from "@/lib/seo";
 
 // Contact details are CMS-managed; refresh every 5 minutes.
 export const revalidate = 300;
 
-export const metadata: Metadata = {
-  title: "Contact Ddotsmedia — Get in Touch",
-  description: "Contact Ddotsmedia Technologies for software development, IT support, digital marketing and HR services in the UAE.",
-};
+export const metadata: Metadata = pageMeta({
+  title: "Contact Us — Web & App Development in UAE",
+  description:
+    "Contact Ddotsmedia Technologies in the UAE about a website, mobile app or software project. We reply within one business day.",
+  path: "/contact",
+  keywords: ["contact web developer UAE", "hire app developer Abu Dhabi", "software company contact Dubai"],
+});
 
 export default async function ContactPage() {
   const settings = await getSiteSettings();

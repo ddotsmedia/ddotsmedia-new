@@ -15,6 +15,7 @@ import { CtaBand } from "@/components/ui/cta-band";
 import { ProjectBlocks } from "@/components/work/project-blocks";
 import { DeviceStage } from "@/components/work/device-stage";
 import { ProjectNav } from "@/components/work/project-nav";
+import { pageMeta } from "@/lib/seo";
 
 export const revalidate = 300;
 
@@ -30,11 +31,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = await getApprovedProjectBySlug(slug);
   if (!project) return { title: "Case study not found" };
   const description = publicSummary(project.summary) || `${project.title} — case study by Ddotsmedia Technologies.`;
-  return {
+  const cover = mediaUrl(project.poster as never) ?? mediaUrl(project.previewImage as never);
+  return pageMeta({
     title: `${project.title} — Case Study`,
     description,
-    alternates: { canonical: `/work/${project.slug}` },
-  };
+    path: `/work/${project.slug}`,
+    keywords: [`${project.title} website`, "web development case study UAE", "website portfolio Abu Dhabi"],
+    image: cover ? { url: cover, width: 1440, height: 900, alt: `${project.title} website` } : null,
+  });
 }
 
 function Fact({ label, children }: { label: string; children: ReactNode }) {

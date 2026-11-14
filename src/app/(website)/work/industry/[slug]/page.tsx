@@ -6,6 +6,7 @@ import { Eyebrow } from "@/components/ui/eyebrow";
 import { Heading } from "@/components/ui/heading";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { ProjectGrid } from "@/components/work/project-grid";
+import { pageMeta } from "@/lib/seo";
 
 export const revalidate = 300;
 
@@ -20,11 +21,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const industry = await getIndustryBySlug(slug);
   if (!industry) return { title: "Industry not found" };
-  return {
-    title: `${industry.name} Case Studies`,
-    description: industry.description || `Ddotsmedia projects for ${industry.name} businesses.`,
-    alternates: { canonical: `/work/industry/${slug}` },
-  };
+  return pageMeta({
+    title: `${industry.name} Website & Software Projects`,
+    description: industry.description || `Websites and software Ddotsmedia has built for ${industry.name.toLowerCase()} businesses.`,
+    path: `/work/industry/${slug}`,
+    keywords: [`${industry.name.toLowerCase()} website development UAE`, `${industry.name.toLowerCase()} software UAE`],
+  });
 }
 
 export default async function IndustryWorkPage({ params }: Props) {

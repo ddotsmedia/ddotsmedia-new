@@ -2,12 +2,15 @@ import type { Metadata } from "next";
 import { Badge } from "@/components/ui/badge";
 import { ConsultationForm } from "@/components/forms/consultation-form";
 import { getSiteSettings } from "@/lib/site-settings";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Book a Free Consultation — Ddotsmedia Technologies",
-  description: "Book a free, no-obligation consultation with our team to discuss your technology or business challenge.",
-  alternates: { canonical: "/book-a-consultation" },
-};
+export const metadata: Metadata = pageMeta({
+  title: "Book a Free IT & Software Consultation",
+  description:
+    "Book a free, no-obligation consultation about your website, app, ERP/CRM or IT project with Ddotsmedia in the UAE.",
+  path: "/book-a-consultation",
+  keywords: ["free IT consultation UAE", "software consultation Abu Dhabi", "digital transformation consultation Dubai"],
+});
 
 export const revalidate = 300;
 
