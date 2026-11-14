@@ -2,7 +2,30 @@ import type { Metadata } from "next";
 import { Header } from "@/components/navigation/header";
 import { Footer } from "@/components/layout/footer";
 import { siteConfig } from "@/config/site";
+import { Manrope, JetBrains_Mono, Noto_Kufi_Arabic } from "next/font/google";
 import "../globals.css";
+
+const manrope = Manrope({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+  variable: "--font-manrope",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  display: "swap",
+  variable: "--font-jetbrains-mono",
+});
+
+const notoKufiArabic = Noto_Kufi_Arabic({
+  subsets: ["arabic"],
+  weight: ["400", "500", "700"],
+  display: "swap",
+  preload: false,
+  variable: "--font-noto-kufi-arabic",
+});
 
 // Footer reads CMS-managed social links; refresh the static shell every 5 minutes.
 export const revalidate = 300;
@@ -46,7 +69,7 @@ export const metadata: Metadata = {
 
 export default function WebsiteLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning className={`${manrope.variable} ${jetbrainsMono.variable} ${notoKufiArabic.variable}`}>
       <body className="antialiased">
         <a href="#main-content" className="skip-link">
           Skip to main content

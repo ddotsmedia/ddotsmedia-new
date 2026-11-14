@@ -1,5 +1,6 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
+import { SpotlightCard } from "@/components/ui/spotlight-card";
 
 const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => (
@@ -56,4 +57,21 @@ const CardFooter = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDiv
 );
 CardFooter.displayName = "CardFooter";
 
-export { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter };
+export interface FeatureCardProps extends React.HTMLAttributes<HTMLDivElement> {
+  /** Adds the pointer-following spotlight (client-side, via --mx/--my). */
+  spotlight?: boolean;
+}
+
+/** Dark surface card for feature grids. Spotlight hover is handled by SpotlightCard. */
+function FeatureCard({ className, spotlight = true, children, ...props }: FeatureCardProps) {
+  const surface = cn(
+    "relative rounded-card border border-white/10 bg-elevated/50 p-6 transition-colors duration-base ease-soft hover:border-white/20",
+    className
+  );
+  if (!spotlight) {
+    return <div className={surface} {...props}>{children}</div>;
+  }
+  return <SpotlightCard className={surface} {...props}>{children}</SpotlightCard>;
+}
+
+export { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter, FeatureCard };

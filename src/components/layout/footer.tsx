@@ -16,32 +16,6 @@ export async function Footer() {
 
   return (
     <footer className="bg-teal-950 text-white" role="contentinfo">
-      {/* CTA band */}
-      <div className="border-b border-white/10">
-        <div className="container py-14 md:py-16 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div>
-            <h2 className="text-2xl md:text-3xl font-bold mb-2">Ready to start your project?</h2>
-            <p className="text-white/60 max-w-md">
-              Tell us about your business goals and we&apos;ll discuss the right technology solution.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <Link
-              href="/request-a-quote"
-              className="inline-flex items-center px-6 py-3 rounded-lg bg-teal-600 hover:bg-teal-500 text-white font-semibold text-sm transition-colors"
-            >
-              Request a Quote
-            </Link>
-            <Link
-              href="/contact"
-              className="inline-flex items-center px-6 py-3 rounded-lg border border-white/30 hover:bg-white/10 text-white font-semibold text-sm transition-colors"
-            >
-              Contact Us
-            </Link>
-          </div>
-        </div>
-      </div>
-
       {/* Main footer */}
       <div className="container py-12 md:py-16">
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8">
@@ -49,7 +23,7 @@ export async function Footer() {
           <div className="col-span-2 md:col-span-4 lg:col-span-1">
             <div className="mb-3">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/logo.svg" alt="Ddotsmedia Technologies" className="h-9 w-auto" />
+              <img src="/logo-dark.svg" alt="Ddotsmedia Technologies" className="h-9 w-auto" />
             </div>
             <p className="text-white/50 text-sm leading-relaxed mb-5 max-w-xs">
               Technology partner for digital transformation. UAE-based software & IT solutions.

@@ -19,9 +19,32 @@
   --color-brand-orange: #E8673A;
   --color-brand-green:  #8DC63F;
 
-  /* Typography */
-  --font-sans: "Geist", "Inter", system-ui, sans-serif;
-  --font-mono: "Geist Mono", "Fira Code", monospace;
+  /* Surfaces */
+  --color-ink: #05110F;
+  --color-deep: #0A1F1C;
+  --color-elevated: #0F2B27;
+  --color-paper: #F7F9F8;
+
+  /* Accents */
+  --color-accent-yellow: #F5C42A;
+  --color-success: #8DC63F;
+
+  /* Radius */
+  --radius-tile: 8px;
+  --radius-card: 12px;
+  --radius-panel: 20px;
+
+  /* Motion */
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 400ms;
+  --duration-slower: 700ms;
+  --ease-soft: cubic-bezier(.2,.8,.2,1);
+
+  /* Typography (loaded via next/font in src/app/(website)/layout.tsx) */
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --font-arabic: var(--font-noto-kufi-arabic), sans-serif;
 
   /* Spacing */
   --spacing-section: clamp(3rem, 8vw, 6rem);
@@ -94,9 +117,58 @@
   --radius: 0.5rem;
 
   /* Typography scale */
-  --font-display: "Geist", "Inter", system-ui, sans-serif;
-  --font-body: "Geist", "Inter", system-ui, sans-serif;
-  --font-mono: "Geist Mono", "Fira Code", monospace;
+  --font-display: var(--font-sans);
+  --font-body: var(--font-sans);
+}
+
+/* Arabic text uses Noto Kufi Arabic */
+:lang(ar) {
+  font-family: var(--font-arabic);
+}
+
+/* Teal-to-mint gradient text (headline accents) */
+.text-gradient {
+  background-image: linear-gradient(90deg, var(--color-teal-400), var(--color-teal-300) 60%, var(--color-teal-600));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Hero background: ink base with soft teal and yellow glows */
+.hero-glow {
+  background:
+    radial-gradient(ellipse 60% 50% at 15% 10%, rgb(23 160 148 / 0.22), transparent 70%),
+    radial-gradient(ellipse 40% 40% at 90% 90%, rgb(245 196 42 / 0.08), transparent 70%),
+    var(--color-ink);
+}
+
+/* Card hover spotlight — pointer position is written to --mx / --my by SpotlightCard */
+.spotlight {
+  --mx: 50%;
+  --my: 0%;
+  position: relative;
+  isolation: isolate;
+}
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+  border-radius: inherit;
+  background: radial-gradient(320px circle at var(--mx) var(--my), rgb(52 212 199 / 0.14), transparent 70%);
+  transition: opacity var(--duration-base) var(--ease-soft);
+  pointer-events: none;
+}
+.spotlight:hover::before {
+  opacity: 1;
+}
+
+/* Hero word stagger handled by motion; this keeps reduced-motion users static */
+@media (prefers-reduced-motion: reduce) {
+  .spotlight::before {
+    transition: none;
+  }
 }
 
 .dark {
