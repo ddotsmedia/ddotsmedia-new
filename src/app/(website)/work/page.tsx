@@ -29,7 +29,7 @@ export default async function WorkPage() {
 
   return (
     <>
-      <section aria-labelledby="work-heading" className="hero-glow relative overflow-hidden pt-32 pb-16 text-white md:pb-20">
+      <section aria-labelledby="work-heading" className="hero-glow relative overflow-hidden pt-28 pb-6 text-white md:pb-8">
         <div className="container">
           <Eyebrow className="mb-6">Work</Eyebrow>
           <Heading as="h1" id="work-heading" size="display" className="mb-6 max-w-3xl">
@@ -41,7 +41,7 @@ export default async function WorkPage() {
         </div>
       </section>
 
-      <Section tone="ink" labelledBy="work-grid-heading">
+      <Section tone="ink" labelledBy="work-grid-heading" className="!pt-6 md:!pt-8">
         <div className="container">
           <h2 id="work-grid-heading" className="sr-only">Case studies</h2>
 

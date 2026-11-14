@@ -313,3 +313,13 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .showcase-shot { transition: none; }
 }
+
+/* Hero showcase: active slide's screenshots glide down; progress bar fills over the slide interval. */
+.hero-shot { object-position: top; transition: object-position 5s cubic-bezier(0.45, 0, 0.25, 1); }
+.hero-showcase .is-active .hero-shot { object-position: bottom; }
+.hero-progress { animation: hero-progress 5.5s linear forwards; }
+@keyframes hero-progress { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+@media (prefers-reduced-motion: reduce) {
+  .hero-shot { transition: none; }
+  .hero-progress { animation: none; }
+}

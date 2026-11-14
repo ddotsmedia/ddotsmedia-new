@@ -5,6 +5,9 @@ import { NetworkGate } from "@/components/hero/network-gate";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Heading } from "@/components/ui/heading";
 import { HeroWords } from "@/components/ui/hero-intro";
+import { HeroShowcase, HeroProjectStrip, type HeroShowcaseItem } from "@/components/hero/hero-showcase";
+import { getApprovedProjects } from "@/lib/work";
+import { mediaUrl, mediaSizeUrl } from "@/components/work/media";
 
 const trust = [
   { icon: CheckCircle2, label: "UAE-Based Team" },
@@ -24,7 +27,35 @@ const pipeline = [
   { text: "✓ Deployed", tone: "font-bold text-accent-yellow" },
 ];
 
-export function Hero() {
+const host = (u?: string | null) => {
+  try {
+    return u ? new URL(u).hostname.replace(/^www\./, "") : null;
+  } catch {
+    return null;
+  }
+};
+
+/** Live projects for the first screen: featured first, else any public project. Never throws. */
+async function heroProjects() {
+  try {
+    const featured = await getApprovedProjects({ featuredOnly: true });
+    const list = (featured.length ? featured : await getApprovedProjects()).slice(0, 6);
+    return list.map((p) => ({
+      slug: p.slug,
+      title: p.title,
+      domain: host(p.liveUrl),
+      desktop: mediaUrl(p.desktopShot as never) ?? mediaUrl(p.poster as never),
+      mobile: mediaUrl(p.mobileShot as never),
+      thumb: mediaSizeUrl(p.poster ?? p.previewImage, "thumbnail"),
+    }));
+  } catch {
+    return [];
+  }
+}
+
+export async function Hero() {
+  const projects = await heroProjects();
+  const showcase: HeroShowcaseItem[] = projects.filter((p) => p.desktop);
   return (
     <section
       aria-labelledby="hero-heading"
@@ -95,11 +126,16 @@ export function Hero() {
                 </li>
               ))}
             </ul>
+
+            <HeroProjectStrip items={projects.filter((p) => p.thumb).map(({ slug, title, thumb }) => ({ slug, title, thumb }))} />
           </div>
         </div>
 
         {/* Visual — in normal flow so nothing overlaps the copy or the chips */}
         <div className="hero-fade hero-fade-d1 hidden lg:block">
+          {showcase.length > 0 ? (
+            <HeroShowcase items={showcase} />
+          ) : (
           <DeviceMockup title="CI / CD Pipeline">
             <div className="flex flex-col gap-1 rounded-tile bg-black/30 p-4 font-mono text-[13px] leading-[1.9]">
               {pipeline.map((line) => (
@@ -120,6 +156,7 @@ export function Hero() {
               ))}
             </ul>
           </DeviceMockup>
+          )}
         </div>
       </div>
     </section>
