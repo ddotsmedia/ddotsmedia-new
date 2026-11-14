@@ -1,5 +1,6 @@
 import { getPayload } from "payload";
 import configPromise from "@payload-config";
+import { cmsFallback } from "@/lib/cms-error";
 
 export interface MediaDoc {
   id: number | string;
@@ -78,8 +79,7 @@ export async function getApprovedProjects(filter?: { industryId?: number | strin
     });
     return result.docs as unknown as Project[];
   } catch (err) {
-    console.error("[work] project list failed:", err);
-    return [];
+    return cmsFallback("project list failed", err, []);
   }
 }
 
@@ -95,8 +95,7 @@ export async function getApprovedProjectBySlug(slug: string): Promise<Project | 
     });
     return (result.docs[0] as unknown as Project) ?? null;
   } catch (err) {
-    console.error("[work] project lookup failed:", err);
-    return null;
+    return cmsFallback("project lookup failed", err, null);
   }
 }
 
@@ -106,8 +105,7 @@ export async function getIndustries(): Promise<Industry[]> {
     const result = await payload.find({ collection: "industries", sort: "order", limit: 100, depth: 0 });
     return result.docs as unknown as Industry[];
   } catch (err) {
-    console.error("[work] industries failed:", err);
-    return [];
+    return cmsFallback("industries failed", err, []);
   }
 }
 
@@ -117,7 +115,6 @@ export async function getIndustryBySlug(slug: string): Promise<Industry | null> 
     const result = await payload.find({ collection: "industries", where: { slug: { equals: slug } }, limit: 1, depth: 0 });
     return (result.docs[0] as unknown as Industry) ?? null;
   } catch (err) {
-    console.error("[work] industry lookup failed:", err);
-    return null;
+    return cmsFallback("industry lookup failed", err, null);
   }
 }

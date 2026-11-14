@@ -153,6 +153,15 @@ jobs:
               done
               sleep 6
             done
+            echo "--- Verifying CMS content rendered (not an empty cached copy) ---"
+            for spec in "/services:href=\"/services/" "/work:href=\"/work/" "/:href=\"/work/"; do
+              path="${spec%%:*}"; pat="${spec#*:}"; ok=no
+              for i in 1 2 3 4 5 6; do
+                if curl -s "http://127.0.0.1:3025$path" | grep -qF "$pat"; then ok=yes; break; fi
+                sleep 10
+              done
+              echo "content $path $ok"
+            done
             echo "--- Triggering admin page to surface RSC errors ---"
             curl -s -o /dev/null -w "admin HTTP %{http_code}\n" http://127.0.0.1:3025/admin/login || true
             sleep 3

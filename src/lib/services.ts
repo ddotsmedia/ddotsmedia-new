@@ -1,5 +1,6 @@
 import { getPayload } from "payload";
 import configPromise from "@payload-config";
+import { cmsFallback } from "@/lib/cms-error";
 
 /** Services shown publicly. Drafts and hidden entries never get a page. */
 export const LIVE_STATUSES = ["active", "coming-soon"] as const;
@@ -48,8 +49,7 @@ export async function getLiveServices(): Promise<ServiceDoc[]> {
     });
     return result.docs as unknown as ServiceDoc[];
   } catch (err) {
-    console.error("[services] CMS fetch failed:", err);
-    return [];
+    return cmsFallback("CMS fetch failed", err, []);
   }
 }
 
@@ -64,8 +64,7 @@ export async function getLiveServiceBySlug(slug: string): Promise<ServiceDoc | n
     });
     return (result.docs[0] as unknown as ServiceDoc) ?? null;
   } catch (err) {
-    console.error("[services] lookup failed:", err);
-    return null;
+    return cmsFallback("lookup failed", err, null);
   }
 }
 
@@ -81,8 +80,7 @@ export async function getServiceFaqs(serviceId: number | string): Promise<Servic
     });
     return result.docs as unknown as ServiceFaq[];
   } catch (err) {
-    console.error("[services] FAQ fetch failed:", err);
-    return [];
+    return cmsFallback("FAQ fetch failed", err, []);
   }
 }
 
@@ -102,7 +100,6 @@ export async function getServiceCaseStudies(serviceId: number | string): Promise
     });
     return result.docs as unknown as CaseStudy[];
   } catch (err) {
-    console.error("[services] case study fetch failed:", err);
-    return [];
+    return cmsFallback("case study fetch failed", err, []);
   }
 }
