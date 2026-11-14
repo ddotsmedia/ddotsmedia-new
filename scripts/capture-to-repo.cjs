@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports, @typescript-eslint/no-unused-expressions -- standalone Node CJS script run outside the app */
 // Captures cover, desktop and mobile screenshots plus a short scroll video per site. No CMS credentials needed.
 // Usage: node scripts/capture-to-repo.cjs out "slug=https://site ..."
 const { chromium, devices } = require("playwright");
