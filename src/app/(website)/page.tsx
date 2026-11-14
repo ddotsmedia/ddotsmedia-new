@@ -7,6 +7,9 @@ import { TechnologySection } from "@/components/homepage/technology-section";
 import { CtaSection } from "@/components/homepage/cta-section";
 import type { Metadata } from "next";
 
+// CI builds without a database; refresh the CMS-driven homepage (projects) regularly.
+export const revalidate = 60;
+
 export const metadata: Metadata = {
   title: "Ddotsmedia Technologies — Software Development & IT Solutions UAE",
   description:

@@ -72,7 +72,10 @@ export async function Hero() {
         decoding="async"
         className="absolute inset-0 size-full object-cover opacity-60"
       />
-      <NetworkGate />
+      {/* R3F sets an inline position:relative on its canvas wrapper, so the layer is pinned here. */}
+      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+        <NetworkGate />
+      </div>
       <div
         className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgb(255_255_255/0.03)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/0.03)_1px,transparent_1px)] bg-[length:72px_72px]"
         aria-hidden="true"
