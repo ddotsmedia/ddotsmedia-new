@@ -1,0 +1,47 @@
+name: Lighthouse (read-only)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Run Lighthouse (mobile + desktop, 3 runs each, median)
+        run: |
+          mkdir -p /tmp/lh && cd /tmp/lh
+          npm i -s lighthouse@12
+          for p in / /services /services/web-development /work /work/ddotsmediajobs-com /about /contact /request-a-quote; do
+            name=$(echo "$p" | sed 's#^/$#home#; s#^/##; s#/#_#g')
+            for form in mobile desktop; do
+              for run in 1 2 3; do
+                flags="--quiet --chrome-flags=--headless=new --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=${name}__${form}__${run}.json"
+                [ "$form" = desktop ] && flags="$flags --preset=desktop"
+                npx lighthouse "https://ddotsmedia.com$p" $flags || true
+              done
+            done
+          done
+          node -e '
+            const fs=require("fs");const rows={};
+            for(const f of fs.readdirSync(".").filter(f=>f.endsWith(".json"))){
+              const [page,form]=f.replace(".json","").split("__");let j;try{j=JSON.parse(fs.readFileSync(f))}catch{continue}
+              if(!j.categories) continue;const k=page+"|"+form;(rows[k]=rows[k]||[]).push({
+                perf:Math.round(j.categories.performance.score*100),a11y:Math.round(j.categories.accessibility.score*100),
+                bp:Math.round(j.categories["best-practices"].score*100),seo:Math.round(j.categories.seo.score*100),
+                lcp:j.audits["largest-contentful-paint"].numericValue,cls:j.audits["cumulative-layout-shift"].numericValue,
+                tbt:j.audits["total-blocking-time"].numericValue,fcp:j.audits["first-contentful-paint"].numericValue,
+                si:j.audits["speed-index"].numericValue,ttfb:j.audits["server-response-time"].numericValue,
+                opps:Object.values(j.audits).filter(a=>a.details&&a.details.type==="opportunity"&&a.numericValue>150).map(a=>a.id+":"+Math.round(a.numericValue)).slice(0,6)})}
+            const med=a=>{const s=[...a].sort((x,y)=>x-y);return s[Math.floor(s.length/2)]};
+            const out=Object.entries(rows).map(([k,v])=>{const [page,form]=k.split("|");const m={};for(const key of ["perf","a11y","bp","seo","lcp","cls","tbt","fcp","si","ttfb"])m[key]=med(v.map(x=>x[key]));m.opps=v[0].opps;return {page,form,runs:v.length,...m}});
+            fs.writeFileSync("summary.json",JSON.stringify(out,null,1));console.log(JSON.stringify(out))'
+      - name: Save results to lighthouse-results branch
+        if: always()
+        run: |
+          cd /tmp/lh && mkdir -p /tmp/res && cp summary.json /tmp/res/ 2>/dev/null || true
+          for f in *__1.json; do cp "$f" /tmp/res/; done 2>/dev/null || true
+          cd /tmp/res && git init -q -b lighthouse-results && git config user.name "lighthouse" && git config user.email "actions@users.noreply.github.com"
+          git add -A && git commit -qm "Lighthouse results" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" lighthouse-results
