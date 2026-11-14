@@ -21,6 +21,7 @@ jobs:
         env:
           NODE_PATH: /tmp/a/node_modules
           OUT_DIR: ${{ github.workspace }}/audit-out
+          PAGES: "/"
         run: node scripts/audit/ui-audit.cjs
       - name: After-fix simulation
         if: hashFiles('scripts/audit/fixes.css') != ''
@@ -29,7 +30,7 @@ jobs:
           OUT_DIR: ${{ github.workspace }}/audit-after
           MODE: after
           FIX_CSS: scripts/audit/fixes.css
-          PAGES: ${{ vars.AFTER_PAGES || '/ /services /work /about /contact /request-a-quote /book-a-consultation /estimate' }}
+          PAGES: "/ /about /contact /request-a-quote /book-a-consultation /services/web-development"
         run: node scripts/audit/ui-audit.cjs
       - name: Save results to ui-audit-results branch (no deploy is triggered)
         if: always()

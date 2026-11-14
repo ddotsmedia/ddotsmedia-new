@@ -1,0 +1,37 @@
+/* Proposed corrections, injected ONLY in the audit browser to produce "after" screenshots. Not deployed. */
+
+/* F1. Undefined heading utilities (about/contact/quote/booking/estimate): give them real sizes. */
+.text-heading-1 { font-size: clamp(2rem, 4.5vw, 3.25rem) !important; line-height: 1.1 !important; letter-spacing: -0.02em; }
+.text-heading-2 { font-size: clamp(1.5rem, 3vw, 2.25rem) !important; line-height: 1.15 !important; }
+.text-heading-3 { font-size: 1.25rem !important; line-height: 1.3 !important; }
+
+/* F2. Page heroes start under the fixed header (pt-24 = 96px vs ~104px header). */
+main section.pt-24.bg-teal-950 { padding-top: 9rem !important; }
+
+/* F3. Cookie banner: compact on phones, and the WhatsApp button lifts above it instead of being covered. */
+@media (max-width: 767px) {
+  [role="dialog"][aria-label="Cookie preferences"] { padding: 12px 14px !important; font-size: 13px !important; line-height: 1.45 !important; }
+  [role="dialog"][aria-label="Cookie preferences"] p { margin-bottom: 8px !important; }
+  [role="dialog"][aria-label="Cookie preferences"] button { min-height: 40px; }
+}
+body:has([role="dialog"][aria-label="Cookie preferences"]) .fixed.bottom-4.right-4.z-40 { bottom: 150px !important; }
+@media (min-width: 768px) { body:has([role="dialog"][aria-label="Cookie preferences"]) .fixed.bottom-4.right-4.z-40 { bottom: 140px !important; } }
+
+/* F4. Homepage "Selected work" slider: phone mockup no longer rides up over the project text on phones. */
+@media (max-width: 1023px) {
+  article[aria-roledescription="slide"] { grid-template-columns: minmax(0, 1fr); }
+  article[aria-roledescription="slide"] > div:last-child { padding-top: 4.5rem; }
+}
+
+/* F5. Hero buttons stack on the narrowest phones so "Start a Project" doesn't wrap. */
+@media (max-width: 379px) { section[aria-labelledby="hero-heading"] .grid.grid-cols-2 { grid-template-columns: 1fr; } }
+
+/* F6. Form fields 16px on phones (stops iOS Safari zooming in on focus). */
+@media (max-width: 767px) { form input:not([type=checkbox]):not([type=radio]), form select, form textarea { font-size: 16px !important; } }
+
+/* F7. Contrast: primary teal buttons and faint footer text meet WCAG AA 4.5:1. */
+.bg-teal-600 { background-color: #117a72 !important; }
+.text-white\/40 { color: rgb(255 255 255 / 0.55) !important; }
+
+/* F8. Mobile menu links reach a 44px tap height. */
+@media (max-width: 1023px) { header .lg\:hidden .container > a, header .lg\:hidden .container > div > a { min-height: 44px; display: flex; align-items: center; } }

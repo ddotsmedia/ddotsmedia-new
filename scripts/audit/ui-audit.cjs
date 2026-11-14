@@ -175,6 +175,10 @@ async function main() {
     if (isKey || ["d1440", "m390"].includes(v.id)) await page.screenshot({ path: fold, type: "jpeg", quality: 60 });
     await loadLazy(page);
     rec.checks = await page.evaluate(inspect, v.kind);
+    if (p === "/" && v.kind !== "desktop") {
+      const art = page.locator('article[aria-roledescription="slide"]').first();
+      if (await art.count()) { await art.scrollIntoViewIfNeeded().catch(() => {}); await sleep(900); await art.screenshot({ path: `${OUT}/shots/home__${v.id}__featured-slide.jpg`, type: "jpeg", quality: 65 }).catch(() => {}); await page.evaluate(() => window.scrollTo(0, 0)); await sleep(300); }
+    }
     if (isKey) {
       const h = Math.min(await page.evaluate(() => document.documentElement.scrollHeight), 12000);
       await page.screenshot({ path: `${OUT}/shots/${slug(p)}__${v.id}__full.jpg`, type: "jpeg", quality: 55, fullPage: true, clip: { x: 0, y: 0, width: v.w, height: h } });
@@ -269,6 +273,16 @@ async function main() {
       wa.visible = await waBtn.isVisible().catch(() => false);
       if (wa.visible) {
         wa.box = await waBtn.boundingBox();
+        wa.coveredBy = await page.evaluate(() => {
+          const b = [...document.querySelectorAll("button")].filter((x) => /whatsapp/i.test(x.getAttribute("aria-label") || "")).pop();
+          if (!b) return null; const r = b.getBoundingClientRect(); const t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+          return t && t !== b && !b.contains(t) ? (t.closest("[aria-label]")?.getAttribute("aria-label") || t.tagName) : null;
+        });
+        if (wa.coveredBy) {
+          await page.screenshot({ path: `${OUT}/shots/home__${v.id}__whatsapp-covered.jpg`, type: "jpeg", quality: 60 });
+          await page.getByRole("button", { name: /^decline$/i }).click({ timeout: 4000 }).catch(() => {});
+          await sleep(400);
+        }
         await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
         await sleep(700);
         wa.overlapsAtBottom = await page.evaluate(() => {
@@ -278,7 +292,7 @@ async function main() {
           return [...document.querySelectorAll("footer a, footer button, footer p, main a, main button")].filter((el) => { const q = el.getBoundingClientRect(); return q.width > 0 && q.left < r.right && q.right > r.left && q.top < r.bottom && q.bottom > r.top; }).map((el) => (el.innerText || el.getAttribute("aria-label") || "").trim().slice(0, 40));
         });
         await page.screenshot({ path: `${OUT}/shots/home__${v.id}__bottom-whatsapp.jpg`, type: "jpeg", quality: 60 });
-        await waBtn.click();
+        await waBtn.click({ timeout: 8000 });
         await sleep(500);
         wa.panel = await page.evaluate(() => { const d = document.querySelector('[role="dialog"][aria-label*="WhatsApp"]'); if (!d) return null; const r = d.getBoundingClientRect(); return { top: Math.round(r.top), left: Math.round(r.left), right: Math.round(r.right), bottom: Math.round(r.bottom), w: Math.round(r.width), inView: r.top >= 0 && r.left >= 0 && r.right <= document.documentElement.clientWidth && r.bottom <= innerHeight }; });
         await page.screenshot({ path: `${OUT}/shots/home__${v.id}__whatsapp-open.jpg`, type: "jpeg", quality: 60 });
