@@ -22,8 +22,8 @@ body:has([role="dialog"][aria-label="Cookie preferences"]) .fixed.bottom-4.right
   article[aria-roledescription="slide"] { grid-template-columns: minmax(0, 1fr); }
   article[aria-roledescription="slide"] > div:last-child { padding-top: 1.5rem; }
   /* The phone frame's screen is a fixed 520px tall; on narrow screens give it a phone aspect ratio instead. */
-  .absolute.right-0[class*="-bottom-8"] .h-\[520px\] { height: auto !important; aspect-ratio: 9 / 19; }
-  .absolute.right-0[class*="-bottom-8"] { width: 26% !important; min-width: 84px !important; }
+  .absolute.right-0[class*="-bottom-8"] { width: 92px !important; min-width: 0 !important; }
+  .absolute.right-0[class*="-bottom-8"] .h-\[520px\] { height: 180px !important; }
 }
 
 /* F5. Hero buttons stack on the narrowest phones so "Start a Project" doesn't wrap. */
