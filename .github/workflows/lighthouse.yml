@@ -1,6 +1,9 @@
 name: Lighthouse (read-only)
 on:
   workflow_dispatch:
+  push:
+    branches: [ui-audit]
+    paths: [".github/workflows/lighthouse.yml"]
 permissions:
   contents: write
 jobs:
