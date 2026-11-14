@@ -47,4 +47,17 @@ test("homepage mobile: CLS < 0.1, LCP and shift sources reported", async ({ page
   console.log("[vitals] mobile", JSON.stringify(r));
   test.info().annotations.push({ type: "vitals", description: JSON.stringify(r) });
   expect(r.cls, `layout shifts: ${JSON.stringify(r.shifts)}`).toBeLessThan(0.1);
+
+  // Nothing may be wider than the phone screen (no sideways scrolling, no cut-off text).
+  const overflow = await page.evaluate(() => ({
+    viewport: window.innerWidth,
+    page: document.documentElement.scrollWidth,
+    // Readable content only (decorative glows may extend past the edge); scroll strips are allowed to.
+    widest: [...document.querySelectorAll("main h1, main h2, main h3, main p, main a, main button, main li")]
+      .filter((el) => el.getBoundingClientRect().right > window.innerWidth + 1 && !el.closest("[class*='overflow-x-auto']"))
+      .slice(0, 3)
+      .map((el) => `${el.tagName}.${String(el.className).slice(0, 50)}`),
+  }));
+  expect(overflow.page, `page wider than screen: ${JSON.stringify(overflow)}`).toBeLessThanOrEqual(overflow.viewport);
+  expect(overflow.widest, `elements past the right edge: ${JSON.stringify(overflow)}`).toEqual([]);
 });

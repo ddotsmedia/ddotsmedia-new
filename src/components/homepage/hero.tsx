@@ -81,9 +81,9 @@ export async function Hero() {
         aria-hidden="true"
       />
 
-      <div className="container relative grid items-center gap-16 lg:grid-cols-2">
+      <div className="container relative grid grid-cols-1 items-center gap-16 lg:grid-cols-2">
         {/* Copy */}
-        <div>
+        <div className="min-w-0">
           <div className="hero-fade">
             <Eyebrow className="mb-8">
               <span className="size-1.5 animate-pulse rounded-full bg-teal-400" aria-hidden="true" />
