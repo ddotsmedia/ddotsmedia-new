@@ -137,3 +137,31 @@ About 18–22 per page on phones, 43 on the homepage:
 | 12 | Hero buttons stack < 380 px; 12 px minimum text; 1920 hero width | `hero.tsx`, work components | S |
 
 S = under an hour each; M = a few hours. Nothing has been changed; this list is for your approval.
+
+---
+
+## Re-audit after fixes (14 Nov 2026, production `46a3d6d`, + `7030658` hero dots)
+
+All 12 corrections were deployed (`a0af6f1`, `4e1ccd6`, `46a3d6d`, `7030658`) and the full audit was re-run on the live site at all 8 viewports.
+
+| Check | Before | After |
+|---|---|---|
+| Horizontal overflow | 0 | 0 |
+| Broken links | 1 (`/get-a-quote`, 16 pages) | 0 |
+| Failed requests / console errors | 225 | 0 |
+| JavaScript exceptions | 0 | 0 |
+| axe contrast violations | 430 nodes | 0 |
+| axe target-size violations | — | 3 → fixed in `7030658` (hero dots) |
+| Text under 12 px | ~45 per viewport set | 0 |
+| Small tap targets per page (phones, median) | ~20 | 0 |
+| WhatsApp covered by cookie banner | 8 / 8 viewports | 0 / 8 |
+| Mobile menu: Esc closes / scroll lock | no / no | yes / yes |
+| Form field font on phones | 14 px | 16 px |
+| Booking form error messages | none | 5 inline messages |
+| Live sitemap URLs | 11 | 27 (all services and projects; legal pages and unconfigured estimator excluded) |
+| Service page load (median, to network idle) | 45 s (capped) | 3.4 s |
+| Mobile CLS / LCP (CI) | 0 / ~1.06 s | 0 / ~1.0–1.1 s |
+
+Found and fixed during re-audit: the privacy, terms and cookie pages had white header text on a white page and no text formatting (the typography plugin they relied on isn't installed). The header is now solid on those pages and they have their own prose styles.
+
+Remaining by design: checkbox inputs (13 × 16 px, enlarged by their labels), inline links inside sentences and 40 px form buttons all meet WCAG 2.2's 24 px minimum or its exceptions.
