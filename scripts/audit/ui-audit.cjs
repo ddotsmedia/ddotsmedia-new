@@ -126,7 +126,8 @@ async function main() {
 
   // Discover URLs from the live sitemap.
   const ctx0 = await browser.newContext();
-  const sm = await (await ctx0.request.get(`${BASE}/sitemap.xml`)).text();
+  let sm = ""; for (let t = 0; t < 3 && !sm; t++) sm = await ctx0.request.get(`${BASE}/sitemap.xml`, { timeout: 60000 }).then((r) => r.text()).catch(() => "");
+  results.sitemapFetchOk = Boolean(sm);
   const smUrls = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname.replace(/\/$/, "") || "/");
   results.sitemap = smUrls;
   const extra = ["/estimate", "/book-a-consultation", "/request-a-quote", "/privacy-policy", "/terms-and-conditions", "/cookie-policy", "/careers", "/this-page-does-not-exist"];
