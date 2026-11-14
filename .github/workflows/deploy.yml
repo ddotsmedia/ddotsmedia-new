@@ -24,9 +24,33 @@ jobs:
       - run: npm run lint
       - run: npm run type-check
 
+  e2e:
+    name: Build & Link Check (e2e)
+    needs: quality
+    runs-on: ubuntu-latest
+    env:
+      PAYLOAD_SECRET: buildsecret
+      DATABASE_URL: postgresql://dummy:dummy@localhost:5432/dummy
+      BASE_URL: http://localhost:3001
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci --legacy-peer-deps
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Start server
+        run: |
+          npx next start -p 3001 > server.log 2>&1 &
+          for i in $(seq 1 60); do curl -s -o /dev/null http://localhost:3001/ && break; sleep 2; done
+          curl -sf -o /dev/null http://localhost:3001/ || (cat server.log; exit 1)
+      - run: npm run test:e2e
+
   build-push:
     name: Build & Push Image
-    needs: quality
+    needs: [quality, e2e]
     runs-on: ubuntu-latest
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     permissions:

@@ -4,6 +4,9 @@ import { Footer } from "@/components/layout/footer";
 import { siteConfig } from "@/config/site";
 import "../globals.css";
 
+// Footer reads CMS-managed social links; refresh the static shell every 5 minutes.
+export const revalidate = 300;
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {

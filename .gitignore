@@ -37,3 +37,7 @@ test-results/
 
 # Docker
 docker-compose.override.yml
+
+# Build artifacts & archives
+*.tar.gz
+*.tsbuildinfo

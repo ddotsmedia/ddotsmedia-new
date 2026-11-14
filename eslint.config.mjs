@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Nested stray copy of the site (its own .git); not part of this app.
+    "ddotsmedia-corporate-website/**",
   ]),
 ]);
 

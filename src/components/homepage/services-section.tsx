@@ -10,7 +10,7 @@ const divisions = [
     description:
       "Custom web and mobile applications, SaaS platforms, ERP/CRM systems, UI/UX design, and cloud/DevOps solutions built to your exact requirements.",
     services: ["Web Applications", "Mobile Apps", "SaaS Products", "ERP & CRM", "UI/UX Design", "Cloud & DevOps"],
-    href: "/services/software-development",
+    href: "/services",
     gradient: "linear-gradient(135deg, #17A094 0%, #0d4e48 100%)",
     glow: "rgba(23,160,148,0.25)",
     accent: "#6de5db",
@@ -22,7 +22,7 @@ const divisions = [
     description:
       "Reliable business IT support, computer maintenance, networking, CCTV systems, cloud infrastructure, domains and professional business email.",
     services: ["IT Support", "Networking", "CCTV Systems", "Cloud Infrastructure", "Business Email", "Computer Maintenance"],
-    href: "/services/it-infrastructure",
+    href: "/services",
     gradient: "linear-gradient(135deg, #1e293b 0%, #334155 100%)",
     glow: "rgba(100,116,139,0.2)",
     accent: "#94a3b8",
@@ -34,7 +34,7 @@ const divisions = [
     description:
       "SEO, digital marketing, business growth strategies, HR consultancy and recruitment solutions to help your business expand and attract talent.",
     services: ["SEO & Marketing", "Business Growth", "HR Consultancy", "Recruitment", "Social Media", "Analytics"],
-    href: "/services/digital-marketing",
+    href: "/services",
     gradient: "linear-gradient(135deg, #064e3b 0%, #065f46 100%)",
     glow: "rgba(16,185,129,0.2)",
     accent: "#6ee7b7",

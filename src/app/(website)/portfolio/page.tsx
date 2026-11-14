@@ -177,27 +177,17 @@ export default async function PortfolioPage() {
       {/* Project Grid */}
       <section style={{ background: "#f8fafc", padding: "80px 0" }}>
         <div className="container">
-          {fetchError && (
+          {projects.length === 0 && (
             <div style={{
-              background: "#fef2f2", border: "1px solid #fecaca",
-              borderRadius: "10px", padding: "14px 20px",
-              marginBottom: "48px", fontSize: "13px", color: "#991b1b",
+              background: "#ffffff", border: "1px solid rgba(0,0,0,0.06)",
+              borderRadius: "16px", padding: "56px 32px", textAlign: "center",
             }}>
-              <strong>Notice:</strong> Could not load projects from the database. Please check the admin panel.
-            </div>
-          )}
-
-          {!fetchError && projects.length === 0 && (
-            <div style={{
-              background: "#fffbeb", border: "1px solid #fde68a",
-              borderRadius: "10px", padding: "14px 20px",
-              marginBottom: "48px", fontSize: "13px", color: "#92400e",
-            }}>
-              <strong>No projects yet.</strong> Add projects in the{" "}
-              <Link href="/admin/collections/projects" style={{ color: "#b45309", textDecoration: "underline" }}>
-                admin panel
-              </Link>{" "}
-              and they will appear here automatically.
+              <h2 style={{ fontSize: "1.4rem", fontWeight: 700, color: "#0f172a", marginBottom: "10px" }}>
+                Selected work — coming soon
+              </h2>
+              <p style={{ color: "#64748b", fontSize: "0.95rem", lineHeight: 1.7 }}>
+                Case studies will be published here shortly.
+              </p>
             </div>
           )}
 

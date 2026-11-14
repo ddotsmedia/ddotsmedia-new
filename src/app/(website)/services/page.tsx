@@ -75,9 +75,10 @@ export default async function ServicesPage() {
       <section className="section bg-white">
         <div className="container space-y-16">
           {categories.length === 0 && (
-            <p className="text-slate-500 text-center py-12">
-              Services coming soon. Check back shortly.
-            </p>
+            <div className="text-center py-16 rounded-xl border border-slate-200 bg-slate-50">
+              <h2 className="text-heading-3 font-bold text-slate-900 mb-3">Services coming soon</h2>
+              <p className="text-slate-500">Our full service catalogue will be published here shortly.</p>
+            </div>
           )}
 
           {categories.map((cat) => (
@@ -87,13 +88,12 @@ export default async function ServicesPage() {
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                 {servicesByCategory[cat].map((svc) => (
-                  <Link
+                  <div
                     key={svc.slug}
-                    href={`/services/${svc.slug}`}
-                    className="group p-6 rounded-xl border border-slate-200 hover:border-teal-200 hover:shadow-card bg-white transition-all"
+                    className="p-6 rounded-xl border border-slate-200 bg-white"
                   >
                     <div className="flex items-start justify-between mb-2">
-                      <h3 className="font-semibold text-slate-900 group-hover:text-teal-700 transition-colors">
+                      <h3 className="font-semibold text-slate-900">
                         {svc.title}
                       </h3>
                       {svc.status === "coming-soon" && (
@@ -103,10 +103,7 @@ export default async function ServicesPage() {
                       )}
                     </div>
                     <p className="text-sm text-slate-500 leading-relaxed mb-3">{svc.shortDescription}</p>
-                    <span className="text-xs font-semibold text-teal-700 flex items-center gap-1 group-hover:gap-2 transition-all">
-                      Learn more <ArrowRight className="h-3 w-3" />
-                    </span>
-                  </Link>
+                  </div>
                 ))}
               </div>
             </div>

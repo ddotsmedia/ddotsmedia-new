@@ -2,9 +2,17 @@ import React from "react";
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import { Mail, MapPin } from "lucide-react";
+import { getSiteSettings } from "@/lib/site-settings";
 
-export function Footer() {
+export async function Footer() {
   const year = 2026; // Updated via CI/CD build
+  const settings = await getSiteSettings();
+  const socialLinks = [
+    { label: "LinkedIn", url: settings?.social?.linkedin },
+    { label: "X", url: settings?.social?.twitter },
+    { label: "Instagram", url: settings?.social?.instagram },
+    { label: "YouTube", url: settings?.social?.youtube },
+  ].filter((s): s is { label: string; url: string } => Boolean(s.url));
 
   return (
     <footer className="bg-teal-950 text-white" role="contentinfo">
@@ -126,9 +134,9 @@ export function Footer() {
             &copy; {year} Ddotsmedia Technologies LLC. All rights reserved.
           </p>
           <div className="flex items-center gap-4">
-            {["LinkedIn", "X / Twitter", "Instagram", "YouTube"].map((platform) => (
-              <a key={platform} href="#" aria-label={platform} className="text-white/40 hover:text-white transition-colors text-xs font-medium">
-                {platform.split(" / ")[0]}
+            {socialLinks.map((s) => (
+              <a key={s.label} href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="text-white/40 hover:text-white transition-colors text-xs font-medium">
+                {s.label}
               </a>
             ))}
           </div>

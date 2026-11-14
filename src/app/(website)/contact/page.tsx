@@ -1,13 +1,22 @@
 import type { Metadata } from "next";
 import { Badge } from "@/components/ui/badge";
 import { ContactForm } from "@/components/forms/contact-form";
+import { getSiteSettings } from "@/lib/site-settings";
+
+// Contact details are CMS-managed; refresh every 5 minutes.
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Contact Ddotsmedia — Get in Touch",
   description: "Contact Ddotsmedia Technologies for software development, IT support, digital marketing and HR services in the UAE.",
 };
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const settings = await getSiteSettings();
+  const contact = settings?.contact;
+  const address = [contact?.addressLine1, contact?.addressLine2, contact?.city, contact?.country]
+    .filter(Boolean)
+    .join(", ");
   return (
     <>
       <section className="pt-24 pb-16 bg-teal-950 text-white">
@@ -34,10 +43,10 @@ export default function ContactPage() {
                 <div className="space-y-3 text-slate-600">
                   <p><span className="font-medium">Email:</span> info@ddotsmedia.com</p>
                   <p><span className="font-medium">Location:</span> United Arab Emirates</p>
+                  {contact?.phone && <p><span className="font-medium">Phone:</span> {contact.phone}</p>}
+                  {contact?.whatsapp && <p><span className="font-medium">WhatsApp:</span> {contact.whatsapp}</p>}
+                  {address && <p><span className="font-medium">Address:</span> {address}</p>}
                 </div>
-                <p className="mt-4 text-sm text-slate-400 italic">
-                  Specific address, phone and WhatsApp details are managed in Site Settings and confirmed by the company before publishing.
-                </p>
               </div>
               <div className="rounded-xl border border-slate-200 bg-slate-50 p-6">
                 <h3 className="font-semibold text-slate-900 mb-3">Quick Links</h3>
@@ -45,7 +54,6 @@ export default function ContactPage() {
                   {[
                     { label: "Request a Quote", href: "/request-a-quote" },
                     { label: "Book a Consultation", href: "/book-a-consultation" },
-                    { label: "IT Support Enquiry", href: "/it-support" },
                   ].map((l) => (
                     <li key={l.href}>
                       <a href={l.href} className="text-teal-700 hover:text-teal-700 hover:underline">{l.label}</a>
