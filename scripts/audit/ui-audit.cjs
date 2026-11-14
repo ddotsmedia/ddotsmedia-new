@@ -130,7 +130,14 @@ async function main() {
   const smUrls = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname.replace(/\/$/, "") || "/");
   results.sitemap = smUrls;
   const extra = ["/estimate", "/book-a-consultation", "/request-a-quote", "/privacy-policy", "/terms-and-conditions", "/cookie-policy", "/careers", "/this-page-does-not-exist"];
-  let pages = [...new Set([...smUrls, ...extra])];
+  // Also discover pages linked from hub pages (the sitemap can lag behind the CMS).
+  const crawled = new Set();
+  for (const hub of ["/", "/services", "/work", "/about"]) {
+    const html = await (await ctx0.request.get(BASE + hub)).text().catch(() => "");
+    for (const m of html.matchAll(/href="(\/(?:services|work)\/[a-z0-9-/]+)"/g)) crawled.add(m[1].replace(/\/$/, ""));
+  }
+  results.crawled = [...crawled];
+  let pages = [...new Set([...smUrls, ...extra, ...crawled])];
   if (process.env.PAGES) pages = process.env.PAGES.split(/\s+/).filter(Boolean);
   for (const p of pages) {
     const r = await ctx0.request.get(BASE + p, { maxRedirects: 0 }).catch((e) => null);
@@ -295,7 +302,7 @@ async function main() {
   const jobs = [];
   for (const v of viewports) for (const p of okPages) jobs.push([v, p]);
   let i = 0;
-  const workers = Array.from({ length: Number(process.env.CONCURRENCY || 4) }, async () => {
+  const workers = Array.from({ length: Number(process.env.CONCURRENCY || 6) }, async () => {
     while (i < jobs.length) {
       const [v, p] = jobs[i++];
       const rec = await auditPage(v, p).catch((e) => ({ path: p, vp: v.id, error: String(e).slice(0, 300) }));
