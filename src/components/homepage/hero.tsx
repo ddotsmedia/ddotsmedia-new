@@ -4,7 +4,7 @@ import { DeviceMockup } from "@/components/ui/device-mockup";
 import { NetworkGate } from "@/components/hero/network-gate";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Heading } from "@/components/ui/heading";
-import { Reveal, StaggerWords } from "@/components/ui/reveal";
+import { HeroWords } from "@/components/ui/hero-intro";
 
 const trust = [
   { icon: CheckCircle2, label: "UAE-Based Team" },
@@ -50,15 +50,15 @@ export function Hero() {
       <div className="container relative grid items-center gap-16 lg:grid-cols-2">
         {/* Copy */}
         <div>
-          <Reveal>
+          <div className="hero-fade">
             <Eyebrow className="mb-8">
               <span className="size-1.5 animate-pulse rounded-full bg-teal-400" aria-hidden="true" />
               UAE-Based Technology Partner
             </Eyebrow>
-          </Reveal>
+          </div>
 
           <Heading as="h1" id="hero-heading" size="display" className="mb-6">
-            <StaggerWords
+            <HeroWords
               segments={[
                 { text: "We Build Technology" },
                 { text: "That Moves", accent: true },
@@ -67,7 +67,7 @@ export function Hero() {
             />
           </Heading>
 
-          <Reveal delay={0.3}>
+          <div className="hero-fade hero-fade-d2">
             <p className="mb-10 max-w-[36ch] text-lg leading-relaxed text-white/65">
               Custom software, digital products and IT solutions for ambitious businesses in the UAE and beyond.
             </p>
@@ -95,11 +95,11 @@ export function Hero() {
                 </li>
               ))}
             </ul>
-          </Reveal>
+          </div>
         </div>
 
         {/* Visual — in normal flow so nothing overlaps the copy or the chips */}
-        <Reveal delay={0.2} className="hidden lg:block">
+        <div className="hero-fade hero-fade-d1 hidden lg:block">
           <DeviceMockup title="CI / CD Pipeline">
             <div className="flex flex-col gap-1 rounded-tile bg-black/30 p-4 font-mono text-[13px] leading-[1.9]">
               {pipeline.map((line) => (
@@ -120,7 +120,7 @@ export function Hero() {
               ))}
             </ul>
           </DeviceMockup>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

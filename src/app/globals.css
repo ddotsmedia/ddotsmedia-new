@@ -284,3 +284,22 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .showcase-scroll { animation: none !important; }
 }
+
+/* Hero entrance: CSS-only so it runs without JS. Words move but never start invisible (LCP-safe). */
+.hero-words > span:nth-of-type(2) .hero-word { animation-delay: 40ms }
+.hero-words > span:nth-of-type(3) .hero-word { animation-delay: 80ms }
+.hero-words > span:nth-of-type(4) .hero-word { animation-delay: 120ms }
+.hero-words > span:nth-of-type(5) .hero-word { animation-delay: 160ms }
+.hero-words > span:nth-of-type(6) .hero-word { animation-delay: 200ms }
+.hero-words > span:nth-of-type(7) .hero-word { animation-delay: 240ms }
+.hero-words > span:nth-of-type(8) .hero-word { animation-delay: 280ms }
+.hero-words > span:nth-of-type(n+9) .hero-word { animation-delay: 320ms }
+.hero-word { display: inline-block; animation: hero-rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both }
+@keyframes hero-rise { from { transform: translateY(14px) } to { transform: none } }
+.hero-fade { animation: hero-fade 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both }
+.hero-fade-d1 { animation-delay: 0.15s }
+.hero-fade-d2 { animation-delay: 0.3s }
+@keyframes hero-fade { from { opacity: 0; transform: translateY(16px) } to { opacity: 1; transform: none } }
+@media (prefers-reduced-motion: reduce) {
+  .hero-word, .hero-fade { animation: none }
+}
