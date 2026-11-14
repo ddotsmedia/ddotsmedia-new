@@ -14,12 +14,15 @@ export function DeviceStage({
   alt,
   title,
   className,
+  priority = false,
 }: {
   desktopSrc?: string | null;
   mobileSrc?: string | null;
   alt: string;
   title?: string;
   className?: string;
+  /** Above-the-fold use (project page hero): load the screenshot first. */
+  priority?: boolean;
 }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
@@ -87,7 +90,8 @@ export function DeviceStage({
               ref={imgRef}
               src={desktopSrc}
               alt={alt}
-              loading="lazy"
+              loading={priority ? "eager" : "lazy"}
+              fetchPriority={priority ? "high" : "auto"}
               decoding="async"
               className="showcase-scroll absolute inset-x-0 top-0 w-full max-w-none"
             />

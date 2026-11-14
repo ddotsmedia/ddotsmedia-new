@@ -100,6 +100,7 @@ export default async function ProjectPage({ params }: Props) {
               mobileSrc={optimizedUrl(mediaUrl(project.mobileShot as never), 384)}
               alt={`${project.title} website`}
               title={project.liveUrl ?? project.title}
+              priority
             />
           </div>
         </div>
