@@ -14,13 +14,14 @@ main section.pt-24.bg-teal-950 { padding-top: 9rem !important; }
   [role="dialog"][aria-label="Cookie preferences"] p { margin-bottom: 8px !important; }
   [role="dialog"][aria-label="Cookie preferences"] button { min-height: 40px; }
 }
-body:has([role="dialog"][aria-label="Cookie preferences"]) .fixed.bottom-4.right-4.z-40 { bottom: 150px !important; }
+body:has([role="dialog"][aria-label="Cookie preferences"]) .fixed.bottom-4.right-4.z-40 { bottom: 205px !important; }
 @media (min-width: 768px) { body:has([role="dialog"][aria-label="Cookie preferences"]) .fixed.bottom-4.right-4.z-40 { bottom: 140px !important; } }
 
 /* F4. Homepage "Selected work" slider: phone mockup no longer rides up over the project text on phones. */
 @media (max-width: 1023px) {
   article[aria-roledescription="slide"] { grid-template-columns: minmax(0, 1fr); }
-  article[aria-roledescription="slide"] > div:last-child { padding-top: 4.5rem; }
+  article[aria-roledescription="slide"] > div:last-child { padding-top: 1.5rem; }
+  article[aria-roledescription="slide"] .absolute.right-0[class*="-bottom-8"] { width: 22% !important; min-width: 76px !important; }
 }
 
 /* F5. Hero buttons stack on the narrowest phones so "Start a Project" doesn't wrap. */
