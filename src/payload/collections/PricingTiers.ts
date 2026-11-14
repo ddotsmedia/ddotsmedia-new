@@ -1,4 +1,5 @@
 import type { CollectionConfig } from "payload";
+import { publicContentAccess } from "../access";
 
 export const PricingTiers: CollectionConfig = {
   slug: "pricing-tiers",
@@ -7,7 +8,7 @@ export const PricingTiers: CollectionConfig = {
     group: "Business",
     defaultColumns: ["name", "price", "currency", "popular", "updatedAt"],
   },
-  access: { read: () => true },
+  access: publicContentAccess,
   fields: [
     { name: "name", type: "text", required: true, admin: { description: "e.g. Starter, Growth, Enterprise" } },
     { name: "tagline", type: "text", admin: { description: "Short subtitle shown below the tier name" } },

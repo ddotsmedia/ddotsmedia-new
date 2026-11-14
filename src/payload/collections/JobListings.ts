@@ -1,4 +1,5 @@
 import type { CollectionConfig } from "payload";
+import { publicContentAccess } from "../access";
 
 export const JobListings: CollectionConfig = {
   slug: "job-listings",
@@ -7,7 +8,7 @@ export const JobListings: CollectionConfig = {
     group: "Business",
     defaultColumns: ["title", "department", "type", "status", "updatedAt"],
   },
-  access: { read: () => true },
+  access: publicContentAccess,
   fields: [
     { name: "title", type: "text", required: true, admin: { description: "Job title (e.g. Senior React Developer)" } },
     { name: "slug", type: "text", required: true, unique: true },

@@ -1,4 +1,5 @@
 import type { CollectionConfig } from "payload";
+import { publicContentAccess } from "../access";
 
 export const Partners: CollectionConfig = {
   slug: "partners",
@@ -7,7 +8,7 @@ export const Partners: CollectionConfig = {
     group: "Marketing",
     defaultColumns: ["name", "type", "featured", "updatedAt"],
   },
-  access: { read: () => true },
+  access: publicContentAccess,
   fields: [
     { name: "name", type: "text", required: true },
     { name: "logo", type: "upload", relationTo: "media" },

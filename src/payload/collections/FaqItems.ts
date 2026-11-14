@@ -1,4 +1,5 @@
 import type { CollectionConfig } from "payload";
+import { publicContentAccess } from "../access";
 
 export const FaqItems: CollectionConfig = {
   slug: "faq-items",
@@ -7,7 +8,7 @@ export const FaqItems: CollectionConfig = {
     group: "Content",
     defaultColumns: ["question", "category", "order", "updatedAt"],
   },
-  access: { read: () => true },
+  access: publicContentAccess,
   fields: [
     { name: "question", type: "text", required: true },
     { name: "answer", type: "textarea", required: true },

@@ -13,6 +13,20 @@
 
 import { Resend } from "resend";
 
+/** HTML-escape visitor input before it goes into an email body. */
+function esc(v: unknown): string {
+  return String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] as string);
+}
+/** Auto-replies go to whatever address a visitor typed: strip links/domains from the name so the form can't relay spam. */
+function greetingName(v: unknown): string {
+  const n = String(v ?? "").replace(/https?:\/\/\S+|www\.\S+|\S+\.(com|net|org|ru|xyz|top|info|io|ae|link|site)\b\S*/gi, "").trim().slice(0, 60);
+  return n || "there";
+}
+/** Subjects must be a single line of plain text. */
+function oneLine(v: unknown): string {
+  return String(v ?? "").replace(/[\r\n]+/g, " ").slice(0, 120);
+}
+
 type LeadNotificationParams = {
   type: "contact" | "quote" | "consultation";
   name: string;
@@ -60,13 +74,13 @@ export async function sendLeadNotificationEmail(params: LeadNotificationParams):
       to,
       subject: subjectFor(params.type),
       html: `
-        <h2 style="color:#17A094">New ${params.type} from ${params.name}</h2>
+        <h2 style="color:#17A094">New ${esc(params.type)} from ${esc(params.name)}</h2>
         <table style="border-collapse:collapse;font-family:sans-serif;font-size:14px">
-          <tr><td style="padding:6px 12px;font-weight:bold;color:#374151">Name</td><td style="padding:6px 12px">${params.name}</td></tr>
-          <tr><td style="padding:6px 12px;font-weight:bold;color:#374151">Email</td><td style="padding:6px 12px">${params.email}</td></tr>
-          ${params.company ? `<tr><td style="padding:6px 12px;font-weight:bold;color:#374151">Company</td><td style="padding:6px 12px">${params.company}</td></tr>` : ""}
-          ${params.service ? `<tr><td style="padding:6px 12px;font-weight:bold;color:#374151">Service</td><td style="padding:6px 12px">${params.service}</td></tr>` : ""}
-          ${params.message ? `<tr><td style="padding:6px 12px;font-weight:bold;color:#374151;vertical-align:top">Message</td><td style="padding:6px 12px;white-space:pre-wrap">${params.message}</td></tr>` : ""}
+          <tr><td style="padding:6px 12px;font-weight:bold;color:#374151">Name</td><td style="padding:6px 12px">${esc(params.name)}</td></tr>
+          <tr><td style="padding:6px 12px;font-weight:bold;color:#374151">Email</td><td style="padding:6px 12px">${esc(params.email)}</td></tr>
+          ${params.company ? `<tr><td style="padding:6px 12px;font-weight:bold;color:#374151">Company</td><td style="padding:6px 12px">${esc(params.company)}</td></tr>` : ""}
+          ${params.service ? `<tr><td style="padding:6px 12px;font-weight:bold;color:#374151">Service</td><td style="padding:6px 12px">${esc(params.service)}</td></tr>` : ""}
+          ${params.message ? `<tr><td style="padding:6px 12px;font-weight:bold;color:#374151;vertical-align:top">Message</td><td style="padding:6px 12px;white-space:pre-wrap">${esc(params.message)}</td></tr>` : ""}
         </table>
         <p style="margin-top:24px">
           <a href="${cmsUrl}/admin/collections/leads"
@@ -97,13 +111,13 @@ export async function sendApplicationNotificationEmail(
     await resend.emails.send({
       from,
       to,
-      subject: `[Ddotsmedia CMS] New Job Application — ${params.position}`,
+      subject: `[Ddotsmedia CMS] New Job Application — ${oneLine(params.position)}`,
       html: `
-        <h2 style="color:#17A094">New application for ${params.position}</h2>
+        <h2 style="color:#17A094">New application for ${esc(params.position)}</h2>
         <table style="border-collapse:collapse;font-family:sans-serif;font-size:14px">
-          <tr><td style="padding:6px 12px;font-weight:bold;color:#374151">Name</td><td style="padding:6px 12px">${params.fullName}</td></tr>
-          <tr><td style="padding:6px 12px;font-weight:bold;color:#374151">Email</td><td style="padding:6px 12px">${params.email}</td></tr>
-          <tr><td style="padding:6px 12px;font-weight:bold;color:#374151">Position</td><td style="padding:6px 12px">${params.position}</td></tr>
+          <tr><td style="padding:6px 12px;font-weight:bold;color:#374151">Name</td><td style="padding:6px 12px">${esc(params.fullName)}</td></tr>
+          <tr><td style="padding:6px 12px;font-weight:bold;color:#374151">Email</td><td style="padding:6px 12px">${esc(params.email)}</td></tr>
+          <tr><td style="padding:6px 12px;font-weight:bold;color:#374151">Position</td><td style="padding:6px 12px">${esc(params.position)}</td></tr>
         </table>
         <p style="margin-top:24px">
           <a href="${cmsUrl}/admin/collections/career-applications"
@@ -132,7 +146,7 @@ export async function sendVisitorAutoReply(params: VisitorAutoReplyParams): Prom
 
   const from = process.env.EMAIL_FROM ?? "Ddotsmedia <noreply@ddotsmedia.com>";
   const whatsappBlock = params.whatsappUrl
-    ? `<p style="margin-top:20px">Prefer a quicker chat? <a href="${params.whatsappUrl}" style="color:#17A094">Message us on WhatsApp</a>.</p>`
+    ? `<p style="margin-top:20px">Prefer a quicker chat? <a href="${esc(params.whatsappUrl)}" style="color:#17A094">Message us on WhatsApp</a>.</p>`
     : "";
 
   try {
@@ -142,7 +156,7 @@ export async function sendVisitorAutoReply(params: VisitorAutoReplyParams): Prom
       subject: "We received your enquiry — Ddotsmedia",
       html: `
         <div style="font-family:sans-serif;font-size:15px;line-height:1.6;color:#1f2937">
-          <p>Hi ${params.name},</p>
+          <p>Hi ${esc(greetingName(params.name))},</p>
           <p>Thank you for getting in touch with Ddotsmedia Technologies. We have received your enquiry.</p>
           <p><strong>What happens next</strong></p>
           <ol>

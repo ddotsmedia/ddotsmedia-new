@@ -1,4 +1,5 @@
 import type { CollectionConfig } from "payload";
+import { publicContentAccess } from "../access";
 
 export const Awards: CollectionConfig = {
   slug: "awards",
@@ -7,7 +8,7 @@ export const Awards: CollectionConfig = {
     group: "Marketing",
     defaultColumns: ["title", "issuer", "year", "featured", "updatedAt"],
   },
-  access: { read: () => true },
+  access: publicContentAccess,
   fields: [
     { name: "title", type: "text", required: true, admin: { description: "Award or certification name" } },
     { name: "issuer", type: "text", admin: { description: "Organisation that gave the award" } },

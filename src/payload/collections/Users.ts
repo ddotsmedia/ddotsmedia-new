@@ -1,4 +1,5 @@
 import type { CollectionConfig } from "payload";
+import { adminOrSelf, isAdminField } from "../access";
 
 export const Users: CollectionConfig = {
   slug: "users",
@@ -17,7 +18,7 @@ export const Users: CollectionConfig = {
   access: {
     read: ({ req }) => !!req.user,
     create: ({ req }) => req.user?.role === "admin",
-    update: ({ req }) => !!req.user,
+    update: adminOrSelf,
     delete: ({ req }) => req.user?.role === "admin",
   },
   fields: [
@@ -26,6 +27,8 @@ export const Users: CollectionConfig = {
       name: "role",
       type: "select",
       required: true,
+      // Only admins may grant or change roles (prevents self-promotion to admin).
+      access: { create: isAdminField, update: isAdminField },
       defaultValue: "content-editor",
       options: [
         { label: "Administrator", value: "admin" },

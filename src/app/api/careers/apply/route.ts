@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
+import { consumeRateLimit, clientIp } from "@/lib/rate-limit";
 import { getPayload } from "payload";
 import config from "@payload-config";
 
@@ -15,24 +16,10 @@ const schema = z.object({
   consent: z.literal(true),
 });
 
-const ipMap = new Map<string, { count: number; reset: number }>();
-
-function checkRateLimit(ip: string): boolean {
-  const now = Date.now();
-  const entry = ipMap.get(ip);
-  if (!entry || now > entry.reset) {
-    ipMap.set(ip, { count: 1, reset: now + 60 * 60 * 1000 }); // 1 application per hour per IP
-    return true;
-  }
-  if (entry.count >= 2) return false;
-  entry.count++;
-  return true;
-}
-
 export async function POST(req: NextRequest) {
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "unknown";
+  const ip = clientIp(req.headers);
 
-  if (!checkRateLimit(ip)) {
+  if (!(await consumeRateLimit(`careers:${ip}`))) {
     return NextResponse.json({ error: "Too many applications from this IP." }, { status: 429 });
   }
 

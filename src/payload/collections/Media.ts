@@ -12,7 +12,8 @@ export const Media: CollectionConfig = {
   },
   upload: {
     staticDir: path.resolve(process.cwd(), "public/media"),
-    mimeTypes: ["image/*", "application/pdf", "video/webm", "video/mp4"],
+    // Explicit raster types only: SVG can carry scripts and would run on this origin.
+    mimeTypes: ["image/jpeg", "image/png", "image/webp", "image/avif", "image/gif", "application/pdf", "video/webm", "video/mp4"],
     imageSizes: [
       { name: "thumbnail", width: 400, height: 300, position: "centre" },
       { name: "card", width: 800, height: 600, position: "centre" },

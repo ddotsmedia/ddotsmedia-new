@@ -38,6 +38,15 @@ import { EstimatorRules } from "./globals/EstimatorRules";
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
 
+/** An empty secret would let anyone forge admin sessions: refuse to run without one (build phase excepted). */
+function requireSecret(): string {
+  const secret = process.env.PAYLOAD_SECRET ?? "";
+  if (!secret && process.env.NODE_ENV === "production" && process.env.NEXT_PHASE !== "phase-production-build") {
+    throw new Error("PAYLOAD_SECRET is not set");
+  }
+  return secret;
+}
+
 export default buildConfig({
   sharp,
   admin: {
@@ -85,7 +94,7 @@ export default buildConfig({
 
   editor: lexicalEditor({}),
 
-  secret: process.env.PAYLOAD_SECRET ?? "",
+  secret: requireSecret(),
 
   typescript: {
     outputFile: path.resolve(dirname, "payload-types.ts"),
