@@ -99,7 +99,7 @@ export function HeroShowcase({ items }: { items: HeroShowcaseItem[] }) {
           <ArrowUpRight className="size-4 shrink-0 text-teal-300 transition-transform duration-base ease-soft group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
         </Link>
         {n > 1 && (
-          <div className="flex shrink-0 items-center gap-1.5">
+          <div className="flex shrink-0 items-center">
             {items.map((it, i) => (
               <button
                 key={it.slug}
@@ -107,9 +107,12 @@ export function HeroShowcase({ items }: { items: HeroShowcaseItem[] }) {
                 onClick={() => go(i)}
                 aria-label={`Show ${it.title}`}
                 aria-current={i === active}
-                className="relative h-1.5 w-7 overflow-hidden rounded-full bg-white/15"
+                className="flex h-8 items-center px-0.5"
               >
-                {i === active && <span key={`${active}-${paused}`} className={cn("absolute inset-0 origin-left rounded-full bg-teal-400", !paused && "hero-progress")} />}
+                {/* Thin progress bar is the visual; the button is a 32px-tall tap target. */}
+                <span className="relative block h-1.5 w-7 overflow-hidden rounded-full bg-white/15">
+                  {i === active && <span key={`${active}-${paused}`} className={cn("absolute inset-0 origin-left rounded-full bg-teal-400", !paused && "hero-progress")} />}
+                </span>
               </button>
             ))}
           </div>
