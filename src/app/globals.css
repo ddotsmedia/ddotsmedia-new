@@ -338,3 +338,18 @@ body {
   .hero-shot { transition: none; }
   .hero-progress { animation: none; }
 }
+
+/* Legal pages (privacy/terms/cookies) use .prose; the typography plugin isn't installed, so style it here. */
+@layer components {
+  .prose { color: #334155; font-size: 1rem; line-height: 1.75; }
+  .prose :where(h1):not(:where(.not-prose *)) { margin: 0 0 0.75rem; color: #0f172a; font-size: clamp(2rem, 4.5vw, 3rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; }
+  .prose :where(.lead):not(:where(.not-prose *)) { margin-bottom: 1.5rem; color: #64748b; font-size: 1.0625rem; }
+  .prose :where(h2):not(:where(.not-prose *)) { margin: 2.25rem 0 0.75rem; color: #0f172a; font-size: 1.375rem; font-weight: 700; line-height: 1.3; }
+  .prose :where(h3):not(:where(.not-prose *)) { margin: 1.5rem 0 0.5rem; color: #0f172a; font-size: 1.125rem; font-weight: 600; }
+  .prose :where(p):not(:where(.not-prose *)) { margin: 0 0 1rem; }
+  .prose :where(ul):not(:where(.not-prose *)) { margin: 0 0 1rem; padding-left: 1.4rem; list-style: disc; }
+  .prose :where(ol):not(:where(.not-prose *)) { margin: 0 0 1rem; padding-left: 1.4rem; list-style: decimal; }
+  .prose :where(li):not(:where(.not-prose *)) { margin: 0.3rem 0; }
+  .prose :where(a):not(:where(.not-prose *)) { color: var(--color-teal-700); text-decoration: underline; text-underline-offset: 2px; }
+  .prose :where(strong):not(:where(.not-prose *)) { color: #0f172a; font-weight: 600; }
+}

@@ -135,7 +135,7 @@ export function ShowcaseCarousel({ items }: { items: ShowcaseItem[] }) {
           </button>
         </div>
 
-        <div className="flex items-center gap-2" role="group" aria-label="Choose project">
+        <div className="flex items-center" role="group" aria-label="Choose project">
           {items.map((it, i) => (
             <button
               key={it.slug}
@@ -143,8 +143,11 @@ export function ShowcaseCarousel({ items }: { items: ShowcaseItem[] }) {
               onClick={() => { setDir(i > index ? 1 : -1); setIndex(i); }}
               aria-label={`Show ${it.title}`}
               aria-current={i === index}
-              className={cn("h-1.5 rounded-full transition-all duration-base ease-soft", i === index ? "w-8 bg-teal-400" : "w-3 bg-white/25 hover:bg-white/50")}
-            />
+              className="group flex h-8 items-center px-1"
+            >
+              {/* Thin bar is the visual; the button itself is a 32px-tall tap target. */}
+              <span className={cn("h-1.5 rounded-full transition-all duration-base ease-soft", i === index ? "w-8 bg-teal-400" : "w-3 bg-white/25 group-hover:bg-white/50")} />
+            </button>
           ))}
         </div>
 

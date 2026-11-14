@@ -1,11 +1,15 @@
 "use client";
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X, ChevronDown, Phone, Mail, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 import { Logo } from "@/components/brand/logo";
+
+// Pages with a white top section: the header is solid there so its white text stays visible.
+const LIGHT_PAGES = ["/privacy-policy", "/terms-and-conditions", "/cookie-policy"];
 
 const linkClass = "block rounded-tile px-3 py-2 text-sm font-medium text-white/80 transition-colors duration-fast ease-soft hover:bg-white/10 hover:text-white";
 
@@ -28,6 +32,8 @@ export function Header({ contact }: { contact: HeaderContact }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const pathname = usePathname();
+  const solid = scrolled || LIGHT_PAGES.includes(pathname ?? "");
 
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 20);
@@ -53,7 +59,7 @@ export function Header({ contact }: { contact: HeaderContact }) {
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-colors duration-base ease-soft",
-        scrolled ? "border-b border-white/10 bg-ink/80 backdrop-blur-md" : "bg-transparent"
+        solid ? "border-b border-white/10 bg-ink/95 backdrop-blur-md" : "bg-transparent"
       )}
     >
       {/* Contact bar: folds away once the page is scrolled */}

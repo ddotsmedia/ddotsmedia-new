@@ -70,8 +70,8 @@ export function AnalyticsConsent({ gaId, clarityId }: { gaId?: string | null; cl
             <a href="/cookie-policy" className="font-semibold text-teal-700 underline underline-offset-2">cookie policy</a>.
           </p>
           <div className="flex gap-3">
-            <Button size="sm" className="h-10 flex-1 md:flex-none" onClick={() => save("granted")}>Accept analytics</Button>
-            <Button size="sm" variant="outline" className="h-10 flex-1 md:flex-none" onClick={() => save("denied")}>Decline</Button>
+            <Button size="sm" className="h-11 flex-1 md:flex-none" onClick={() => save("granted")}>Accept analytics</Button>
+            <Button size="sm" variant="outline" className="h-11 flex-1 md:flex-none" onClick={() => save("denied")}>Decline</Button>
           </div>
         </div>
       )}

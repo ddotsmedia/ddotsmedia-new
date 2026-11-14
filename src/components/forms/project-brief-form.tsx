@@ -138,7 +138,7 @@ export function ProjectBriefForm({
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-8">
       <ol className="flex flex-wrap gap-2 text-xs font-semibold" aria-label="Progress">
         {STEP_TITLES.map((title, i) => (
-          <li key={title} className={cn("rounded-full px-3 py-1", i === step ? "bg-teal-600 text-white" : i < step ? "bg-teal-100 text-teal-800" : "bg-slate-100 text-slate-500")} aria-current={i === step ? "step" : undefined}>
+          <li key={title} className={cn("rounded-full px-3 py-1", i === step ? "bg-teal-600 text-white" : i < step ? "bg-teal-100 text-teal-800" : "bg-slate-100 text-slate-600")} aria-current={i === step ? "step" : undefined}>
             {i + 1}. {title}
           </li>
         ))}

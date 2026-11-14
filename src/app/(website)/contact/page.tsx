@@ -56,13 +56,13 @@ export default async function ContactPage() {
               </div>
               <div className="rounded-xl border border-slate-200 bg-slate-50 p-6">
                 <h3 className="font-semibold text-slate-900 mb-3">Quick Links</h3>
-                <ul className="space-y-2 text-sm">
+                <ul className="space-y-1 text-sm">
                   {[
                     { label: "Request a Quote", href: "/request-a-quote" },
                     { label: "Book a Consultation", href: "/book-a-consultation" },
                   ].map((l) => (
                     <li key={l.href}>
-                      <a href={l.href} className="text-teal-700 hover:text-teal-700 hover:underline">{l.label}</a>
+                      <a href={l.href} className="inline-block py-1.5 text-teal-700 underline-offset-2 hover:underline">{l.label}</a>
                     </li>
                   ))}
                 </ul>
