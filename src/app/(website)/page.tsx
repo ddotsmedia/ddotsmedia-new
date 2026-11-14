@@ -8,8 +8,9 @@ import { CtaSection } from "@/components/homepage/cta-section";
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 
-// CI builds without a database; refresh the CMS-driven homepage (projects) regularly.
-export const revalidate = 60;
+// CMS-driven: render per request. A build-time copy (CI has no database) would show empty "coming soon"
+// content to the first visitor after each deploy.
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = pageMeta({
   title: "Web & Software Development Company in UAE | Ddotsmedia",

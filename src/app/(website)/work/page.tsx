@@ -19,7 +19,9 @@ export const metadata: Metadata = pageMeta({
   keywords: ["web development portfolio UAE", "website design portfolio Abu Dhabi", "case studies software company UAE"],
 });
 
-export const revalidate = 300;
+// CMS-driven: render per request. A build-time copy (CI has no database) would show empty "coming soon"
+// content to the first visitor after each deploy.
+export const dynamic = "force-dynamic";
 
 export default async function WorkPage() {
   const [projects, industries, services] = await Promise.all([getApprovedProjects(), getIndustries(), getLiveServices()]);

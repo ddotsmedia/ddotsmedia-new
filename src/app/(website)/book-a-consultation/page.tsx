@@ -12,7 +12,9 @@ export const metadata: Metadata = pageMeta({
   keywords: ["free IT consultation UAE", "software consultation Abu Dhabi", "digital transformation consultation Dubai"],
 });
 
-export const revalidate = 300;
+// CMS-driven: render per request. A build-time copy (CI has no database) would show empty "coming soon"
+// content to the first visitor after each deploy.
+export const dynamic = "force-dynamic";
 
 export default async function BookConsultationPage() {
   const settings = await getSiteSettings();

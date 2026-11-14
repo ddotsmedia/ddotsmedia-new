@@ -18,8 +18,9 @@ export const metadata: Metadata = pageMeta({
   keywords: ["IT services UAE", "software development services Dubai", "web development services Abu Dhabi", "SaaS development UAE", "AI automation UAE", "UI UX design Dubai", "cloud services UAE"],
 });
 
-// Services are CMS-managed; refresh every 5 minutes.
-export const revalidate = 300;
+// CMS-driven: render per request. A build-time copy (CI has no database) would show empty "coming soon"
+// content to the first visitor after each deploy.
+export const dynamic = "force-dynamic";
 
 const GROUPS: { key: ServiceGroup; title: string; blurb: string }[] = [
   { key: "build", title: "Build", blurb: "Products, platforms and business systems we design and develop." },

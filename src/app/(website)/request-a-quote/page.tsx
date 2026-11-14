@@ -12,7 +12,9 @@ export const metadata: Metadata = pageMeta({
   keywords: ["website development quote UAE", "app development cost Dubai", "software development proposal Abu Dhabi"],
 });
 
-export const revalidate = 300;
+// CMS-driven: render per request. A build-time copy (CI has no database) would show empty "coming soon"
+// content to the first visitor after each deploy.
+export const dynamic = "force-dynamic";
 
 export default async function RequestQuotePage({ searchParams }: { searchParams: Promise<{ service?: string; budget?: string }> }) {
   const services = await getLiveServices();
