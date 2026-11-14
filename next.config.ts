@@ -39,21 +39,21 @@ const nextConfig: NextConfig = {
   // 301s for retired URLs (dead nav/footer links and old seeded slugs) → nearest live page.
   async redirects() {
     const toServices = [
-      "/services/it-infrastructure",
-      "/services/it-support",
-      "/services/networking",
-      "/services/cctv",
-      "/services/business-email",
-      "/services/seo",
-      "/services/digital-marketing",
       "/services/hr-recruitment",
       "/solutions",
       "/products",
-      "/it-support",
     ];
     return [
       ...toServices.map((source) => ({ source, destination: "/services", permanent: true })),
       { source: "/portfolio", destination: "/work", permanent: true },
+      { source: "/services/it-infrastructure", destination: "/services/computer-hardware-networking", permanent: true },
+      { source: "/services/networking", destination: "/services/computer-hardware-networking", permanent: true },
+      { source: "/services/cctv", destination: "/services/cctv-installation", permanent: true },
+      { source: "/services/business-email", destination: "/services/professional-business-email", permanent: true },
+      { source: "/services/it-support", destination: "/services/it-support-maintenance", permanent: true },
+      { source: "/it-support", destination: "/services/it-support-maintenance", permanent: true },
+      { source: "/services/seo", destination: "/services/seo-services", permanent: true },
+      { source: "/services/digital-marketing", destination: "/services/social-media-marketing", permanent: true },
       { source: "/services/software-development", destination: "/services/custom-software", permanent: true },
       { source: "/services/web-app-development", destination: "/services/web-development", permanent: true },
       { source: "/services/erp-crm", destination: "/services/erp-development", permanent: true },

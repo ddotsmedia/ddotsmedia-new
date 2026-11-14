@@ -21,6 +21,7 @@ import { Faq } from "@/components/ui/faq";
 import { Reveal } from "@/components/ui/reveal";
 import { ProcessSection } from "@/components/homepage/process-section";
 import { pageMeta } from "@/lib/seo";
+import { SERVICE_KEYWORDS } from "@/lib/service-keywords";
 
 // Pages are static where possible; new CMS publishes appear within 5 minutes.
 export const revalidate = 300;
@@ -44,7 +45,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: service.seo?.title || title,
     description,
     path: `/services/${service.slug}`,
-    keywords: [`${name} UAE`, `${name} Abu Dhabi`, `${name} Dubai`, `${name} company UAE`, `best ${name} company in Abu Dhabi`],
+    keywords: [...(SERVICE_KEYWORDS[service.slug] ?? []), `${name} UAE`, `${name} Abu Dhabi`, `${name} Dubai`],
   });
 }
 
@@ -75,8 +76,16 @@ export default async function ServicePage({ params }: Props) {
       url,
       serviceType: service.title,
       provider: { "@type": "Organization", name: siteConfig.fullName, url: siteConfig.url },
-      areaServed: { "@type": "Country", name: "United Arab Emirates" },
+      areaServed: ["Abu Dhabi", "Dubai", "Sharjah", "United Arab Emirates"].map((name) => ({ "@type": "Place", name })),
+      ...(SERVICE_KEYWORDS[service.slug] ? { keywords: SERVICE_KEYWORDS[service.slug].join(", ") } : {}),
     },
+    ...(faqs.length
+      ? [{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })),
+        }]
+      : []),
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",

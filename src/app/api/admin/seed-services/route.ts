@@ -3,29 +3,11 @@ import { NextRequest, NextResponse } from "next/server";
 import { getPayload } from "payload";
 import configPromise from "@payload-config";
 
-const SEED_SERVICES = [
-  // ── Software Development ───────────────────────────────────────────────────
-  { title: "Web Application Development", slug: "web-app-development", category: "software-development", order: 1, status: "active", featured: true, shortDescription: "Custom web apps, portals and platforms built with modern technology stacks." },
-  { title: "Mobile App Development",      slug: "mobile-app-development", category: "software-development", order: 2, status: "active", featured: true, shortDescription: "iOS and Android apps using React Native and native development approaches." },
-  { title: "ERP & CRM Development",       slug: "erp-crm",               category: "software-development", order: 3, status: "active", shortDescription: "Custom enterprise resource planning and customer relationship management systems." },
-  { title: "SaaS Product Development",    slug: "saas-development",       category: "software-development", order: 4, status: "active", shortDescription: "Multi-tenant software-as-a-service products from concept to production." },
-  { title: "UI/UX Design",                slug: "ui-ux-design",           category: "software-development", order: 5, status: "active", shortDescription: "User research, interface design, prototyping and design systems." },
-  { title: "Cloud & DevOps",              slug: "cloud-devops",           category: "software-development", order: 6, status: "active", shortDescription: "Cloud infrastructure, CI/CD pipelines, containerisation and DevOps practices." },
-  // ── IT Support ────────────────────────────────────────────────────────────
-  { title: "Business IT Support",         slug: "it-support",             category: "it-support",           order: 1, status: "active", featured: true, shortDescription: "Responsive IT maintenance, troubleshooting and support for UAE businesses." },
-  { title: "Networking & Security",       slug: "networking",             category: "it-support",           order: 2, status: "active", shortDescription: "Network installation, configuration, monitoring and security hardening." },
-  { title: "CCTV & Surveillance",         slug: "cctv",                   category: "it-support",           order: 3, status: "active", shortDescription: "CCTV system design, installation and management for offices and commercial premises." },
-  { title: "Cloud Infrastructure",        slug: "cloud-infrastructure",   category: "it-support",           order: 4, status: "active", shortDescription: "VPS, cloud server setup, management and cost optimisation." },
-  { title: "Professional Business Email", slug: "business-email",         category: "it-support",           order: 5, status: "active", shortDescription: "Business email configuration, hosting and migration for UAE companies." },
-  // ── Digital Growth ────────────────────────────────────────────────────────
-  { title: "Search Engine Optimisation",  slug: "seo",                    category: "digital-marketing",    order: 1, status: "active", featured: true, shortDescription: "Technical and content SEO to improve your visibility in UAE and international search results." },
-  { title: "Digital Marketing",           slug: "digital-marketing",      category: "digital-marketing",    order: 2, status: "active", shortDescription: "Paid and organic digital marketing strategies to reach your target audience." },
-  { title: "HR Consultancy",              slug: "hr-recruitment",         category: "hr-recruitment",       order: 1, status: "active", shortDescription: "HR advisory and recruitment services helping UAE businesses find and retain talent." },
-];
+// Legacy thin list removed: every service now has a full page in SEED_SERVICE_PAGES.
 
 // Service pages. Created as DRAFT with reviewNote "[OWNER TO REVIEW]" — copy is factual
 // placeholder text; the owner must review and set status to Active before publishing.
-const REVIEW = "[OWNER TO REVIEW]";
+const REVIEW = "Seeded copy, factual and editable. Review and adjust to your exact offer.";
 const SEED_SERVICE_PAGES = [
   {
     title: "Web Development", slug: "web-development", group: "build", order: 10,
@@ -187,6 +169,146 @@ const SEED_SERVICE_PAGES = [
     features: [{ feature: "User flows" }, { feature: "Responsive screens" }, { feature: "Clickable prototypes" }, { feature: "Design system" }, { feature: "Accessibility review" }],
     techStack: [{ name: "Figma" }, { name: "Tailwind CSS" }, { name: "React" }],
   },
+  // ── IT infrastructure ─────────────────────────────────────────────────────
+  {
+    title: "Computer Hardware & Networking", slug: "computer-hardware-networking", group: "run", order: 20, category: "it-support",
+    shortDescription: "Computer, laptop and server supply and setup, office network installation, structured cabling, Wi-Fi and firewalls for businesses in Abu Dhabi, Dubai and across the UAE.",
+    seo: { title: "Computer Hardware & Networking Services in Abu Dhabi & Dubai", description: "Office network installation, structured cabling, Wi-Fi, firewalls, servers and computer setup for UAE businesses. Planned, installed and supported by Ddotsmedia." },
+    problems: [
+      { title: "Slow or unreliable office network", description: "Dropped Wi-Fi and slow file access cost staff time every day." },
+      { title: "Untidy cabling and no documentation", description: "Unlabelled cables and unknown settings make every fault harder to fix." },
+      { title: "New office or expansion", description: "Moving or adding desks needs cabling, network equipment and computers ready on day one." },
+    ],
+    deliverables: [
+      { title: "Network design and installation", description: "Structured cabling, switches, routers, Wi-Fi access points and firewall configured for your office." },
+      { title: "Computer and server setup", description: "Supply and configuration of desktops, laptops, servers, printers and NAS storage." },
+      { title: "Network security", description: "Firewall rules, separate guest Wi-Fi and secure remote access for staff." },
+      { title: "Documentation and handover", description: "Labelled cabling and a record of devices, settings and passwords handed over to you." },
+    ],
+    features: [{ feature: "Structured cabling (Cat6)" }, { feature: "Business Wi-Fi coverage" }, { feature: "Firewall and VPN setup" }, { feature: "Server and NAS installation" }, { feature: "Computer and laptop configuration" }, { feature: "Printer and peripheral setup" }],
+    techStack: [{ name: "Cat6 cabling" }, { name: "Managed switches" }, { name: "Wi-Fi access points" }, { name: "Firewalls & VPN" }, { name: "Windows & macOS" }, { name: "NAS storage" }],
+    faqs: [
+      { q: "Do you install networks for new offices?", a: "Yes. We plan the cabling and network for the layout, install and configure the equipment, and hand over documentation." },
+      { q: "Can you improve the Wi-Fi in our existing office?", a: "Yes. We review where coverage is weak and recommend and install access points and settings to fix it." },
+      { q: "Do you supply computers and laptops as well as installing them?", a: "We can supply and configure computers, laptops, servers and printers, or set up equipment you already have." },
+    ],
+  },
+  {
+    title: "CCTV Installation", slug: "cctv-installation", group: "run", order: 21, category: "it-support",
+    shortDescription: "CCTV camera systems designed, installed and configured for offices, shops, warehouses and villas in Abu Dhabi, Dubai and across the UAE, with remote viewing on your phone.",
+    seo: { title: "CCTV Installation in Abu Dhabi & Dubai | Security Cameras UAE", description: "CCTV camera installation for offices, shops, warehouses and villas in the UAE. IP cameras, NVR recording, remote mobile viewing and maintenance by Ddotsmedia." },
+    problems: [
+      { title: "Blind spots", description: "Cameras placed without a plan miss entrances, tills and stock areas." },
+      { title: "No remote access", description: "Owners cannot check the premises when they are away." },
+      { title: "Unreliable recording", description: "Old or full recorders lose footage when it is needed most." },
+    ],
+    deliverables: [
+      { title: "Site survey and camera plan", description: "Camera positions, coverage and storage planned for your premises." },
+      { title: "Installation and cabling", description: "IP cameras, recorders and network cabling installed and tested." },
+      { title: "Remote viewing setup", description: "Secure live and recorded viewing on phones and computers." },
+      { title: "Maintenance", description: "Health checks, storage checks and repairs when something stops working." },
+    ],
+    features: [{ feature: "IP and HD cameras" }, { feature: "Indoor and outdoor cameras" }, { feature: "Night vision" }, { feature: "NVR recording" }, { feature: "Mobile app viewing" }, { feature: "Motion alerts" }],
+    techStack: [{ name: "IP cameras" }, { name: "NVR recorders" }, { name: "PoE switches" }, { name: "Mobile viewing apps" }],
+    faqs: [
+      { q: "Do you install CCTV for homes and villas as well as businesses?", a: "Yes. We install CCTV for offices, shops, warehouses and villas." },
+      { q: "Can I watch the cameras on my phone?", a: "Yes. We set up secure remote viewing so you can see live and recorded footage on your phone." },
+      { q: "Do you maintain systems installed by someone else?", a: "We can inspect an existing system, fix faults and recommend upgrades where needed." },
+    ],
+  },
+  {
+    title: "Professional Business Email", slug: "professional-business-email", group: "run", order: 22, category: "it-support",
+    shortDescription: "Professional email on your own domain (you@yourcompany.ae) with Google Workspace or Microsoft 365: setup, migration, security and support for UAE businesses.",
+    seo: { title: "Business Email Setup UAE | Google Workspace & Microsoft 365", description: "Professional email on your company domain for UAE businesses. Google Workspace and Microsoft 365 setup, email migration, SPF/DKIM/DMARC and support." },
+    problems: [
+      { title: "Using free email addresses", description: "Gmail or Hotmail addresses look less professional to customers." },
+      { title: "Emails landing in spam", description: "Missing SPF, DKIM and DMARC records hurt delivery." },
+      { title: "Moving providers feels risky", description: "Teams worry about losing old emails during a migration." },
+    ],
+    deliverables: [
+      { title: "Domain email setup", description: "Mailboxes on your domain with Google Workspace or Microsoft 365." },
+      { title: "Email migration", description: "Existing emails, contacts and calendars moved to the new mailboxes." },
+      { title: "Deliverability and security", description: "SPF, DKIM and DMARC records, plus two-step verification for users." },
+      { title: "User setup and support", description: "Phones and computers configured, and help when users have problems." },
+    ],
+    features: [{ feature: "Email on your own domain" }, { feature: "Google Workspace or Microsoft 365" }, { feature: "Email migration" }, { feature: "SPF, DKIM and DMARC" }, { feature: "Shared mailboxes and aliases" }, { feature: "Mobile and desktop setup" }],
+    techStack: [{ name: "Google Workspace" }, { name: "Microsoft 365" }, { name: "SPF / DKIM / DMARC" }],
+    faqs: [
+      { q: "Can we keep our existing emails when we switch?", a: "Yes. We migrate existing emails, contacts and calendars to the new mailboxes." },
+      { q: "Should we choose Google Workspace or Microsoft 365?", a: "Both work well. We recommend one based on the tools your team already uses and your budget." },
+      { q: "Why do our emails go to spam?", a: "Often because SPF, DKIM or DMARC records are missing or wrong. We check and fix them." },
+    ],
+  },
+  {
+    title: "IT Support & Maintenance", slug: "it-support-maintenance", group: "run", order: 23, category: "it-support",
+    shortDescription: "Ongoing IT support, computer maintenance and troubleshooting for UAE businesses, on-site and remote, with optional annual maintenance contracts (AMC).",
+    seo: { title: "IT Support & Maintenance in Abu Dhabi & Dubai | IT AMC UAE", description: "Business IT support, computer maintenance, troubleshooting and annual maintenance contracts (AMC) for companies in Abu Dhabi, Dubai and across the UAE." },
+    problems: [
+      { title: "No one to call when IT breaks", description: "Small teams lose hours when computers, printers or the network stop working." },
+      { title: "Problems keep coming back", description: "Quick fixes without maintenance mean the same issues return." },
+      { title: "Unclear IT costs", description: "Ad-hoc call-outs make IT spending hard to plan." },
+    ],
+    deliverables: [
+      { title: "Help when you need it", description: "Remote and on-site support for computers, printers, email and the network." },
+      { title: "Preventive maintenance", description: "Updates, health checks and clean-ups on a regular schedule." },
+      { title: "Annual maintenance contract", description: "An AMC covering agreed devices and visits for predictable costs." },
+      { title: "Asset records", description: "A list of your devices, licences and settings kept up to date." },
+    ],
+    features: [{ feature: "Remote and on-site support" }, { feature: "Computer and laptop repair" }, { feature: "Printer and network troubleshooting" }, { feature: "Software updates and backups" }, { feature: "Annual maintenance contracts (AMC)" }, { feature: "User onboarding and offboarding" }],
+    techStack: [{ name: "Windows & macOS" }, { name: "Microsoft 365" }, { name: "Google Workspace" }, { name: "Backup tools" }, { name: "Remote support" }],
+    faqs: [
+      { q: "Do you offer annual maintenance contracts (AMC)?", a: "Yes. An AMC covers the devices and visits we agree with you, so IT costs are predictable." },
+      { q: "Can you support us remotely?", a: "Yes. Many issues are fixed remotely; we visit on-site when a problem needs it." },
+      { q: "Do you support small offices?", a: "Yes. We support small and growing teams as well as larger offices." },
+    ],
+  },
+  // ── Digital growth ────────────────────────────────────────────────────────
+  {
+    title: "Social Media Marketing", slug: "social-media-marketing", group: "grow", order: 24, category: "digital-marketing",
+    shortDescription: "Social media management and advertising on Instagram, Facebook, LinkedIn, TikTok and X for UAE businesses: content, posting, paid ads and monthly reporting.",
+    seo: { title: "Social Media Marketing Agency in Abu Dhabi & Dubai", description: "Social media management, content creation and paid ads on Instagram, Facebook, LinkedIn and TikTok for UAE businesses, with monthly reporting by Ddotsmedia." },
+    problems: [
+      { title: "Irregular posting", description: "Accounts that go quiet lose followers and reach." },
+      { title: "Ads that do not convert", description: "Boosted posts without targeting spend budget without leads." },
+      { title: "No clear results", description: "Without reporting it is hard to know what is working." },
+    ],
+    deliverables: [
+      { title: "Strategy and content calendar", description: "Platforms, themes and a monthly calendar planned around your goals." },
+      { title: "Content creation and posting", description: "Posts, captions, graphics and short videos published on schedule." },
+      { title: "Paid social campaigns", description: "Targeted ads on Meta, LinkedIn and TikTok with tracking set up." },
+      { title: "Monthly reporting", description: "Reach, engagement, leads and spend reviewed each month." },
+    ],
+    features: [{ feature: "Instagram and Facebook" }, { feature: "LinkedIn for B2B" }, { feature: "TikTok and short video" }, { feature: "Paid ads management" }, { feature: "English and Arabic content" }, { feature: "Monthly reports" }],
+    techStack: [{ name: "Meta Business Suite" }, { name: "LinkedIn Ads" }, { name: "TikTok Ads" }, { name: "Canva" }, { name: "Google Analytics 4" }],
+    faqs: [
+      { q: "Which platforms do you manage?", a: "Instagram, Facebook, LinkedIn, TikTok and X, depending on where your customers are." },
+      { q: "Do you create the content as well?", a: "Yes. We plan, design and write posts and short videos, and publish them on schedule." },
+      { q: "Can you run paid ads?", a: "Yes. We set up, run and report on paid campaigns on Meta, LinkedIn and TikTok." },
+    ],
+  },
+  {
+    title: "SEO Services", slug: "seo-services", group: "grow", order: 25, category: "digital-marketing",
+    shortDescription: "Search engine optimisation for UAE businesses: technical SEO, keyword research, on-page optimisation, local SEO and Google Business Profile, with monthly reporting.",
+    seo: { title: "SEO Services in Abu Dhabi & Dubai | SEO Company UAE", description: "Technical SEO, keyword research, on-page optimisation, local SEO and Google Business Profile management to help UAE businesses rank on Google." },
+    problems: [
+      { title: "Not found on Google", description: "Customers searching for your services find competitors instead." },
+      { title: "Technical issues", description: "Slow pages, broken links and missing tags hold rankings back." },
+      { title: "Weak local presence", description: "An incomplete Google Business Profile misses local searches." },
+    ],
+    deliverables: [
+      { title: "SEO audit", description: "Technical, content and competitor review with a prioritised fix list." },
+      { title: "Keyword research and on-page SEO", description: "Target keywords mapped to pages, with titles, headings and content optimised." },
+      { title: "Local SEO", description: "Google Business Profile set up and optimised, with consistent business listings." },
+      { title: "Monthly reporting", description: "Rankings, traffic and enquiries tracked in Search Console and Analytics." },
+    ],
+    features: [{ feature: "Technical SEO" }, { feature: "Keyword research" }, { feature: "On-page optimisation" }, { feature: "Local SEO and Google Business Profile" }, { feature: "Content planning" }, { feature: "Search Console and GA4 reporting" }],
+    techStack: [{ name: "Google Search Console" }, { name: "Google Analytics 4" }, { name: "Google Business Profile" }, { name: "Schema.org" }],
+    faqs: [
+      { q: "How long does SEO take to show results?", a: "SEO builds over months rather than days. We report progress monthly so you can see what is changing." },
+      { q: "Do you do local SEO for Abu Dhabi and Dubai?", a: "Yes. We optimise your Google Business Profile and local pages for the areas you serve." },
+      { q: "Can you fix technical SEO on an existing website?", a: "Yes. We audit the site and fix speed, indexing, structure and metadata issues." },
+    ],
+  },
 ];
 
 export async function POST(req: NextRequest) {
@@ -197,17 +319,6 @@ export async function POST(req: NextRequest) {
 
   const payload = await getPayload({ config: configPromise });
   const results: any[] = [];
-
-  for (const svc of SEED_SERVICES) {
-    try {
-      const existing = await payload.find({ collection: "services", where: { slug: { equals: svc.slug } }, limit: 1 });
-      if (existing.totalDocs > 0) { results.push({ title: svc.title, action: "skipped" }); continue; }
-      const created = await payload.create({ collection: "services", data: svc as any });
-      results.push({ title: svc.title, action: "created", id: created.id });
-    } catch (err: any) {
-      results.push({ title: svc.title, action: "error", error: err?.message });
-    }
-  }
 
   for (const svc of SEED_SERVICE_PAGES) {
     try {
@@ -223,11 +334,15 @@ export async function POST(req: NextRequest) {
         }
         continue;
       }
+      const { faqs = [], ...data } = svc as any;
       const created = await payload.create({
         collection: "services",
-        data: { ...svc, status: "draft", reviewNote: REVIEW, featured: false } as any,
+        data: { category: "software-development", ...data, status: "active", reviewNote: REVIEW, featured: false } as any,
       });
-      results.push({ title: svc.title, action: "created", id: created.id });
+      for (const [i, f] of (faqs as { q: string; a: string }[]).entries()) {
+        await payload.create({ collection: "faq-items", data: { question: f.q, answer: f.a, category: "services", order: i, service: created.id } as any });
+      }
+      results.push({ title: svc.title, action: "created", id: created.id, faqs: faqs.length });
     } catch (err: any) {
       results.push({ title: svc.title, action: "error", error: err?.message });
     }

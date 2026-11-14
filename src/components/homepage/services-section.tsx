@@ -6,6 +6,7 @@ import { Heading } from "@/components/ui/heading";
 import { FeatureCard } from "@/components/ui/card";
 import { Reveal } from "@/components/ui/reveal";
 import { cn } from "@/lib/utils";
+import { getLiveServices } from "@/lib/services";
 
 const divisions = [
   {
@@ -14,7 +15,7 @@ const divisions = [
     title: "Software & Digital Product Development",
     description:
       "Custom web and mobile applications, SaaS platforms, ERP/CRM systems, UI/UX design, and cloud/DevOps solutions built to your exact requirements.",
-    services: ["Web Applications", "Mobile Apps", "SaaS Products", "ERP & CRM", "UI/UX Design", "Cloud & DevOps"],
+    services: [["Web Development", "web-development"], ["Mobile Apps", "mobile-app-development"], ["E-commerce", "ecommerce-development"], ["ERP & CRM", "erp-development"], ["SaaS Products", "saas-development"], ["UI/UX Design", "ui-ux-design"]],
     tile: "bg-teal-500/15 text-teal-300",
     dot: "bg-teal-300",
   },
@@ -24,7 +25,7 @@ const divisions = [
     title: "IT Infrastructure & Managed Services",
     description:
       "Reliable business IT support, computer maintenance, networking, CCTV systems, cloud infrastructure, domains and professional business email.",
-    services: ["IT Support", "Networking", "CCTV Systems", "Cloud Infrastructure", "Business Email", "Computer Maintenance"],
+    services: [["Hardware & Networking", "computer-hardware-networking"], ["CCTV Installation", "cctv-installation"], ["Business Email", "professional-business-email"], ["IT Support & AMC", "it-support-maintenance"], ["Cloud & DevOps", "cloud-devops"], ["AI Automation", "ai-automation"]],
     tile: "bg-white/10 text-white/80",
     dot: "bg-white/40",
   },
@@ -34,13 +35,15 @@ const divisions = [
     title: "Digital Growth & Business Services",
     description:
       "SEO, digital marketing, business growth strategies, HR consultancy and recruitment solutions to help your business expand and attract talent.",
-    services: ["SEO & Marketing", "Business Growth", "HR Consultancy", "Recruitment", "Social Media", "Analytics"],
+    services: [["SEO Services", "seo-services"], ["Social Media Marketing", "social-media-marketing"], ["CRM Systems", "crm-development"], ["Custom Software", "custom-software"], ["HR & Recruitment", ""]],
     tile: "bg-success/15 text-success",
     dot: "bg-success",
   },
 ];
 
-export function ServicesSection() {
+export async function ServicesSection() {
+  // Link a service only when its page is live, so no link ever leads to a 404.
+  const live = new Set((await getLiveServices()).map((s) => s.slug));
   return (
     <Section tone="deep" labelledBy="services-heading">
       <div className="container">
@@ -66,10 +69,16 @@ export function ServicesSection() {
                 <p className="mb-6 text-sm leading-relaxed text-white/55">{description}</p>
 
                 <ul className="mb-8 grid flex-1 grid-cols-2 gap-x-3 gap-y-2.5">
-                  {services.map((s) => (
-                    <li key={s} className="flex items-center gap-2 text-[13px] font-medium text-white/60">
+                  {services.map(([label, slug]) => (
+                    <li key={label} className="flex items-center gap-2 text-[13px] font-medium text-white/60">
                       <span className={cn("size-1.5 shrink-0 rounded-full", dot)} aria-hidden="true" />
-                      {s}
+                      {slug && live.has(slug) ? (
+                        <Link href={`/services/${slug}`} className="transition-colors duration-fast ease-soft hover:text-teal-300">
+                          {label}
+                        </Link>
+                      ) : (
+                        label
+                      )}
                     </li>
                   ))}
                 </ul>
