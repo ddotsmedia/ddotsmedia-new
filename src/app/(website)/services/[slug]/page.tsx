@@ -115,7 +115,8 @@ export default async function ServicePage({ params }: Props) {
               { label: service.title },
             ]}
           />
-          <Reveal>
+          {/* CSS fade (not the JS Reveal): the heading is the page's LCP and must paint before hydration. */}
+          <div className="hero-fade">
             <Eyebrow className="mt-8 mb-6">{service.group ? `${service.group} services` : "Services"}</Eyebrow>
             <Heading as="h1" id="service-heading" size="display" className="mb-6 max-w-3xl">
               {service.title} in <span className="text-gradient">UAE</span>
@@ -139,7 +140,7 @@ export default async function ServicePage({ params }: Props) {
                 </a>
               )}
             </div>
-          </Reveal>
+          </div>
         </div>
       </section>
 

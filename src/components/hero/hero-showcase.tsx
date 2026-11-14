@@ -75,7 +75,7 @@ export function HeroShowcase({ items }: { items: HeroShowcaseItem[] }) {
               </div>
               {it.desktop && near(i) && (
                 /* eslint-disable-next-line @next/next/no-img-element */
-                <img src={it.desktop} alt={`${it.title} website`} style={it.thumb ? { backgroundImage: `url(${it.thumb})` } : undefined} loading="lazy" decoding="async" className="hero-shot h-[calc(100%-2rem)] w-full bg-cover bg-top object-cover" />
+                <img src={it.desktop} alt={`${it.title} website`} style={it.thumb ? { backgroundImage: `url(${it.thumb})` } : undefined} loading={i === 0 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : "auto"} decoding="async" className="hero-shot h-[calc(100%-2rem)] w-full bg-cover bg-top object-cover" />
               )}
               {/* Far slides show only the small thumbnail, so a slide is never blank when it comes round. */}
               {it.desktop && !near(i) && it.thumb && <div className="h-[calc(100%-2rem)] w-full bg-cover bg-top" style={{ backgroundImage: `url(${it.thumb})` }} />}
