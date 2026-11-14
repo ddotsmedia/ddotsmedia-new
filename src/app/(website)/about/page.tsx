@@ -49,9 +49,9 @@ export default function AboutPage() {
               <h3 className="font-semibold text-slate-900 mb-6">Business Divisions</h3>
               <div className="space-y-5">
                 {[
-                  { title: "Software & Digital Product Development", desc: "Websites, web apps, mobile apps, SaaS platforms, ERP/CRM systems and automation." },
-                  { title: "IT Infrastructure & Managed Services", desc: "IT support, networking, CCTV, cloud, domains and professional business email." },
-                  { title: "Digital Growth & Business Services", desc: "SEO, digital marketing, HR consultancy and recruitment services." },
+                  { title: "Software & Digital Product Development", desc: "Websites, web and mobile apps, SaaS platforms, ERP systems, custom software and UI/UX design." },
+                  { title: "IT Infrastructure & Managed Services", desc: "IT support, hardware and networking, CCTV, cloud and DevOps, automation and professional business email." },
+                  { title: "Digital Growth & Business Services", desc: "E-commerce, CRM, SEO, social media marketing, HR consultancy and recruitment." },
                 ].map((div) => (
                   <div key={div.title} className="border-l-2 border-teal-600 pl-4">
                     <h4 className="font-medium text-slate-900 mb-1">{div.title}</h4>

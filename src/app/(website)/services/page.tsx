@@ -23,9 +23,9 @@ export const metadata: Metadata = pageMeta({
 export const dynamic = "force-dynamic";
 
 const GROUPS: { key: ServiceGroup; title: string; blurb: string }[] = [
-  { key: "build", title: "Build", blurb: "Products, platforms and business systems we design and develop." },
-  { key: "run", title: "Run", blurb: "Infrastructure and automation that keep your systems running." },
-  { key: "grow", title: "Grow", blurb: "Commerce and customer tools that help your business expand." },
+  { key: "build", title: "Software & Digital Product Development", blurb: "Websites, apps, platforms and business systems we design and build." },
+  { key: "run", title: "IT Infrastructure & Managed Services", blurb: "IT support, networks, CCTV, cloud and automation that keep your business running." },
+  { key: "grow", title: "Digital Growth & Business Services", blurb: "E-commerce, CRM, SEO and social media that help your business grow." },
 ];
 
 export default async function ServicesPage() {
@@ -64,7 +64,7 @@ export default async function ServicesPage() {
                 const items = byGroup(group.key);
                 if (items.length === 0) return null;
                 return (
-                  <div key={group.key}>
+                  <div key={group.key} id={group.key} className="scroll-mt-32">
                     <div className="mb-8 max-w-2xl">
                       <Heading as="h3" size="card" className="mb-2 text-teal-300">{group.title}</Heading>
                       <p className="text-white/55">{group.blurb}</p>

@@ -46,6 +46,14 @@ const nextConfig: NextConfig = {
     return [
       ...toServices.map((source) => ({ source, destination: "/services", permanent: true })),
       { source: "/portfolio", destination: "/work", permanent: true },
+      // Old site URLs that may still be indexed.
+      { source: "/portfolio/:path*", destination: "/work", permanent: true },
+      { source: "/blog", destination: "/", permanent: true },
+      { source: "/blog/:path*", destination: "/", permanent: true },
+      { source: "/insights/:path*", destination: "/", permanent: true },
+      { source: "/team", destination: "/about", permanent: true },
+      { source: "/about-us", destination: "/about", permanent: true },
+      { source: "/contact-us", destination: "/contact", permanent: true },
       { source: "/services/it-infrastructure", destination: "/services/computer-hardware-networking", permanent: true },
       { source: "/services/networking", destination: "/services/computer-hardware-networking", permanent: true },
       { source: "/services/cctv", destination: "/services/cctv-installation", permanent: true },

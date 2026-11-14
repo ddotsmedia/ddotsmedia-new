@@ -8,42 +8,62 @@ import { Reveal } from "@/components/ui/reveal";
 import { cn } from "@/lib/utils";
 import { getLiveServices } from "@/lib/services";
 
+// Same three groups as the Services page (CMS field `group`), so the homepage and /services always agree.
 const divisions = [
   {
+    group: "build" as const,
     icon: Code2,
-    badge: "Core",
+    badge: "Build",
     title: "Software & Digital Product Development",
-    description:
-      "Custom web and mobile applications, SaaS platforms, ERP/CRM systems, UI/UX design, and cloud/DevOps solutions built to your exact requirements.",
-    services: [["Web Development", "web-development"], ["Mobile Apps", "mobile-app-development"], ["E-commerce", "ecommerce-development"], ["ERP & CRM", "erp-development"], ["SaaS Products", "saas-development"], ["UI/UX Design", "ui-ux-design"]],
+    description: "Websites, web and mobile apps, SaaS platforms, ERP systems, custom software and UI/UX design built to your requirements.",
+    extra: [] as string[],
     tile: "bg-teal-500/15 text-teal-300",
     dot: "bg-teal-300",
   },
   {
+    group: "run" as const,
     icon: Server,
-    badge: "Infrastructure",
+    badge: "Run",
     title: "IT Infrastructure & Managed Services",
-    description:
-      "Reliable business IT support, computer maintenance, networking, CCTV systems, cloud infrastructure, domains and professional business email.",
-    services: [["Hardware & Networking", "computer-hardware-networking"], ["CCTV Installation", "cctv-installation"], ["Business Email", "professional-business-email"], ["IT Support & AMC", "it-support-maintenance"], ["Cloud & DevOps", "cloud-devops"], ["AI Automation", "ai-automation"]],
+    description: "Business IT support, computer hardware and networking, CCTV, cloud and DevOps, workflow automation and professional business email.",
+    extra: [] as string[],
     tile: "bg-white/10 text-white/80",
     dot: "bg-white/40",
   },
   {
+    group: "grow" as const,
     icon: TrendingUp,
-    badge: "Growth",
+    badge: "Grow",
     title: "Digital Growth & Business Services",
-    description:
-      "SEO, digital marketing, business growth strategies, HR consultancy and recruitment solutions to help your business expand and attract talent.",
-    services: [["SEO Services", "seo-services"], ["Social Media Marketing", "social-media-marketing"], ["CRM Systems", "crm-development"], ["Custom Software", "custom-software"], ["HR & Recruitment", ""]],
+    description: "E-commerce, CRM, SEO and social media marketing, plus HR consultancy and recruitment to help your business expand.",
+    extra: ["HR & Recruitment"],
     tile: "bg-success/15 text-success",
     dot: "bg-success",
   },
 ];
 
+/** Short labels for the compact two-column lists; other services fall back to their CMS title. */
+const SHORT: Record<string, string> = {
+  "web-development": "Web Development",
+  "mobile-app-development": "Mobile Apps",
+  "custom-software": "Custom Software",
+  "saas-development": "SaaS Products",
+  "erp-development": "ERP Systems",
+  "ui-ux-design": "UI/UX Design",
+  "computer-hardware-networking": "Hardware & Networking",
+  "cctv-installation": "CCTV Installation",
+  "professional-business-email": "Business Email",
+  "it-support-maintenance": "IT Support & AMC",
+  "cloud-devops": "Cloud & DevOps",
+  "ai-automation": "AI Automation",
+  "ecommerce-development": "E-commerce",
+  "crm-development": "CRM Systems",
+  "seo-services": "SEO Services",
+  "social-media-marketing": "Social Media Marketing",
+};
+
 export async function ServicesSection() {
-  // Link a service only when its page is live, so no link ever leads to a 404.
-  const live = new Set((await getLiveServices()).map((s) => s.slug));
+  const live = await getLiveServices();
   return (
     <Section tone="deep" labelledBy="services-heading">
       <div className="container">
@@ -58,7 +78,9 @@ export async function ServicesSection() {
         </div>
 
         <div className="grid gap-6 md:grid-cols-3">
-          {divisions.map(({ icon: Icon, badge, title, description, services, tile, dot }, i) => (
+          {divisions.map(({ group, icon: Icon, badge, title, description, extra, tile, dot }, i) => {
+            const services = live.filter((svc) => (svc.group ?? "build") === group);
+            return (
             <Reveal key={title} delay={i * 0.08} className="h-full">
               <FeatureCard className="flex h-full flex-col p-7">
                 <span className={cn("mb-5 inline-flex size-11 items-center justify-center rounded-tile", tile)}>
@@ -69,29 +91,32 @@ export async function ServicesSection() {
                 <p className="mb-6 text-sm leading-relaxed text-white/55">{description}</p>
 
                 <ul className="mb-8 grid flex-1 grid-cols-2 gap-x-3 gap-y-2.5">
-                  {services.map(([label, slug]) => (
+                  {services.map((svc) => (
+                    <li key={svc.slug} className="flex items-center gap-2 text-[13px] font-medium text-white/60">
+                      <span className={cn("size-1.5 shrink-0 rounded-full", dot)} aria-hidden="true" />
+                      <Link href={`/services/${svc.slug}`} className="py-1 transition-colors duration-fast ease-soft hover:text-teal-300">
+                        {SHORT[svc.slug] ?? svc.title}
+                      </Link>
+                    </li>
+                  ))}
+                  {extra.map((label) => (
                     <li key={label} className="flex items-center gap-2 text-[13px] font-medium text-white/60">
                       <span className={cn("size-1.5 shrink-0 rounded-full", dot)} aria-hidden="true" />
-                      {slug && live.has(slug) ? (
-                        <Link href={`/services/${slug}`} className="transition-colors duration-fast ease-soft hover:text-teal-300">
-                          {label}
-                        </Link>
-                      ) : (
-                        label
-                      )}
+                      {label}
                     </li>
                   ))}
                 </ul>
 
                 <Link
-                  href="/services"
+                  href={`/services#${group}`}
                   className="inline-flex items-center gap-1.5 text-sm font-bold text-teal-300 transition-colors duration-fast ease-soft hover:text-white"
                 >
                   Explore services <ArrowRight className="size-4" aria-hidden="true" />
                 </Link>
               </FeatureCard>
             </Reveal>
-          ))}
+            );
+          })}
         </div>
       </div>
     </Section>
