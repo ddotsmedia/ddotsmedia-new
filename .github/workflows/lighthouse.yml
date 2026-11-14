@@ -1,4 +1,4 @@
-name: Lighthouse (read-only)
+name: Lighthouse (read-only) 
 on:
   workflow_dispatch:
   push:
