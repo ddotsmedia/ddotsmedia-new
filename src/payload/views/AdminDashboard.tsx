@@ -51,7 +51,7 @@ export default async function AdminDashboard(): Promise<React.ReactElement> {
     const startOfPrevWeek = new Date(now.getTime() - 14 * 86400_000);
 
     const [
-      leadsAll, leadsNew, leadsContacted, leadsQualified,
+      leadsAll, leadsNew, leadsContacted,
       leadsProposal, leadsWon, leadsLost,
       applications, testimonials, posts, projects,
       projectsList,
@@ -66,8 +66,7 @@ export default async function AdminDashboard(): Promise<React.ReactElement> {
       sf(payload, { collection: "leads", limit: 0 }),
       sf(payload, { collection: "leads", where: { status: { equals: "new" } }, limit: 0 }),
       sf(payload, { collection: "leads", where: { status: { equals: "contacted" } }, limit: 0 }),
-      sf(payload, { collection: "leads", where: { status: { equals: "qualified" } }, limit: 0 }),
-      sf(payload, { collection: "leads", where: { status: { equals: "proposal-sent" } }, limit: 0 }),
+      sf(payload, { collection: "leads", where: { status: { equals: "proposal" } }, limit: 0 }),
       sf(payload, { collection: "leads", where: { status: { equals: "won" } }, limit: 0 }),
       sf(payload, { collection: "leads", where: { status: { equals: "lost" } }, limit: 0 }),
       sf(payload, { collection: "career-applications", where: { status: { equals: "new" } }, limit: 0 }),
@@ -113,8 +112,7 @@ export default async function AdminDashboard(): Promise<React.ReactElement> {
     const statusMeta: Record<string, { color: string; bg: string; label: string }> = {
       new:             { color: "#2563eb", bg: "#eff6ff", label: "New" },
       contacted:       { color: "#7c3aed", bg: "#faf5ff", label: "Contacted" },
-      qualified:       { color: "#0891b2", bg: "#ecfeff", label: "Qualified" },
-      "proposal-sent": { color: "#d97706", bg: "#fffbeb", label: "Proposal" },
+      proposal:        { color: "#d97706", bg: "#fffbeb", label: "Proposal" },
       won:             { color: "#059669", bg: "#ecfdf5", label: "Won" },
       lost:            { color: "#dc2626", bg: "#fef2f2", label: "Lost" },
     };
@@ -122,8 +120,7 @@ export default async function AdminDashboard(): Promise<React.ReactElement> {
     const pipeline = [
       { label: "New",           count: leadsNew.totalDocs,       color: "#2563eb", pct: totalLeads > 0 ? (leadsNew.totalDocs / totalLeads) * 100 : 0 },
       { label: "Contacted",     count: leadsContacted.totalDocs, color: "#7c3aed", pct: totalLeads > 0 ? (leadsContacted.totalDocs / totalLeads) * 100 : 0 },
-      { label: "Qualified",     count: leadsQualified.totalDocs, color: "#0891b2", pct: totalLeads > 0 ? (leadsQualified.totalDocs / totalLeads) * 100 : 0 },
-      { label: "Proposal Sent", count: leadsProposal.totalDocs,  color: "#d97706", pct: totalLeads > 0 ? (leadsProposal.totalDocs / totalLeads) * 100 : 0 },
+      { label: "Proposal",      count: leadsProposal.totalDocs, color: "#d97706", pct: totalLeads > 0 ? (leadsProposal.totalDocs / totalLeads) * 100 : 0 },
       { label: "Won ✓",         count: leadsWon.totalDocs,       color: "#059669", pct: totalLeads > 0 ? (leadsWon.totalDocs / totalLeads) * 100 : 0 },
       { label: "Lost",          count: leadsLost.totalDocs,      color: "#ef4444", pct: totalLeads > 0 ? (leadsLost.totalDocs / totalLeads) * 100 : 0 },
     ];
