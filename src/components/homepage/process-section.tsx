@@ -1,5 +1,6 @@
 import { Section } from "@/components/ui/section";
 import { Heading } from "@/components/ui/heading";
+import { Reveal } from "@/components/ui/reveal";
 
 const steps = [
   { title: "We talk it through", body: "A call, WhatsApp chat or meeting about what you need, who will use it and your timeline." },
@@ -19,9 +20,11 @@ export function ProcessSection() {
         <ol className="grid gap-x-10 gap-y-8 border-t border-white/10 pt-10 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((step, i) => (
             <li key={step.title}>
-              <div className="mb-3 font-mono text-sm text-teal-300">{i + 1}</div>
-              <h3 className="mb-2 text-base font-bold text-white">{step.title}</h3>
-              <p className="text-sm leading-relaxed text-white/60">{step.body}</p>
+              <Reveal delay={i * 0.08}>
+                <div className="mb-3 font-mono text-sm text-teal-300">{i + 1}</div>
+                <h3 className="mb-2 text-base font-bold text-white">{step.title}</h3>
+                <p className="text-sm leading-relaxed text-white/60">{step.body}</p>
+              </Reveal>
             </li>
           ))}
         </ol>

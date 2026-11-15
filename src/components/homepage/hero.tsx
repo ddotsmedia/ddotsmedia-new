@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ArrowRight, Phone } from "lucide-react";
 import { Heading } from "@/components/ui/heading";
+import { HeroWords } from "@/components/ui/hero-intro";
+import { NetworkGate } from "@/components/hero/network-gate";
 import { HeroShowcase, HeroProjectStrip, type HeroShowcaseItem } from "@/components/hero/hero-showcase";
 import { getApprovedProjects } from "@/lib/work";
 import { siteConfig } from "@/config/site";
@@ -39,14 +41,34 @@ export async function Hero() {
   const phone = siteConfig.phone;
   const phoneLabel = phone.replace(/^\+971(\d{2})(\d{3})(\d{4})$/, "+971 $1 $2 $3");
   return (
-    <section aria-labelledby="hero-heading" className="relative overflow-hidden bg-ink pt-32 pb-16 text-white md:pt-40 md:pb-24">
+    <section aria-labelledby="hero-heading" className="hero-glow relative overflow-hidden pt-32 pb-16 text-white md:pt-40 md:pb-24">
+      {/* Static poster is the LCP visual; the interactive 3D layer mounts over it only on capable desktops. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/hero-network-poster.svg"
+        alt=""
+        width={1600}
+        height={900}
+        fetchPriority="high"
+        decoding="async"
+        className="hero-drift absolute inset-0 size-full object-cover opacity-25 lg:opacity-60"
+      />
+      {/* R3F sets an inline position:relative on its canvas wrapper, so the layer is pinned here. */}
+      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+        <NetworkGate />
+      </div>
+      <div
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgb(255_255_255/0.03)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/0.03)_1px,transparent_1px)] bg-[length:72px_72px]"
+        aria-hidden="true"
+      />
       <div className="container relative grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16 2xl:grid-cols-[1.1fr_1fr]">
-        <div className="min-w-0 hero-fade">
-          <p className="mb-5 text-sm font-medium text-white/60">Ddotsmedia Technologies LLC · UAE</p>
+        <div className="min-w-0">
+          <p className="hero-fade mb-5 text-sm font-medium text-white/60">Ddotsmedia Technologies LLC · UAE</p>
 
           <Heading as="h1" id="hero-heading" size="display" className="mb-6 max-w-[16ch]">
-            Websites, apps and IT for UAE businesses
+            <HeroWords segments={[{ text: "Websites, apps and IT" }, { text: "for UAE businesses", accent: true }]} />
           </Heading>
+          <div className="hero-fade hero-fade-d2">
 
           <p className="mb-4 max-w-[48ch] text-base leading-relaxed text-white/75 sm:text-lg">
             We design and build websites, mobile apps, online stores and business software, and set up the IT around them: networks, CCTV and business email.
@@ -85,6 +107,7 @@ export async function Hero() {
           {showcase.length === 0 && (
             <HeroProjectStrip items={projects.filter((p) => p.thumb).map(({ slug, title, thumb }) => ({ slug, title, thumb }))} />
           )}
+          </div>
         </div>
 
         {showcase.length > 0 && (

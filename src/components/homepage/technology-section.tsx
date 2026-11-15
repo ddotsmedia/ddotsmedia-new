@@ -1,5 +1,6 @@
 import { Section } from "@/components/ui/section";
 import { Heading } from "@/components/ui/heading";
+import { Reveal } from "@/components/ui/reveal";
 
 const techGroups = [
   { category: "Websites & apps", technologies: "Next.js, React, TypeScript, React Native, Tailwind CSS" },
@@ -18,11 +19,11 @@ export function TechnologySection() {
           Tools we work with
         </Heading>
         <dl className="divide-y divide-white/10 border-y border-white/10">
-          {techGroups.map(({ category, technologies }) => (
-            <div key={category} className="grid gap-1 py-4 sm:grid-cols-[14rem_1fr] sm:gap-6">
+          {techGroups.map(({ category, technologies }, i) => (
+            <Reveal key={category} delay={i * 0.06} className="grid gap-1 py-4 sm:grid-cols-[14rem_1fr] sm:gap-6">
               <dt className="text-sm font-semibold text-white">{category}</dt>
               <dd className="text-sm leading-relaxed text-white/60">{technologies}</dd>
-            </div>
+            </Reveal>
           ))}
         </dl>
       </div>
