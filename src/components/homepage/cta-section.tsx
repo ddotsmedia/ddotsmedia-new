@@ -11,7 +11,7 @@ export function CtaSection() {
           <CtaBand
           labelledBy="cta-heading"
           title="Have a project in mind?"
-          body="Tell us what you need and we will reply within two working days. If it is urgent, call or WhatsApp us."
+          body="Tell us what you need, or call or WhatsApp us."
           primary={{ href: "/request-a-quote", label: "Get a quote" }}
           secondary={{ href: "/book-a-consultation", label: "Book a free consultation" }}
           />

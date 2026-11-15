@@ -37,7 +37,7 @@ export function EstimatorForm({ options }: { options: EstimatorOptions }) {
   if (options.projectTypes.length === 0) {
     return (
       <div className="rounded-xl border border-slate-200 bg-slate-50 p-6">
-        <p className="mb-4 text-slate-700">Instant pricing is being prepared. Tell us about your project and we will send a quote within two working days.</p>
+        <p className="mb-4 text-slate-700">Instant pricing is being prepared. Tell us about your project and we will send you a quote.</p>
         <Button asChild>
           <Link href="/request-a-quote">Request a quote</Link>
         </Button>

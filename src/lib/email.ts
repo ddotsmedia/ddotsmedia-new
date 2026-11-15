@@ -161,7 +161,7 @@ export async function sendVisitorAutoReply(params: VisitorAutoReplyParams): Prom
           <p><strong>What happens next</strong></p>
           <ol>
             <li>A member of our team reviews your brief.</li>
-            <li>We reply within two working days with questions or a proposal.</li>
+            <li>We will get back to you with questions or a proposal.</li>
             <li>If your enquiry is urgent, you can reach us directly on WhatsApp.</li>
           </ol>
           ${whatsappBlock}

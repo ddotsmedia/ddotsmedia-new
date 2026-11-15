@@ -4,7 +4,7 @@ import { Reveal } from "@/components/ui/reveal";
 
 const steps = [
   { title: "We talk it through", body: "A call, WhatsApp chat or meeting about what you need, who will use it and your timeline." },
-  { title: "You get a written scope and quote", body: "What we will build, what it costs and when it will be ready, agreed before work starts." },
+  { title: "You get a quote", body: "We send you a quote for the work, based on what you need." },
   { title: "We design and build it", body: "In stages, with regular progress updates so you can see it take shape." },
   { title: "Launch and support", body: "We put it live, show your team how to use it and stay available for support afterwards." },
 ];

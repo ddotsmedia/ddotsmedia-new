@@ -129,7 +129,7 @@ export function ProjectBriefForm({
       <div className="rounded-xl border border-teal-200 bg-teal-50 p-8 text-center">
         <CheckCircle2 className="mx-auto mb-4 h-10 w-10 text-teal-600" aria-hidden="true" />
         <h2 className="mb-2 text-xl font-semibold text-slate-900">Thank you — your brief is in.</h2>
-        <p className="text-slate-600">We have sent you a confirmation email. Our team usually replies within two working days.</p>
+        <p className="text-slate-600">We have sent you a confirmation email. Our team will get back to you.</p>
       </div>
     );
   }
