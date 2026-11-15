@@ -12,7 +12,7 @@ export const siteConfig = {
   fullName: "Ddotsmedia Technologies LLC",
   tagline: "We Build Technology That Moves Businesses Forward.",
   description:
-    "Software development, digital transformation and IT solutions for ambitious businesses in the UAE.",
+    "Websites, mobile apps, business software, IT support and digital marketing for businesses in the UAE.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://ddotsmedia.com",
   // Fallbacks when Site Settings is empty or unavailable (owner-provided).
   phone: "+971509379212",

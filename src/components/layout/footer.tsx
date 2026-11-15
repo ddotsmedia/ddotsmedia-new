@@ -26,7 +26,7 @@ export async function Footer() {
               <Logo size="lg" />
             </div>
             <p className="text-white/60 text-sm leading-relaxed mb-5 max-w-xs">
-              Technology partner for digital transformation. UAE-based software & IT solutions.
+              Websites, apps, IT and digital marketing for businesses in the UAE.
             </p>
             {/* Contact — populated from CMS in production; placeholder shown */}
             <div className="space-y-1 text-sm text-white/60">
@@ -44,7 +44,7 @@ export async function Footer() {
                 <div className="flex items-center gap-2">
                   <Phone className="h-4 w-4 shrink-0 text-teal-400" aria-hidden="true" />
                   <a href={`tel:${settings.contact.phone.replace(/\s/g, "")}`} className="inline-block py-1 transition-colors hover:text-white">
-                    {settings.contact.phone}
+                    {settings.contact.phone.replace(/^\+971(\d{2})(\d{3})(\d{4})$/, "+971 $1 $2 $3")}
                   </a>
                 </div>
               )}

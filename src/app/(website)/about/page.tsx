@@ -24,7 +24,7 @@ export default function AboutPage() {
             Ddotsmedia Technologies LLC
           </h1>
           <p className="text-white/70 text-xl leading-relaxed max-w-2xl">
-            A UAE-based technology company providing software development, digital transformation and IT solutions to businesses across the Emirates and beyond.
+            A UAE company building websites, apps and business software, and looking after the IT that runs them.
           </p>
         </div>
       </section>
