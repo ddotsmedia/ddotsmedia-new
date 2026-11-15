@@ -1,23 +1,26 @@
 /* eslint-disable */
-// Read-only: is the hero animating on phones? Two screenshots 1.5 s apart must differ.
+// Read-only: time until the hero 3D canvas appears on phones (fast-4G throttled Chromium + unthrottled WebKit).
 const { chromium, webkit, devices } = require("playwright");
 const fs = require("fs");
 (async () => {
-  const out = process.env.OUT_DIR || "motion-out"; fs.mkdirSync(out, { recursive: true });
   const res = {};
-  for (const [engine, name] of [["webkit", "iPhone 13"], ["webkit", "iPhone 15 Pro"], ["chromium", "Pixel 7"]]) {
-    const b = engine === "webkit" ? await webkit.launch() : await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
-    const c = await b.newContext({ ...devices[name] }); const p = await c.newPage();
-    const logs = []; p.on("console", (m) => { if (m.type() === "error" || m.type() === "warning") logs.push(m.text().slice(0, 700)); }); p.on("pageerror", (e) => logs.push("PAGEERROR " + String(e).slice(0, 300)));
-    await p.goto("https://ddotsmedia.com/", { waitUntil: "networkidle" });
-    await p.waitForTimeout(4000);
-    const hero = p.locator('section[aria-labelledby="hero-heading"]');
-    const a = await hero.screenshot({ path: `${out}/${name.replace(/ /g, "")}-a.png` });
-    await p.waitForTimeout(1500);
-    const z = await hero.screenshot({ path: `${out}/${name.replace(/ /g, "")}-b.png` });
-    let diff = 0; for (let i = 0; i < Math.min(a.length, z.length); i++) if (a[i] !== z[i]) diff++;
-    res[engine + " " + name] = { logs: logs.slice(0, 8), drift: await p.evaluate(() => { const i = document.querySelector("img.hero-drift"); return i ? getComputedStyle(i).animationName + " " + getComputedStyle(i).transform : null; }), words: await p.evaluate(() => [...document.querySelectorAll("#hero-heading .hero-word")].map((w) => getComputedStyle(w).animationName).join(",")), canvas: await p.locator('section[aria-labelledby="hero-heading"] canvas').count(), webgl2: await p.evaluate(() => !!document.createElement("canvas").getContext("webgl2")), bytesDiffer: diff, reduced: await p.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches) };
-    await c.close(); await b.close();
+  for (const [engine, name, throttle] of [["chromium", "Pixel 7", true], ["chromium", "Pixel 7", false], ["webkit", "iPhone 13", false]]) {
+    for (let run = 0; run < 3; run++) {
+      const b = engine === "webkit" ? await webkit.launch() : await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
+      const c = await b.newContext({ ...devices[name] }); const p = await c.newPage();
+      if (throttle) { const s = await c.newCDPSession(p); await s.send("Network.emulateNetworkConditions", { offline: false, latency: 150, downloadThroughput: (9 * 1024 * 1024) / 8, uploadThroughput: (1.5 * 1024 * 1024) / 8 }); await s.send("Emulation.setCPUThrottlingRate", { rate: 4 }); }
+      const t0 = Date.now();
+      await p.goto("https://ddotsmedia.com/", { waitUntil: "commit" });
+      let h1 = null, canvas = null;
+      for (let i = 0; i < 200 && canvas === null; i++) {
+        if (h1 === null && (await p.locator("#hero-heading").count())) h1 = Date.now() - t0;
+        if (await p.locator('section[aria-labelledby="hero-heading"] canvas').count()) canvas = Date.now() - t0;
+        else await p.waitForTimeout(100);
+      }
+      const key = `${engine} ${name}${throttle ? " fast-4G + 4x CPU" : ""}`;
+      (res[key] = res[key] || []).push({ headingMs: h1, canvasMs: canvas });
+      await b.close();
+    }
   }
-  fs.writeFileSync(`${out}/motion.json`, JSON.stringify(res, null, 1)); console.log(JSON.stringify(res));
+  console.log(JSON.stringify(res));
 })();
