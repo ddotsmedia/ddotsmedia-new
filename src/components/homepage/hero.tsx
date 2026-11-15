@@ -3,6 +3,7 @@ import { ArrowRight, Phone } from "lucide-react";
 import { Heading } from "@/components/ui/heading";
 import { HeroWords } from "@/components/ui/hero-intro";
 import { NetworkGate } from "@/components/hero/network-gate";
+import { MotionDebug } from "@/components/hero/motion-debug";
 import { HeroShowcase, HeroProjectStrip, type HeroShowcaseItem } from "@/components/hero/hero-showcase";
 import { getApprovedProjects } from "@/lib/work";
 import { siteConfig } from "@/config/site";
@@ -57,6 +58,7 @@ export async function Hero() {
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         <NetworkGate />
       </div>
+      <MotionDebug />
       <div
         className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgb(255_255_255/0.03)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/0.03)_1px,transparent_1px)] bg-[length:72px_72px]"
         aria-hidden="true"
