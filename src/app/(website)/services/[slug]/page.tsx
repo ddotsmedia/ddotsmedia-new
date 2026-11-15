@@ -119,13 +119,13 @@ export default async function ServicePage({ params }: Props) {
           <div className="hero-fade">
             <Eyebrow className="mt-8 mb-6">{service.group ? `${service.group} services` : "Services"}</Eyebrow>
             <Heading as="h1" id="service-heading" size="display" className="mb-6 max-w-3xl">
-              {service.title} in <span className="text-gradient">UAE</span>
+              {service.title} in UAE
             </Heading>
             <p className="mb-10 max-w-[55ch] text-lg leading-relaxed text-white/65">{service.shortDescription}</p>
             <div className="flex flex-wrap gap-4">
               <Link
                 href={ctaHref}
-                className="inline-flex items-center gap-2 rounded-tile bg-teal-600 px-7 py-3.5 text-sm font-bold text-white shadow-[0_0_32px_rgb(23_160_148/0.5)] transition-colors duration-base ease-soft hover:bg-teal-500"
+                className="inline-flex items-center gap-2 rounded-tile bg-teal-600 px-7 py-3.5 text-sm font-bold text-white transition-colors duration-base ease-soft hover:bg-teal-500"
               >
                 {service.ctaLabel || "Get a Quote"} <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
@@ -255,7 +255,7 @@ export default async function ServicePage({ params }: Props) {
           <CtaBand
             eyebrow="Start Today"
             labelledBy="service-cta-heading"
-            title={<>Talk to us about <span className="text-gradient">{service.title}</span></>}
+            title={<>Talk to us about {service.title}</>}
             body="Tell us about your project and we will discuss the right approach for your business in the UAE."
             primary={{ href: ctaHref, label: service.ctaLabel || "Get a Quote" }}
             secondary={

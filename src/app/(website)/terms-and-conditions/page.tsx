@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: { absolute: "Terms & Conditions — Ddotsmedia Technologies LLC" },
+  title: { absolute: "Terms & Conditions | Ddotsmedia Technologies LLC" },
   robots: { index: false, follow: true },
   alternates: { canonical: "/terms-and-conditions" },
 };
@@ -11,7 +11,7 @@ export default function TermsPage() {
     <section className="pt-36 pb-20 bg-white">
       <div className="container max-w-3xl prose prose-slate">
         <h1>Terms and Conditions</h1>
-        <p className="lead">Last updated: [Date — to be confirmed]</p>
+        <p className="lead">Last updated: November 2026</p>
         <div className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800 not-prose mb-8">
           <strong>Draft:</strong> These terms must be reviewed and finalised by Ddotsmedia Technologies LLC and appropriate legal counsel before the website goes live.
         </div>
@@ -27,7 +27,7 @@ export default function TermsPage() {
         <h2>Governing law</h2>
         <p>These terms are governed by the laws of the United Arab Emirates. Any disputes will be subject to the exclusive jurisdiction of the courts of the UAE.</p>
         <h2>Contact</h2>
-        <p>For any questions about these terms, please contact us at [contact details — to be confirmed].</p>
+        <p>For any questions about these terms, please contact us at <a href="mailto:info@ddotsmedia.com">info@ddotsmedia.com</a> or +971 50 937 9212.</p>
       </div>
     </section>
   );

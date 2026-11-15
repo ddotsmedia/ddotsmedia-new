@@ -2,7 +2,6 @@ import { getApprovedProjects } from "@/lib/work";
 import { publicSummary, toCardData } from "@/lib/work-cards";
 import { mediaUrl, optimizedUrl } from "@/components/work/media";
 import { Section } from "@/components/ui/section";
-import { Eyebrow } from "@/components/ui/eyebrow";
 import { Heading } from "@/components/ui/heading";
 import { ShowcaseCarousel, type ShowcaseItem } from "@/components/work/showcase-carousel";
 
@@ -24,8 +23,7 @@ export async function FeaturedWork() {
     <Section tone="ink" labelledBy="featured-work-heading">
       <div className="container">
         <div className="mb-14 max-w-2xl">
-          <Eyebrow className="mb-5">Selected work</Eyebrow>
-          <Heading id="featured-work-heading">Platforms we have built and run</Heading>
+          <Heading id="featured-work-heading">Our work</Heading>
         </div>
         <ShowcaseCarousel items={items} />
       </div>

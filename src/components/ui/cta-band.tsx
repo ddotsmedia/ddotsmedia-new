@@ -19,7 +19,6 @@ export interface CtaBandProps {
 export function CtaBand({ eyebrow, title, body, primary, secondary, className, labelledBy }: CtaBandProps) {
   return (
     <div className={cn("relative mx-auto max-w-3xl overflow-hidden rounded-panel border border-white/10 bg-elevated/60 px-6 py-14 text-center md:px-12", className)}>
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgb(23_160_148/0.25),transparent_70%)]" aria-hidden="true" />
       <div className="relative flex flex-col items-center gap-6">
         {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
         <Heading id={labelledBy} size="section" className="text-balance">{title}</Heading>
@@ -27,7 +26,7 @@ export function CtaBand({ eyebrow, title, body, primary, secondary, className, l
         <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
           <Link
             href={primary.href}
-            className="inline-flex items-center gap-2 rounded-tile bg-teal-600 px-7 py-3.5 text-sm font-bold text-white shadow-[0_0_32px_rgb(23_160_148/0.45)] transition-colors duration-base ease-soft hover:bg-teal-500"
+            className="inline-flex items-center gap-2 rounded-tile bg-teal-600 px-7 py-3.5 text-sm font-bold text-white transition-colors duration-base ease-soft hover:bg-teal-500"
           >
             {primary.label} <ArrowRight className="size-4" aria-hidden="true" />
           </Link>

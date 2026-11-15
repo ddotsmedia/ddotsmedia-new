@@ -29,7 +29,7 @@ export default async function BookConsultationPage() {
           <Badge className="mb-4 bg-cyan-500/20 text-cyan-300 border-cyan-500/30">Free Consultation</Badge>
           <h1 className="text-heading-1 font-bold text-white mb-5">Book a Free Consultation</h1>
           <p className="text-white/70 text-xl leading-relaxed">
-            No sales pitch — just a focused conversation about your situation. We&apos;ll ask the right questions and give you honest advice.
+            A free call to talk through your project or IT problem and what it would take to solve it.
           </p>
         </div>
       </section>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: { absolute: "Privacy Policy — Ddotsmedia Technologies LLC" },
+  title: { absolute: "Privacy Policy | Ddotsmedia Technologies LLC" },
   description: "How Ddotsmedia Technologies collects, uses and protects your personal data.",
   robots: { index: false, follow: true },
   alternates: { canonical: "/privacy-policy" },
@@ -12,7 +12,7 @@ export default function PrivacyPolicyPage() {
     <section className="pt-36 pb-20 bg-white">
       <div className="container max-w-3xl prose prose-slate">
         <h1>Privacy Policy</h1>
-        <p className="lead">Last updated: [Date — to be confirmed by Ddotsmedia Technologies LLC]</p>
+        <p className="lead">Last updated: November 2026</p>
 
         <div className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800 not-prose mb-8">
           <strong>Draft:</strong> This privacy policy is a template and must be reviewed and finalised by Ddotsmedia Technologies LLC and, where required, a qualified legal adviser before the website goes live.
@@ -53,7 +53,7 @@ export default function PrivacyPolicyPage() {
         <p>We use essential cookies to operate this website. Analytics cookies are only set with your consent. See our <a href="/cookie-policy">Cookie Policy</a> for details.</p>
 
         <h2>Contact</h2>
-        <p>For privacy-related queries, please contact us at [contact details — to be confirmed].</p>
+        <p>For privacy-related queries, please contact us at <a href="mailto:info@ddotsmedia.com">info@ddotsmedia.com</a> or +971 50 937 9212.</p>
       </div>
     </section>
   );

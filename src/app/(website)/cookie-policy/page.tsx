@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: { absolute: "Cookie Policy — Ddotsmedia Technologies LLC" },
+  title: { absolute: "Cookie Policy | Ddotsmedia Technologies LLC" },
   robots: { index: false, follow: true },
   alternates: { canonical: "/cookie-policy" },
 };
@@ -11,7 +11,7 @@ export default function CookiePolicyPage() {
     <section className="pt-36 pb-20 bg-white">
       <div className="container max-w-3xl prose prose-slate">
         <h1>Cookie Policy</h1>
-        <p className="lead">Last updated: [Date — to be confirmed]</p>
+        <p className="lead">Last updated: November 2026</p>
         <div className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800 not-prose mb-8">
           <strong>Draft:</strong> Review and finalise before launch.
         </div>
@@ -25,7 +25,7 @@ export default function CookiePolicyPage() {
         <h2>Managing cookies</h2>
         <p>You can withdraw consent for analytics cookies at any time by clearing your browser&apos;s cookies or using your browser settings. Essential cookies cannot be disabled without affecting site functionality.</p>
         <h2>Contact</h2>
-        <p>Questions about our use of cookies? Contact us at [contact details — to be confirmed].</p>
+        <p>Questions about our use of cookies? Contact us at <a href="mailto:info@ddotsmedia.com">info@ddotsmedia.com</a> or +971 50 937 9212.</p>
       </div>
     </section>
   );

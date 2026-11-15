@@ -41,10 +41,10 @@ export default async function ServicesPage() {
         <div className="container">
           <Eyebrow className="mb-6">Services</Eyebrow>
           <Heading as="h1" id="services-hub-heading" size="display" className="mb-6 max-w-3xl">
-            What We <span className="text-gradient">Deliver</span>
+            Our services
           </Heading>
           <p className="max-w-2xl text-lg leading-relaxed text-white/65">
-            Technology services across building, running and growing your business — tailored for UAE companies.
+            Software we build, IT we set up and look after, and marketing that brings customers in.
           </p>
         </div>
       </section>
@@ -104,7 +104,7 @@ export default async function ServicesPage() {
           <CtaBand
             eyebrow="Not sure yet?"
             labelledBy="services-cta-heading"
-            title={<>Not sure what you <span className="text-gradient">need?</span></>}
+            title={<>Not sure what you need?</>}
             body="We are happy to discuss your situation and recommend the right approach, with no obligation."
             primary={{ href: "/book-a-consultation", label: "Book a Free Consultation" }}
           />

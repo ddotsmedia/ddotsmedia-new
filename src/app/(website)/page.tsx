@@ -1,7 +1,6 @@
 import { Hero } from "@/components/homepage/hero";
 import { ServicesSection } from "@/components/homepage/services-section";
 import { FeaturedWork } from "@/components/work/featured-work";
-import { WhySection } from "@/components/homepage/why-section";
 import { ProcessSection } from "@/components/homepage/process-section";
 import { TechnologySection } from "@/components/homepage/technology-section";
 import { CtaSection } from "@/components/homepage/cta-section";
@@ -27,7 +26,6 @@ export default function HomePage() {
       <Hero />
       <FeaturedWork />
       <ServicesSection />
-      <WhySection />
       <ProcessSection />
       <TechnologySection />
       <CtaSection />

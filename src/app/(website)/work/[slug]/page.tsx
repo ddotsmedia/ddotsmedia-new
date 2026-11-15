@@ -164,7 +164,7 @@ export default async function ProjectPage({ params }: Props) {
           <CtaBand
             eyebrow="Start Today"
             labelledBy="project-cta-heading"
-            title={<>Have a similar <span className="text-gradient">project?</span></>}
+            title={<>Have a similar project?</>}
             body={`Tell us what you need and we will discuss how ${siteConfig.name} can approach it.`}
             primary={{ href: "/request-a-quote", label: "Request a Quote" }}
             secondary={{ href: "/work", label: "All work" }}

@@ -41,7 +41,7 @@ export default async function WorkPage() {
         <div className="container">
           <Eyebrow className="mb-6">Work</Eyebrow>
           <Heading as="h1" id="work-heading" size="display" className="mb-6 max-w-3xl">
-            Selected <span className="text-gradient">work</span>
+            Our work
           </Heading>
           <p className="max-w-2xl text-lg leading-relaxed text-white/65">
             Platforms, portals and internal tools we have designed and built. Case studies are published with client approval.
