@@ -4,9 +4,13 @@ import { useRef, useState, useSyncExternalStore } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 
-const COUNT = 120;
+// Phones/tablets: fewer nodes (links are checked pairwise every frame) spread to fit a tall, narrow view.
+const NARROW = typeof window !== "undefined" && window.innerWidth < 1024;
+const COUNT = NARROW ? 70 : 120;
 const LINK_DISTANCE = 1.15;
 const BOUNDS = 4.2;
+const SPREAD_X = NARROW ? 1.6 : BOUNDS;
+const SPREAD_Y = NARROW ? 3.2 : BOUNDS * 0.6;
 const CURSOR_RADIUS = 1.6;
 const CURSOR_PULL = 0.012;
 
@@ -26,8 +30,8 @@ function createSim(): Sim {
   const positions = new Float32Array(COUNT * 3);
   const velocities = new Float32Array(COUNT * 3);
   for (let i = 0; i < COUNT; i++) {
-    positions[i * 3] = (rand(i * 5) - 0.5) * BOUNDS * 2;
-    positions[i * 3 + 1] = (rand(i * 5 + 1) - 0.5) * BOUNDS * 1.2;
+    positions[i * 3] = (rand(i * 5) - 0.5) * SPREAD_X * 2;
+    positions[i * 3 + 1] = (rand(i * 5 + 1) - 0.5) * SPREAD_Y * 2;
     positions[i * 3 + 2] = (rand(i * 5 + 2) - 0.5) * 1.2;
     velocities[i * 3] = (rand(i * 5 + 3) - 0.5) * 0.004;
     velocities[i * 3 + 1] = (rand(i * 5 + 4) - 0.5) * 0.004;
@@ -73,8 +77,8 @@ function Network() {
       }
       positions[ix] = positions[ix]! + velocities[ix]!;
       positions[ix + 1] = positions[ix + 1]! + velocities[ix + 1]!;
-      if (Math.abs(positions[ix]!) > BOUNDS) velocities[ix] = -velocities[ix]!;
-      if (Math.abs(positions[ix + 1]!) > BOUNDS * 0.6) velocities[ix + 1] = -velocities[ix + 1]!;
+      if (Math.abs(positions[ix]!) > SPREAD_X) velocities[ix] = -velocities[ix]!;
+      if (Math.abs(positions[ix + 1]!) > SPREAD_Y) velocities[ix + 1] = -velocities[ix + 1]!;
 
       dummy.position.set(positions[ix]!, positions[ix + 1]!, positions[ix + 2]!);
       dummy.updateMatrix();
@@ -118,7 +122,7 @@ function subscribeVisibility(cb: () => void) {
   return () => document.removeEventListener("visibilitychange", cb);
 }
 
-/** Interactive node network. Mounted only on desktop with WebGL2 and no reduced-motion preference. */
+/** Interactive node network. Mounted only with WebGL2 and no reduced-motion preference (lighter on phones). */
 export default function NetworkScene() {
   const visible = useSyncExternalStore(subscribeVisibility, () => !document.hidden, () => true);
   return (

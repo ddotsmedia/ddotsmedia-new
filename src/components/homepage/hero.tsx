@@ -51,7 +51,7 @@ export async function Hero() {
         height={900}
         fetchPriority="high"
         decoding="async"
-        className="hero-drift absolute inset-0 size-full object-cover opacity-25 lg:opacity-60"
+        className="hero-drift absolute inset-0 size-full object-cover opacity-30 lg:opacity-60"
       />
       {/* R3F sets an inline position:relative on its canvas wrapper, so the layer is pinned here. */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
