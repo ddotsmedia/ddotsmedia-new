@@ -3,7 +3,6 @@ import { ArrowRight, Phone } from "lucide-react";
 import { Heading } from "@/components/ui/heading";
 import { HeroWords } from "@/components/ui/hero-intro";
 import { NetworkGate } from "@/components/hero/network-gate";
-import { MotionDebug } from "@/components/hero/motion-debug";
 import { HeroShowcase, HeroProjectStrip, type HeroShowcaseItem } from "@/components/hero/hero-showcase";
 import { getApprovedProjects } from "@/lib/work";
 import { siteConfig } from "@/config/site";
@@ -52,13 +51,12 @@ export async function Hero() {
         height={900}
         fetchPriority="high"
         decoding="async"
-        className="hero-drift absolute inset-0 size-full object-cover opacity-30 lg:opacity-60"
+        className="hero-drift absolute inset-0 size-full object-cover opacity-45 lg:opacity-60"
       />
       {/* R3F sets an inline position:relative on its canvas wrapper, so the layer is pinned here. */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         <NetworkGate />
       </div>
-      <MotionDebug />
       <div
         className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgb(255_255_255/0.03)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/0.03)_1px,transparent_1px)] bg-[length:72px_72px]"
         aria-hidden="true"

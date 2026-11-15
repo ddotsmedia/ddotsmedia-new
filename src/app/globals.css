@@ -312,8 +312,10 @@ body {
 
 /* Hero background: slow drift of the network poster on phones/tablets, where the 3D layer doesn't load. */
 @media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
-  .hero-drift { animation: hero-drift 18s ease-in-out infinite alternate; transform-origin: 60% 40%; will-change: transform; }
+  .hero-drift { animation: hero-drift 10s ease-in-out infinite alternate; transform-origin: 60% 40%; will-change: transform; }
 }
+.net-fade { animation: net-fade 0.9s ease-out both }
+@keyframes net-fade { from { opacity: 0 } to { opacity: 1 } }
 @keyframes hero-drift { from { transform: scale(1.05) translate3d(0, 0, 0) } to { transform: scale(1.18) translate3d(-3%, 2%, 0) } }
 
 /* Showcase tiles: tall screenshots glide from top to bottom on hover / in view (object-position is animatable). */

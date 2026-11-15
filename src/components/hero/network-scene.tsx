@@ -131,7 +131,7 @@ export default function NetworkScene() {
       dpr={[1, 1.5]}
       camera={{ position: [0, 0, 6], fov: 50 }}
       gl={{ antialias: false, powerPreference: "low-power" }}
-      className="absolute inset-0"
+      className="net-fade absolute inset-0"
       aria-hidden="true"
     >
       <Network />
