@@ -7,7 +7,6 @@ import { Eyebrow } from "@/components/ui/eyebrow";
 import { Heading } from "@/components/ui/heading";
 import { FeatureCard } from "@/components/ui/card";
 import { CtaBand } from "@/components/ui/cta-band";
-import { Reveal } from "@/components/ui/reveal";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
@@ -71,7 +70,7 @@ export default async function ServicesPage() {
                     </div>
                     <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
                       {items.map((svc, i) => (
-                        <Reveal key={svc.slug} delay={(i % 3) * 0.06}>
+                        <div key={svc.slug} className="hero-fade" /* CSS fade: these cards are the phone LCP, so no JS wait */ style={{ animationDelay: `${(i % 3) * 60}ms` }}>
                           <Link href={`/services/${svc.slug}`} className="group block h-full">
                             <FeatureCard className="flex h-full flex-col">
                               <div className="mb-2 flex items-start justify-between gap-3">
@@ -88,7 +87,7 @@ export default async function ServicesPage() {
                               </span>
                             </FeatureCard>
                           </Link>
-                        </Reveal>
+                        </div>
                       ))}
                     </div>
                   </div>
