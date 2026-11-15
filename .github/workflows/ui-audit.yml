@@ -21,6 +21,8 @@ jobs:
         env:
           NODE_PATH: /tmp/a/node_modules
           OUT_DIR: ${{ github.workspace }}/audit-out
+          PAGES: "/ /about /services /privacy-policy"
+          VIEWPORTS: "m390,d1440"
         run: node scripts/audit/ui-audit.cjs
       - name: After-fix simulation
         if: hashFiles('scripts/audit/fixes.css') != ''
