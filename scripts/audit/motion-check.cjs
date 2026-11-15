@@ -8,7 +8,7 @@ const fs = require("fs");
   for (const [engine, name] of [["webkit", "iPhone 13"], ["webkit", "iPhone 15 Pro"], ["chromium", "Pixel 7"]]) {
     const b = engine === "webkit" ? await webkit.launch() : await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
     const c = await b.newContext({ ...devices[name] }); const p = await c.newPage();
-    const logs = []; p.on("console", (m) => { if (m.type() === "error" || m.type() === "warning") logs.push(m.text().slice(0, 200)); }); p.on("pageerror", (e) => logs.push("PAGEERROR " + String(e).slice(0, 300)));
+    const logs = []; p.on("console", (m) => { if (m.type() === "error" || m.type() === "warning") logs.push(m.text().slice(0, 700)); }); p.on("pageerror", (e) => logs.push("PAGEERROR " + String(e).slice(0, 300)));
     await p.goto("https://ddotsmedia.com/", { waitUntil: "networkidle" });
     await p.waitForTimeout(4000);
     const hero = p.locator('section[aria-labelledby="hero-heading"]');
