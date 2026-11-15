@@ -3,6 +3,7 @@ import { ArrowRight, Phone } from "lucide-react";
 import { Heading } from "@/components/ui/heading";
 import { HeroWords } from "@/components/ui/hero-intro";
 import { NetworkGate } from "@/components/hero/network-gate";
+import { NetworkInline } from "@/components/hero/network-inline";
 import { HeroShowcase, HeroProjectStrip, type HeroShowcaseItem } from "@/components/hero/hero-showcase";
 import { getApprovedProjects } from "@/lib/work";
 import { siteConfig } from "@/config/site";
@@ -55,6 +56,7 @@ export async function Hero() {
       />
       {/* R3F sets an inline position:relative on its canvas wrapper, so the layer is pinned here. */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+        <NetworkInline />
         <NetworkGate />
       </div>
       <div
