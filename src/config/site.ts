@@ -28,7 +28,6 @@ export const siteConfig = {
       { label: "Work", href: "/work" },
       { label: "About", href: "/about" },
     ] as NavItem[],
-    cta: { label: "Start a Project", href: "/request-a-quote" },
   },
 
   // Footer links

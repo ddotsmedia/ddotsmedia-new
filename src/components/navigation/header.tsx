@@ -3,7 +3,6 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X, ChevronDown, Phone, Mail, MessageCircle } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 import { Logo } from "@/components/brand/logo";
@@ -131,12 +130,6 @@ export function Header({ contact }: { contact: HeaderContact }) {
           ))}
         </ul>
 
-        <div className="hidden lg:flex lg:items-center lg:gap-3">
-          <Button asChild size="default">
-            <Link href={siteConfig.nav.cta.href}>{siteConfig.nav.cta.label}</Link>
-          </Button>
-        </div>
-
         <button
           className="-mr-2 inline-flex size-11 items-center justify-center rounded-tile text-white transition-colors duration-fast hover:bg-white/10 lg:hidden"
           onClick={() => setOpen(!open)}
@@ -170,13 +163,6 @@ export function Header({ contact }: { contact: HeaderContact }) {
                 ))}
               </div>
             ))}
-            <div className="border-t border-white/10 pt-3">
-              <Button asChild className="h-12 w-full">
-                <Link href={siteConfig.nav.cta.href} onClick={() => setOpen(false)}>
-                  {siteConfig.nav.cta.label}
-                </Link>
-              </Button>
-            </div>
           </div>
         </div>
       )}
