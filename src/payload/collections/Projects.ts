@@ -167,11 +167,11 @@ export const Projects: CollectionConfig = {
     {
       name: "clientApproved",
       type: "checkbox",
-      defaultValue: false,
+      defaultValue: true,
       label: "Show on website",
       admin: {
         position: "sidebar",
-        description: "Off by default. Only projects that are on, not draft/internal/prototype/archived, appear publicly.",
+        description: "On by default: new projects appear publicly. Untick to hide. Draft/internal/prototype/archived projects never appear.",
       },
     },
     {
