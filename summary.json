@@ -1,0 +1,329 @@
+[
+ {
+  "page": "about",
+  "form": "desktop",
+  "runs": 3,
+  "perf": 94,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 100,
+  "lcp": 1250.8485799999999,
+  "cls": 0,
+  "tbt": 0,
+  "fcp": 1094.9378100000001,
+  "si": 1470.8458134999755,
+  "ttfb": 241.858,
+  "opps": [
+   "server-response-time:241",
+   "redirects:444",
+   "uses-http2:770"
+  ]
+ },
+ {
+  "page": "about",
+  "form": "mobile",
+  "runs": 3,
+  "perf": 86,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 100,
+  "lcp": 3313.2569999999996,
+  "cls": 0,
+  "tbt": 94,
+  "fcp": 2745.7027799999996,
+  "si": 3555.406440000019,
+  "ttfb": 242.031,
+  "opps": [
+   "server-response-time:242",
+   "redirects:1207",
+   "uses-http2:1660"
+  ]
+ },
+ {
+  "page": "contact",
+  "form": "desktop",
+  "runs": 3,
+  "perf": 82,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 100,
+  "lcp": 2023.53386,
+  "cls": 0,
+  "tbt": 0,
+  "fcp": 1691.17188,
+  "si": 1847.2412890000019,
+  "ttfb": 241.61,
+  "opps": [
+   "server-response-time:242",
+   "redirects:448",
+   "uses-http2:980"
+  ]
+ },
+ {
+  "page": "contact",
+  "form": "mobile",
+  "runs": 3,
+  "perf": 79,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 100,
+  "lcp": 4007.5896000000002,
+  "cls": 0,
+  "tbt": 39,
+  "fcp": 3407.16006,
+  "si": 3648.1155879999515,
+  "ttfb": 241.834,
+  "opps": [
+   "server-response-time:243",
+   "redirects:1461",
+   "uses-http2:2020"
+  ]
+ },
+ {
+  "page": "home",
+  "form": "desktop",
+  "runs": 3,
+  "perf": 86,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 100,
+  "lcp": 1242.2656699999998,
+  "cls": 0.0002074206190385375,
+  "tbt": 200.5,
+  "fcp": 809.96326,
+  "si": 2330.199738722473,
+  "ttfb": 311.93600000000004,
+  "opps": [
+   "server-response-time:376",
+   "redirects:467",
+   "uses-http2:650"
+  ]
+ },
+ {
+  "page": "home",
+  "form": "mobile",
+  "runs": 3,
+  "perf": 90,
+  "a11y": 97,
+  "bp": 100,
+  "seo": 100,
+  "lcp": 2798.08197,
+  "cls": 0,
+  "tbt": 102,
+  "fcp": 2015.38798,
+  "si": 4469.406452329876,
+  "ttfb": 290.62,
+  "opps": [
+   "server-response-time:312",
+   "redirects:1044",
+   "uses-http2:890"
+  ]
+ },
+ {
+  "page": "request-a-quote",
+  "form": "desktop",
+  "runs": 3,
+  "perf": 96,
+  "a11y": 99,
+  "bp": 100,
+  "seo": 100,
+  "lcp": 1147.59515,
+  "cls": 0,
+  "tbt": 0,
+  "fcp": 805.47408,
+  "si": 1368.8194605000178,
+  "ttfb": 271.50399999999996,
+  "opps": [
+   "server-response-time:317",
+   "redirects:453",
+   "uses-http2:590"
+  ]
+ },
+ {
+  "page": "request-a-quote",
+  "form": "mobile",
+  "runs": 3,
+  "perf": 95,
+  "a11y": 95,
+  "bp": 100,
+  "seo": 100,
+  "lcp": 2446.2764750000006,
+  "cls": 0,
+  "tbt": 61.5,
+  "fcp": 1849.8211800000001,
+  "si": 3099.7881440000274,
+  "ttfb": 274.39399999999995,
+  "opps": [
+   "server-response-time:274",
+   "redirects:997",
+   "uses-http2:940"
+  ]
+ },
+ {
+  "page": "services",
+  "form": "desktop",
+  "runs": 3,
+  "perf": 96,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 100,
+  "lcp": 1144.0404200000003,
+  "cls": 0,
+  "tbt": 0,
+  "fcp": 799.05234,
+  "si": 1386.7043422499944,
+  "ttfb": 263.66700000000003,
+  "opps": [
+   "server-response-time:277",
+   "redirects:452",
+   "uses-http2:540"
+  ]
+ },
+ {
+  "page": "services",
+  "form": "mobile",
+  "runs": 3,
+  "perf": 95,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 100,
+  "lcp": 2433.828275,
+  "cls": 0,
+  "tbt": 84.49999999999977,
+  "fcp": 1829.8626199999999,
+  "si": 3140.640454000023,
+  "ttfb": 269.291,
+  "opps": [
+   "server-response-time:269",
+   "redirects:991",
+   "uses-http2:690"
+  ]
+ },
+ {
+  "page": "services_web-development",
+  "form": "desktop",
+  "runs": 3,
+  "perf": 93,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 100,
+  "lcp": 1350.3620799999999,
+  "cls": 0,
+  "tbt": 0,
+  "fcp": 1102.77156,
+  "si": 1565.1137118885267,
+  "ttfb": 242.011,
+  "opps": [
+   "server-response-time:242",
+   "redirects:444",
+   "uses-http2:730"
+  ]
+ },
+ {
+  "page": "services_web-development",
+  "form": "mobile",
+  "runs": 3,
+  "perf": 88,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 100,
+  "lcp": 3241.4277599999996,
+  "cls": 0,
+  "tbt": 51,
+  "fcp": 2512.5662999999995,
+  "si": 3280.968790000006,
+  "ttfb": 241.468,
+  "opps": [
+   "server-response-time:243",
+   "redirects:1106",
+   "unused-javascript:450",
+   "uses-http2:2110"
+  ]
+ },
+ {
+  "page": "work",
+  "form": "desktop",
+  "runs": 3,
+  "perf": 83,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 100,
+  "lcp": 2477.023755,
+  "cls": 0,
+  "tbt": 0,
+  "fcp": 833.0031200000001,
+  "si": 1817.8695681666538,
+  "ttfb": 276.25100000000003,
+  "opps": [
+   "server-response-time:312",
+   "redirects:457",
+   "uses-responsive-images:200",
+   "uses-http2:1510"
+  ]
+ },
+ {
+  "page": "work",
+  "form": "mobile",
+  "runs": 3,
+  "perf": 73,
+  "a11y": 100,
+  "bp": 100,
+  "seo": 100,
+  "lcp": 6931.623885000001,
+  "cls": 0,
+  "tbt": 128.99999999999977,
+  "fcp": 1890.95414,
+  "si": 3703.778382954635,
+  "ttfb": 285.677,
+  "opps": [
+   "server-response-time:286",
+   "redirects:988",
+   "unused-javascript:530",
+   "uses-responsive-images:370",
+   "legacy-javascript:300",
+   "uses-http2:2470"
+  ]
+ },
+ {
+  "page": "work_ddotsmediajobs-com",
+  "form": "desktop",
+  "runs": 3,
+  "perf": 75,
+  "a11y": 97,
+  "bp": 100,
+  "seo": 100,
+  "lcp": 2974.1318,
+  "cls": 0,
+  "tbt": 0,
+  "fcp": 1700.1018900000001,
+  "si": 1908.0809124999903,
+  "ttfb": 236.93200000000002,
+  "opps": [
+   "server-response-time:237",
+   "redirects:647",
+   "uses-http2:1260"
+  ]
+ },
+ {
+  "page": "work_ddotsmediajobs-com",
+  "form": "mobile",
+  "runs": 3,
+  "perf": 74,
+  "a11y": 97,
+  "bp": 100,
+  "seo": 100,
+  "lcp": 5489.9367600000005,
+  "cls": 0,
+  "tbt": 38,
+  "fcp": 2714.93676,
+  "si": 3641.9731280001097,
+  "ttfb": 239.521,
+  "opps": [
+   "server-response-time:237",
+   "redirects:1198",
+   "unused-javascript:300",
+   "uses-responsive-images:440",
+   "uses-http2:2700"
+  ]
+ }
+]
