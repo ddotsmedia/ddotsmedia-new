@@ -56,5 +56,10 @@ CSS uppercase styling on the logo wordmark is fine; the underlying text must be 
 ## Claims policy
 - No superlatives (best, leading, top, #1, fastest) unless they come with a cited source.
 - Every number (users, clients, years, uptime) needs a source the owner can show. Unverified numbers do not ship.
-- Health and education wording: never "verified doctors" without a documented verification process; never imply a degree is offered ("BAMS study resources", not "study BAMS").
 - Use "Built and run by us" for our own platforms. Never present our own products as client work.
+
+## Separate brands (DdotsMediaJobs, AyurConnect, Askvyo, ddotsmediahr.com)
+- These are separate projects with their own brands. On ddotsmedia.com they appear only as work we built and run.
+- Describe them by name and one neutral category line (for example "AyurConnect: Ayurveda platform"), never by their own marketing claims.
+- Never state their pricing ("free"), features, user numbers or promises on ddotsmedia.com; those belong on their own sites and may change.
+- Keep the focus on Ddotsmedia: what we built, the stack and our role, not the product's offer.
