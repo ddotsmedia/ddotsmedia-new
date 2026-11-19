@@ -22,3 +22,9 @@ export function optimizedUrl(url: string | null | undefined, width: 384 | 640 | 
   if (!url.startsWith("/") || url.startsWith("/_next/") || /\.(svg|gif)(\?|$)/i.test(url)) return url;
   return `/_next/image?url=${encodeURIComponent(url)}&w=${width}&q=75`;
 }
+
+/** srcset for an optimizedUrl() result, so phones pick a narrower file (e.g. 640 instead of 828). */
+export function optimizedSrcSet(url: string | null | undefined, widths: (384 | 640 | 828 | 1080)[] = [640, 828]): string | undefined {
+  if (!url || !url.startsWith("/_next/image")) return undefined;
+  return widths.map((w) => `${url.replace(/([?&])w=\d+/, `$1w=${w}`)} ${w}w`).join(", ");
+}

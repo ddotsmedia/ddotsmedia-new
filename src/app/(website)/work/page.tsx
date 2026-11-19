@@ -9,6 +9,7 @@ import { FeatureCard } from "@/components/ui/card";
 import { ProjectCard } from "@/components/work/project-card";
 import { FilterChips } from "@/components/work/filter-chips";
 import { Reveal } from "@/components/ui/reveal";
+import { cn } from "@/lib/utils";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
@@ -66,13 +67,22 @@ export default async function WorkPage() {
             </FeatureCard>
           ) : (
             <div className="grid gap-6 md:grid-cols-3">
-              {projects.map((p, i) => (
-                <Reveal key={p.id} delay={(i % 3) * 0.06} className={i === 0 ? "md:col-span-2" : undefined}>
-                  <div className="h-full">
-                    <ProjectCard project={toCardData(p)} wide={i === 0} />
+              {projects.map((p, i) =>
+                // First row is visible on load (the phone LCP): CSS fade so it paints before hydration; later rows reveal on scroll.
+                i < 2 ? (
+                  <div key={p.id} className={cn("hero-fade", i === 0 && "md:col-span-2")} style={{ animationDelay: `${i * 60}ms` }}>
+                    <div className="h-full">
+                      <ProjectCard project={toCardData(p)} wide={i === 0} />
+                    </div>
                   </div>
-                </Reveal>
-              ))}
+                ) : (
+                  <Reveal key={p.id} delay={(i % 3) * 0.06}>
+                    <div className="h-full">
+                      <ProjectCard project={toCardData(p)} wide={false} />
+                    </div>
+                  </Reveal>
+                ),
+              )}
             </div>
           )}
         </div>

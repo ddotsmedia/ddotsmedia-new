@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, Globe } from "lucide-react";
 import { FeatureCard } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
+import { optimizedSrcSet } from "@/components/work/media";
 
 export interface ProjectCardData {
   slug: string;
@@ -65,7 +66,7 @@ export function ProjectCard({ project, wide = false }: { project: ProjectCardDat
                   {domain && <span className="ml-2 truncate font-mono text-xs text-white/60">{domain}</span>}
                 </div>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={desktop} alt={`${project.title} website`} loading={wide ? "eager" : "lazy"} fetchPriority={wide ? "high" : "auto"} decoding="async" className="showcase-shot h-[calc(100%-1.75rem)] w-full object-cover" />
+                <img src={desktop} srcSet={optimizedSrcSet(desktop)} sizes="(max-width: 767px) 92vw, (max-width: 1279px) 60vw, 760px" alt={`${project.title} website`} loading={wide ? "eager" : "lazy"} fetchPriority={wide ? "high" : "auto"} decoding="async" className="showcase-shot h-[calc(100%-1.75rem)] w-full object-cover" />
               </div>
               {project.mobileShot && (
                 <div className={cn("absolute bottom-[-10%] right-4 aspect-[9/19] overflow-hidden rounded-[1.1rem] border-[5px] border-[#1d2b29] bg-ink shadow-[0_18px_40px_rgb(0_0_0/0.55)] transition-transform duration-slow ease-soft group-hover:-translate-y-2", wide ? "w-[22%] md:w-[15%]" : "w-[28%]")}>
