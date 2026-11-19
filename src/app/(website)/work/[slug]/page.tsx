@@ -98,7 +98,7 @@ export default async function ProjectPage({ params }: Props) {
             <DeviceStage
               desktopSrc={optimizedUrl(mediaUrl(project.desktopShot as never), 1080)}
               mobileSrc={optimizedUrl(mediaUrl(project.mobileShot as never), 384)}
-              alt={`${project.title} website`}
+              alt={`${project.title} website screenshot`}
               title={project.liveUrl ?? project.title}
               priority
             />
@@ -166,7 +166,7 @@ export default async function ProjectPage({ params }: Props) {
             labelledBy="project-cta-heading"
             title={<>Have a similar project?</>}
             body={`Tell us what you need and we will discuss how ${siteConfig.name} can approach it.`}
-            primary={{ href: "/request-a-quote", label: "Request a Quote" }}
+            primary={{ href: "/request-a-quote", label: "Get a quote" }}
             secondary={{ href: "/work", label: "All work" }}
           />
         </div>

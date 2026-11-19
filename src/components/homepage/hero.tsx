@@ -38,7 +38,6 @@ async function heroProjects() {
 export async function Hero() {
   const projects = await heroProjects();
   const showcase: HeroShowcaseItem[] = projects.filter((p) => p.desktop);
-  const names = projects.slice(0, 3).map((p) => p.title);
   const phone = siteConfig.phone;
   const phoneLabel = phone.replace(/^\+971(\d{2})(\d{3})(\d{4})$/, "+971 $1 $2 $3");
   return (
@@ -65,21 +64,19 @@ export async function Hero() {
       />
       <div className="container relative grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16 2xl:grid-cols-[1.1fr_1fr]">
         <div className="min-w-0">
-          <p className="hero-fade mb-5 text-sm font-medium text-white/60">Ddotsmedia Technologies LLC · UAE</p>
+          <p className="hero-fade mb-5 text-sm font-medium text-white/60">Ddotsmedia · Abu Dhabi, UAE</p>
 
-          <Heading as="h1" id="hero-heading" size="display" className="mb-6 max-w-[16ch]">
-            <HeroWords segments={[{ text: "Websites, apps and IT" }, { text: "for UAE businesses", accent: true }]} />
+          <Heading as="h1" id="hero-heading" size="display" className="mb-6 max-w-[20ch]">
+            <HeroWords segments={[{ text: "We build software for UAE businesses —" }, { text: "and run our own platforms to prove it.", accent: true }]} />
           </Heading>
           <div className="hero-fade hero-fade-d2">
 
           <p className="mb-4 max-w-[48ch] text-base leading-relaxed text-white/75 sm:text-lg">
             We design and build websites, mobile apps, online stores and business software, and set up the IT around them: networks, CCTV and business email.
           </p>
-          {names.length > 0 && (
-            <p className="mb-8 max-w-[48ch] text-sm leading-relaxed text-white/55 lg:mb-10">
-              Live projects include {names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}` : names[0]}.
-            </p>
-          )}
+          <p className="mb-8 max-w-[48ch] text-sm leading-relaxed text-white/55 lg:mb-10">
+            Built and run by us: DdotsMediaJobs, AyurConnect and Askvyo.
+          </p>
 
           <div className="mb-6 grid grid-cols-1 gap-3 min-[380px]:grid-cols-2 sm:flex sm:flex-wrap">
             <Link

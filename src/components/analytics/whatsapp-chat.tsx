@@ -81,7 +81,7 @@ export function WhatsAppChat({ number }: { number: string }) {
         >
           <div className="flex items-center gap-3 bg-[#075e54] px-4 py-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo-mark.svg" alt="" width={36} height={36} className="size-9 rounded-full bg-white/10" />
+            <img src="/logo-mark.svg" alt="" aria-hidden="true" width={36} height={36} className="size-9 rounded-full bg-white/10" />
             <div className="min-w-0 flex-1">
               <div className="text-sm font-bold">Ddotsmedia</div>
               <div className="text-xs text-white/75">Chat with our team on WhatsApp</div>
@@ -139,7 +139,7 @@ export function WhatsAppChat({ number }: { number: string }) {
           <button type="button" onClick={dismissTeaser} aria-label="Dismiss" className="absolute -top-2 -left-2 rounded-full bg-slate-700 p-0.5 text-white">
             <X className="size-3.5" aria-hidden="true" />
           </button>
-          Need a website, app or IT help? <button type="button" onClick={() => { dismissTeaser(); setOpen(true); }} className="font-bold text-[#128c7e] underline-offset-2 hover:underline">Chat with us</button>
+          Need a website or app? <button type="button" onClick={() => { dismissTeaser(); setOpen(true); }} className="font-bold text-[#128c7e] underline-offset-2 hover:underline">Chat on WhatsApp</button>
         </div>
       )}
 

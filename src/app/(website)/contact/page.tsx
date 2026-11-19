@@ -46,7 +46,7 @@ export default async function ContactPage() {
                 <h2 className="font-semibold text-slate-900 mb-4">Other Ways to Reach Us</h2>
                 <div className="space-y-3 text-slate-600">
                   <p><span className="font-medium">Email:</span> info@ddotsmedia.com</p>
-                  <p><span className="font-medium">Location:</span> United Arab Emirates</p>
+                  <p><span className="font-medium">Location:</span> Abu Dhabi, United Arab Emirates</p>
                   {contact?.phone && <p><span className="font-medium">Phone:</span> {contact.phone}</p>}
                   {contact?.whatsapp && <p><span className="font-medium">WhatsApp:</span> {contact.whatsapp}</p>}
                   {address && <p><span className="font-medium">Address:</span> {address}</p>}
@@ -58,8 +58,7 @@ export default async function ContactPage() {
                 <h3 className="font-semibold text-slate-900 mb-3">Quick Links</h3>
                 <ul className="space-y-1 text-sm">
                   {[
-                    { label: "Request a Quote", href: "/request-a-quote" },
-                    { label: "Book a Consultation", href: "/book-a-consultation" },
+                    { label: "Get a quote", href: "/request-a-quote" },
                   ].map((l) => (
                     <li key={l.href}>
                       <a href={l.href} className="inline-block py-1.5 text-teal-700 underline-offset-2 hover:underline">{l.label}</a>

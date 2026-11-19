@@ -32,20 +32,19 @@ export const siteConfig = {
 
   // Footer links
   footer: {
-    services: [{ label: "All Services", href: "/services" }],
+    services: [{ label: "All services", href: "/services" }],
     company: [
-      { label: "About Us", href: "/about" },
+      { label: "About us", href: "/about" },
       { label: "Work", href: "/work" },
     ],
     legal: [
-      { label: "Privacy Policy", href: "/privacy-policy" },
-      { label: "Terms & Conditions", href: "/terms-and-conditions" },
-      { label: "Cookie Policy", href: "/cookie-policy" },
+      { label: "Privacy policy", href: "/privacy-policy" },
+      { label: "Terms and conditions", href: "/terms-and-conditions" },
+      { label: "Cookie policy", href: "/cookie-policy" },
     ],
     contact: [
-      { label: "Contact Us", href: "/contact" },
-      { label: "Request a Quote", href: "/request-a-quote" },
-      { label: "Book Consultation", href: "/book-a-consultation" },
+      { label: "Contact us", href: "/contact" },
+      { label: "Get a quote", href: "/request-a-quote" },
     ],
   },
 };

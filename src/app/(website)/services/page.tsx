@@ -43,7 +43,7 @@ export default async function ServicesPage() {
             Our services
           </Heading>
           <p className="max-w-2xl text-lg leading-relaxed text-white/65">
-            Software we build, IT we set up and look after, and marketing that brings customers in.
+            Custom websites, apps and business software, with the hosting, IT and support to keep them running.
           </p>
         </div>
       </section>
@@ -105,7 +105,8 @@ export default async function ServicesPage() {
             labelledBy="services-cta-heading"
             title={<>Not sure what you need?</>}
             body="We are happy to discuss your situation and recommend the right approach, with no obligation."
-            primary={{ href: "/book-a-consultation", label: "Book a Free Consultation" }}
+            primary={{ href: "/request-a-quote", label: "Get a quote" }}
+            secondary={{ href: "https://wa.me/971509379212", label: "Chat on WhatsApp" }}
           />
         </div>
       </Section>

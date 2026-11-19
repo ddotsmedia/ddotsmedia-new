@@ -33,6 +33,7 @@ export function CtaBand({ eyebrow, title, body, primary, secondary, className, l
           {secondary && (
             <Link
               href={secondary.href}
+              {...(/^https?:/.test(secondary.href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               className="inline-flex items-center gap-2 rounded-tile border border-white/20 px-7 py-3.5 text-sm font-semibold text-white/80 transition-colors duration-base ease-soft hover:border-white/40 hover:text-white"
             >
               {secondary.label}

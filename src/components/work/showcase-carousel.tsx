@@ -110,7 +110,7 @@ export function ShowcaseCarousel({ items }: { items: ShowcaseItem[] }) {
                 View case study <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
             </div>
-            <DeviceStage desktopSrc={item.desktopSrc} mobileSrc={item.mobileSrc} alt={`${item.title} website`} title={item.slug} />
+            <DeviceStage desktopSrc={item.desktopSrc} mobileSrc={item.mobileSrc} alt={`${item.title} website screenshot`} title={item.slug} />
           </motion.article>
         </AnimatePresence>
       </div>

@@ -13,7 +13,7 @@ export function CtaSection() {
           title="Have a project in mind?"
           body="Tell us what you need, or call or WhatsApp us."
           primary={{ href: "/request-a-quote", label: "Get a quote" }}
-          secondary={{ href: "/book-a-consultation", label: "Book a free consultation" }}
+          secondary={{ href: "https://wa.me/971509379212", label: "Chat on WhatsApp" }}
           />
         </Reveal>
       </div>
