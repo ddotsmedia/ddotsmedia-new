@@ -5,9 +5,9 @@ import { getSiteSettings } from "@/lib/site-settings";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
-  title: "Book a Free IT & Software Consultation",
+  title: "Book an IT & Software Consultation",
   description:
-    "Book a free, no-obligation consultation about your website, app, ERP/CRM or IT project with Ddotsmedia in the UAE.",
+    "Book a consultation about your website, app, ERP/CRM or IT project with Ddotsmedia in the UAE.",
   path: "/book-a-consultation",
   keywords: ["free IT consultation UAE", "software consultation Abu Dhabi", "digital transformation consultation Dubai"],
 });
@@ -26,8 +26,8 @@ export default async function BookConsultationPage() {
     <>
       <section className="pt-36 pb-16 bg-teal-950 text-white">
         <div className="container max-w-3xl">
-          <Badge className="mb-4 bg-cyan-500/20 text-cyan-300 border-cyan-500/30">Free Consultation</Badge>
-          <h1 className="text-heading-1 font-bold text-white mb-5">Book a Free Consultation</h1>
+          <Badge className="mb-4 bg-cyan-500/20 text-cyan-300 border-cyan-500/30">Consultation</Badge>
+          <h1 className="text-heading-1 font-bold text-white mb-5">Book a consultation</h1>
           <p className="text-white/70 text-xl leading-relaxed">
             A free call to talk through your project or IT problem and what it would take to solve it.
           </p>

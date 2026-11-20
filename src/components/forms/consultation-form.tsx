@@ -99,7 +99,6 @@ export function ConsultationForm() {
           <option>Improving existing systems</option>
           <option>IT infrastructure or support</option>
           <option>Digital marketing or SEO</option>
-          <option>HR and recruitment</option>
           <option>Not sure — just exploring options</option>
         </select>
         {errors.topic && <p className="text-xs text-red-600" role="alert">{errors.topic.message}</p>}
