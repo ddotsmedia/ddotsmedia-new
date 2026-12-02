@@ -19,6 +19,8 @@ export async function FeaturedWork() {
     desktopSrc: optimizedUrl(shotUrl(p, "desktop"), 1080),
     mobileSrc: optimizedUrl(shotUrl(p, "mobile"), 384),
   }));
+  // Projects with a screenshot lead, so the first slide is never an empty "Preview coming soon" frame.
+  items.sort((a, b) => Number(!a.desktopSrc) - Number(!b.desktopSrc));
 
   return (
     <Section tone="ink" labelledBy="featured-work-heading">
