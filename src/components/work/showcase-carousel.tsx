@@ -51,6 +51,14 @@ export function ShowcaseCarousel({ items }: { items: ShowcaseItem[] }) {
     return () => window.clearTimeout(t);
   }, [index, paused, n, go]);
 
+  // Warm the next two slides' screenshots while the current one shows, so they appear instantly on change.
+  useEffect(() => {
+    for (const k of [1, 2, -1]) {
+      const it = items[(index + k + n) % n];
+      for (const src of [it?.desktopSrc, it?.mobileSrc]) if (src) new Image().src = src;
+    }
+  }, [index, items, n]);
+
   if (n === 0) return null;
   const item = items[index] ?? items[0]!;
 
