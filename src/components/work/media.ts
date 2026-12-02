@@ -19,7 +19,10 @@ export function mediaSizeUrl(m: unknown, size: "thumbnail" | "card" | "hero"): s
  */
 export function optimizedUrl(url: string | null | undefined, width: 384 | 640 | 828 | 1080): string | null {
   if (!url) return null;
-  if (!url.startsWith("/") || url.startsWith("/_next/") || /\.(svg|gif)(\?|$)/i.test(url)) return url;
+  if (/\.(svg|gif)(\?|$)/i.test(url)) return url;
+  if (url.startsWith("/_next/")) return url;
+  // Pass through non-local URLs unless they are from our own CMS (ddotsmedia.com) which is in remotePatterns
+  if (!url.startsWith("/") && !url.includes("ddotsmedia.com")) return url;
   return `/_next/image?url=${encodeURIComponent(url)}&w=${width}&q=75`;
 }
 

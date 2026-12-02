@@ -36,6 +36,7 @@ export interface Project {
   poster?: MediaDoc | number | string | null;
   featured?: boolean | null;
   siteFavicon?: string | null;
+  screenshotPath?: string | null;
   industries?: (Industry | number | string)[] | null;
   relatedServices?: ({ id: number | string; slug: string; title: string } | number | string)[] | null;
   technologies?: { name: string; role?: string | null }[] | null;
