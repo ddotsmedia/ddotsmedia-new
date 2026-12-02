@@ -1,6 +1,7 @@
 import { getApprovedProjects } from "@/lib/work";
+import { shotUrl } from "@/lib/showcase-shot";
 import { publicSummary, toCardData } from "@/lib/work-cards";
-import { mediaUrl, optimizedUrl } from "@/components/work/media";
+import { optimizedUrl } from "@/components/work/media";
 import { Section } from "@/components/ui/section";
 import { Heading } from "@/components/ui/heading";
 import { ShowcaseCarousel, type ShowcaseItem } from "@/components/work/showcase-carousel";
@@ -15,8 +16,8 @@ export async function FeaturedWork() {
     title: p.title,
     summary: publicSummary(p.summary),
     industry: toCardData(p).industry ?? null,
-    desktopSrc: optimizedUrl(mediaUrl(p.desktopShot as never), 1080),
-    mobileSrc: optimizedUrl(mediaUrl(p.mobileShot as never), 384),
+    desktopSrc: optimizedUrl(shotUrl(p, "desktop"), 1080),
+    mobileSrc: optimizedUrl(shotUrl(p, "mobile"), 384),
   }));
 
   return (

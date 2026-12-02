@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { shotUrl } from "@/lib/showcase-shot";
 import { ArrowRight, Phone } from "lucide-react";
 import { Heading } from "@/components/ui/heading";
 import { HeroWords } from "@/components/ui/hero-intro";
@@ -26,8 +27,8 @@ async function heroProjects() {
       slug: p.slug,
       title: p.title,
       domain: host(p.liveUrl),
-      desktop: optimizedUrl(mediaUrl(p.desktopShot as never) ?? mediaUrl(p.poster as never), 828),
-      mobile: optimizedUrl(mediaUrl(p.mobileShot as never), 384),
+      desktop: optimizedUrl(shotUrl(p, "desktop") ?? mediaUrl(p.poster as never), 828),
+      mobile: optimizedUrl(shotUrl(p, "mobile"), 384),
       thumb: mediaSizeUrl(p.poster ?? p.previewImage, "thumbnail"),
     }));
   } catch {

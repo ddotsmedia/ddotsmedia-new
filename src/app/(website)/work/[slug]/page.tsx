@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { shotUrl } from "@/lib/showcase-shot";
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -96,8 +97,8 @@ export default async function ProjectPage({ params }: Props) {
               )}
             </div>
             <DeviceStage
-              desktopSrc={optimizedUrl(mediaUrl(project.desktopShot as never), 1080)}
-              mobileSrc={optimizedUrl(mediaUrl(project.mobileShot as never), 384)}
+              desktopSrc={optimizedUrl(shotUrl(project, "desktop"), 1080)}
+              mobileSrc={optimizedUrl(shotUrl(project, "mobile"), 384)}
               alt={`${project.title} website screenshot`}
               title={project.liveUrl ?? project.title}
               priority
