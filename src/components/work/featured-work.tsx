@@ -6,9 +6,9 @@ import { Section } from "@/components/ui/section";
 import { Heading } from "@/components/ui/heading";
 import { ShowcaseCarousel, type ShowcaseItem } from "@/components/work/showcase-carousel";
 
-/** Homepage showcase. Renders nothing when there are no approved featured projects. */
+/** Homepage showcase — shows all client-approved projects, screenshot-first, capped at 10 slides. */
 export async function FeaturedWork() {
-  const projects = await getApprovedProjects({ featuredOnly: true });
+  const projects = await getApprovedProjects();
   if (projects.length === 0) return null;
 
   const items: ShowcaseItem[] = projects.map((p) => ({
@@ -19,8 +19,12 @@ export async function FeaturedWork() {
     desktopSrc: optimizedUrl(shotUrl(p, "desktop"), 1080),
     mobileSrc: optimizedUrl(shotUrl(p, "mobile"), 384),
   }));
-  // Projects with a screenshot lead, so the first slide is never an empty "Preview coming soon" frame.
+
+  // Projects with a screenshot lead; drop projects with no image at all; cap at 10 slides.
   items.sort((a, b) => Number(!a.desktopSrc) - Number(!b.desktopSrc));
+  const slides = items.filter((it) => it.desktopSrc !== null).slice(0, 10);
+
+  if (slides.length === 0) return null;
 
   return (
     <Section tone="ink" labelledBy="featured-work-heading">
@@ -28,7 +32,7 @@ export async function FeaturedWork() {
         <div className="mb-14 max-w-2xl">
           <Heading id="featured-work-heading">Our work</Heading>
         </div>
-        <ShowcaseCarousel items={items} />
+        <ShowcaseCarousel items={slides} />
       </div>
     </Section>
   );
