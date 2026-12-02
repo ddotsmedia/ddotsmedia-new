@@ -19,7 +19,7 @@ export default function AboutPage() {
       {/* Hero */}
       <section className="pt-36 pb-16 bg-teal-950 text-white">
         <div className="container">
-          <Badge className="mb-4 bg-teal-600/20 text-teal-300 border-teal-600/30">About Us</Badge>
+          <Badge className="mb-4 bg-teal-600/20 text-teal-300 border-teal-600/30">About us</Badge>
           <h1 className="text-heading-1 font-bold text-white mb-5 max-w-3xl">
             Ddotsmedia Technologies LLC
           </h1>
@@ -51,7 +51,7 @@ export default function AboutPage() {
                 {[
                   { title: "Software & Digital Product Development", desc: "Websites, web and mobile apps, SaaS platforms, ERP systems, custom software and UI/UX design." },
                   { title: "IT Infrastructure & Managed Services", desc: "IT support, hardware and networking, CCTV, cloud and DevOps, automation and professional business email." },
-                  { title: "Digital Growth & Business Services", desc: "E-commerce, CRM, SEO, social media marketing, HR consultancy and recruitment." },
+                  { title: "Digital Growth & Business Services", desc: "E-commerce, CRM, SEO and social media marketing." },
                 ].map((div) => (
                   <div key={div.title} className="border-l-2 border-teal-600 pl-4">
                     <h4 className="font-medium text-slate-900 mb-1">{div.title}</h4>
@@ -71,7 +71,7 @@ export default function AboutPage() {
           <p className="text-slate-500 mb-6">Tell us what you need, or call or WhatsApp us.</p>
           <div className="flex flex-wrap gap-3 justify-center">
             <Button asChild>
-              <Link href="/contact">Contact Us <ArrowRight className="h-4 w-4" /></Link>
+              <Link href="/contact">Contact us <ArrowRight className="h-4 w-4" /></Link>
             </Button>
             <Button asChild variant="outline">
               <Link href="/work">View Our Work</Link>

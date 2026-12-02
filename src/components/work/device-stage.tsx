@@ -105,7 +105,7 @@ export function DeviceStage({
             {/* Screen height follows the frame width (~9:19), so the phone never towers over the text or header. */}
             <DeviceMockup variant="phone" className="w-full max-w-none rounded-[1.4rem] border-[5px] lg:rounded-[1.8rem] lg:border-[7px]" screenClassName="h-[180px] rounded-[1.1rem] sm:h-[235px] lg:h-[360px] lg:rounded-[1.4rem]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={mobileSrc} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover object-top" />
+              <img src={mobileSrc} alt="" aria-hidden="true" loading="lazy" decoding="async" className="h-full w-full object-cover object-top" />
             </DeviceMockup>
           </div>
         )}

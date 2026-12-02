@@ -75,7 +75,7 @@ export function HeroShowcase({ items }: { items: HeroShowcaseItem[] }) {
               </div>
               {it.desktop && near(i) && (
                 /* eslint-disable-next-line @next/next/no-img-element */
-                <img src={it.desktop} alt={`${it.title} website`} style={it.thumb ? { backgroundImage: `url(${it.thumb})` } : undefined} loading={i === 0 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : "auto"} decoding="async" className="hero-shot h-[calc(100%-2rem)] w-full bg-cover bg-top object-cover" />
+                <img src={it.desktop} alt={`${it.title} website screenshot`} style={it.thumb ? { backgroundImage: `url(${it.thumb})` } : undefined} loading={i === 0 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : "auto"} decoding="async" className="hero-shot h-[calc(100%-2rem)] w-full bg-cover bg-top object-cover" />
               )}
               {/* Far slides show only the small thumbnail, so a slide is never blank when it comes round. */}
               {it.desktop && !near(i) && it.thumb && <div className="h-[calc(100%-2rem)] w-full bg-cover bg-top" style={{ backgroundImage: `url(${it.thumb})` }} />}
@@ -84,7 +84,7 @@ export function HeroShowcase({ items }: { items: HeroShowcaseItem[] }) {
             {it.mobile && near(i) && (
               <div className="absolute -bottom-4 right-0 aspect-[9/19] w-[26%] overflow-hidden rounded-[1rem] border-[4px] lg:-bottom-6 lg:rounded-[1.4rem] lg:border-[6px] border-[#1d2b29] bg-ink shadow-[0_24px_50px_rgb(0_0_0/0.6)]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={it.mobile} alt="" style={it.thumb ? { backgroundImage: `url(${it.thumb})` } : undefined} loading="lazy" decoding="async" className="hero-shot size-full bg-cover bg-top object-cover" />
+                <img src={it.mobile} alt="" aria-hidden="true" style={it.thumb ? { backgroundImage: `url(${it.thumb})` } : undefined} loading="lazy" decoding="async" className="hero-shot size-full bg-cover bg-top object-cover" />
               </div>
             )}
           </div>
@@ -134,7 +134,7 @@ export function HeroProjectStrip({ items }: { items: { slug: string; title: stri
             <Link href={`/work/${it.slug}`} className="block overflow-hidden rounded-xl border border-white/12 bg-deep">
               {it.thumb && (
                 /* eslint-disable-next-line @next/next/no-img-element */
-                <img src={it.thumb} alt="" width={160} height={100} loading="lazy" decoding="async" className="aspect-[16/10] w-full object-cover object-top" />
+                <img src={it.thumb} alt="" aria-hidden="true" width={160} height={100} loading="lazy" decoding="async" className="aspect-[16/10] w-full object-cover object-top" />
               )}
               <span className="block truncate px-3 py-2 text-xs font-semibold text-white">{it.title}</span>
             </Link>

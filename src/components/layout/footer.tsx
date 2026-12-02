@@ -26,13 +26,13 @@ export async function Footer() {
               <Logo size="lg" />
             </div>
             <p className="text-white/60 text-sm leading-relaxed mb-5 max-w-xs">
-              Websites, apps, IT and digital marketing for businesses in the UAE.
+              Software, apps and IT for businesses in the UAE.
             </p>
             {/* Contact — populated from CMS in production; placeholder shown */}
             <div className="space-y-1 text-sm text-white/60">
               <div className="flex items-start gap-2">
                 <MapPin className="h-4 w-4 mt-0.5 shrink-0 text-teal-400" />
-                <span>United Arab Emirates</span>
+                <span>Abu Dhabi, United Arab Emirates</span>
               </div>
               <div className="flex items-center gap-2">
                 <Mail className="h-4 w-4 shrink-0 text-teal-400" />
@@ -91,7 +91,7 @@ export async function Footer() {
 
           {/* Contact */}
           <div>
-            <h3 className="text-sm font-semibold text-white mb-4">Get in Touch</h3>
+            <h3 className="text-sm font-semibold text-white mb-4">Get in touch</h3>
             <ul className="space-y-1">
               {siteConfig.footer.contact.map((link) => (
                 <li key={link.href}>

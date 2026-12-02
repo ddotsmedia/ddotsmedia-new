@@ -34,8 +34,8 @@ const divisions = [
     icon: TrendingUp,
     badge: "Grow",
     title: "Digital Growth & Business Services",
-    description: "E-commerce, CRM, SEO and social media marketing, plus HR consultancy and recruitment to help your business expand.",
-    extra: ["HR & Recruitment"],
+    description: "E-commerce, CRM, SEO and social media marketing to help your business grow.",
+    extra: [] as string[],
     tile: "bg-success/15 text-success",
     dot: "bg-success",
   },
@@ -71,7 +71,7 @@ export async function ServicesSection() {
             What we do
           </Heading>
           <p className="text-base leading-relaxed text-white/60 md:text-lg">
-            Software we build, IT we set up and look after, and marketing that brings customers in.
+            Custom websites, apps and business software, with the hosting, IT and support to keep them running.
           </p>
         </div>
 

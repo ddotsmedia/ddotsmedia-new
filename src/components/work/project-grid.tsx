@@ -21,7 +21,7 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
               <FeatureCard className="flex h-full flex-col overflow-hidden p-0">
                 {img ? (
                   /* eslint-disable-next-line @next/next/no-img-element */
-                  <img src={img} alt="" loading="lazy" className="aspect-[16/10] w-full border-b border-white/10 object-cover object-top" />
+                  <img src={img} alt="" aria-hidden="true" loading="lazy" className="aspect-[16/10] w-full border-b border-white/10 object-cover object-top" />
                 ) : (
                   <div className="aspect-[16/10] border-b border-white/10 bg-deep" aria-hidden="true" />
                 )}

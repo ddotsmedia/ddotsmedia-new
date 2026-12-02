@@ -56,6 +56,8 @@ export default async function ServicePage({ params }: Props) {
   const service = await getLiveServiceBySlug(slug);
   if (!service) notFound();
   // Old CMS default pointed at a route that never existed.
+  // Brand CTA wording is "Get a quote" (docs/brand-voice.md); custom CMS labels still win.
+  const ctaLabel = !service.ctaLabel || /^get a quote$/i.test(service.ctaLabel.trim()) ? "Get a quote" : service.ctaLabel;
   const ctaHref = !service.ctaHref || service.ctaHref === "/get-a-quote" ? "/request-a-quote" : service.ctaHref;
 
   const [settings, faqs, caseStudies] = await Promise.all([
@@ -127,7 +129,7 @@ export default async function ServicePage({ params }: Props) {
                 href={ctaHref}
                 className="inline-flex items-center gap-2 rounded-tile bg-teal-600 px-7 py-3.5 text-sm font-bold text-white transition-colors duration-base ease-soft hover:bg-teal-500"
               >
-                {service.ctaLabel || "Get a Quote"} <ArrowRight className="size-4" aria-hidden="true" />
+                {ctaLabel} <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
               {whatsapp && (
                 <a
@@ -172,7 +174,7 @@ export default async function ServicePage({ params }: Props) {
           <div className="container">
             <div className="mb-14 max-w-2xl">
               <Eyebrow className="mb-5">What we build</Eyebrow>
-              <Heading id="build-heading">What we deliver for {service.title}</Heading>
+              <Heading id="build-heading">What we deliver for {lowerTitle(service.title)}</Heading>
             </div>
             {deliverables.length > 0 && (
               <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -209,7 +211,7 @@ export default async function ServicePage({ params }: Props) {
           <div className="container">
             <div className="mb-10 max-w-2xl">
               <Eyebrow className="mb-5">Tech stack</Eyebrow>
-              <Heading id="stack-heading">Tools we use for {service.title.toLowerCase()}</Heading>
+              <Heading id="stack-heading">Tools we use for {lowerTitle(service.title)}</Heading>
             </div>
             <LogoWall items={techStack} className="sm:grid-cols-3 lg:grid-cols-4" />
           </div>
@@ -255,17 +257,18 @@ export default async function ServicePage({ params }: Props) {
           <CtaBand
             eyebrow="Start Today"
             labelledBy="service-cta-heading"
-            title={<>Talk to us about {service.title}</>}
+            title={<>Talk to us about {lowerTitle(service.title)}</>}
             body="Tell us about your project and we will discuss the right approach for your business in the UAE."
-            primary={{ href: ctaHref, label: service.ctaLabel || "Get a Quote" }}
-            secondary={
-              whatsapp
-                ? { href: `https://wa.me/${whatsapp}`, label: "Chat on WhatsApp" }
-                : { href: "/book-a-consultation", label: "Book a Consultation" }
-            }
+            primary={{ href: ctaHref, label: ctaLabel }}
+            secondary={{ href: whatsapp ? `https://wa.me/${whatsapp}` : "https://wa.me/971509379212", label: "Chat on WhatsApp" }}
           />
         </div>
       </Section>
     </>
   );
+}
+
+// Lower-case a title for mid-sentence use, keeping acronyms (SEO, ERP, UI/UX).
+function lowerTitle(t: string) {
+  return t.split(" ").map((w) => (/[A-Z]{2,}/.test(w) ? w : w.toLowerCase())).join(" ");
 }

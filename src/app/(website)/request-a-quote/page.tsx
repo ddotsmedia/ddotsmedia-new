@@ -5,7 +5,7 @@ import { getLiveServices } from "@/lib/services";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
-  title: "Request a Quote — Website & App Development",
+  title: "Get a quote — Website & App Development",
   description:
     "Share your project requirements and get a tailored proposal for website, mobile app, e-commerce or custom software development in the UAE.",
   path: "/request-a-quote",

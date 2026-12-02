@@ -27,7 +27,7 @@ export default async function ContactPage() {
         <div className="container">
           <Badge className="mb-4 bg-teal-600/20 text-teal-300 border-teal-600/30">Contact</Badge>
           <h1 className="text-heading-1 font-bold text-white mb-5 max-w-2xl">
-            Let&apos;s Start a Conversation
+            Let&apos;s start a conversation
           </h1>
           <p className="text-white/70 text-xl max-w-xl leading-relaxed">
             Tell us about your project or business challenge. We&apos;ll respond within one business day.
@@ -43,10 +43,10 @@ export default async function ContactPage() {
             </div>
             <div className="lg:col-span-2 space-y-6">
               <div>
-                <h2 className="font-semibold text-slate-900 mb-4">Other Ways to Reach Us</h2>
+                <h2 className="font-semibold text-slate-900 mb-4">Other ways to reach us</h2>
                 <div className="space-y-3 text-slate-600">
                   <p><span className="font-medium">Email:</span> info@ddotsmedia.com</p>
-                  <p><span className="font-medium">Location:</span> United Arab Emirates</p>
+                  <p><span className="font-medium">Location:</span> Abu Dhabi, United Arab Emirates</p>
                   {contact?.phone && <p><span className="font-medium">Phone:</span> {contact.phone}</p>}
                   {contact?.whatsapp && <p><span className="font-medium">WhatsApp:</span> {contact.whatsapp}</p>}
                   {address && <p><span className="font-medium">Address:</span> {address}</p>}
@@ -58,8 +58,7 @@ export default async function ContactPage() {
                 <h3 className="font-semibold text-slate-900 mb-3">Quick Links</h3>
                 <ul className="space-y-1 text-sm">
                   {[
-                    { label: "Request a Quote", href: "/request-a-quote" },
-                    { label: "Book a Consultation", href: "/book-a-consultation" },
+                    { label: "Get a quote", href: "/request-a-quote" },
                   ].map((l) => (
                     <li key={l.href}>
                       <a href={l.href} className="inline-block py-1.5 text-teal-700 underline-offset-2 hover:underline">{l.label}</a>
