@@ -22,7 +22,7 @@ export async function FeaturedWork() {
 
   // Projects with a screenshot lead; drop projects with no image at all; cap at 10 slides.
   items.sort((a, b) => Number(!a.desktopSrc) - Number(!b.desktopSrc));
-  const slides = items.filter((it) => it.desktopSrc !== null).slice(0, 10);
+  const slides = items.filter((it) => it.desktopSrc !== null);
 
   if (slides.length === 0) return null;
 

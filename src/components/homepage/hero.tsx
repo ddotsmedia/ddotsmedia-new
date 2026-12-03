@@ -26,7 +26,7 @@ async function heroProjects() {
     const list = [
       ...all.filter((p) => p.featured),
       ...all.filter((p) => !p.featured),
-    ].slice(0, 6);
+    ];
     return list.map((p) => ({
       slug: p.slug,
       title: p.title,
