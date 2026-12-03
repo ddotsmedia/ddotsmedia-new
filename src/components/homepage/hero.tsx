@@ -18,11 +18,15 @@ const host = (u?: string | null) => {
   }
 };
 
-/** Live projects for the first screen: featured first, else any public project. Never throws. */
+/** Live projects for the first screen: all approved, featured ones first, up to 6. Never throws. */
 async function heroProjects() {
   try {
-    const featured = await getApprovedProjects({ featuredOnly: true });
-    const list = (featured.length ? featured : await getApprovedProjects()).slice(0, 6);
+    const all = await getApprovedProjects();
+    // Sort: featured projects lead, then others; take up to 6.
+    const list = [
+      ...all.filter((p) => p.featured),
+      ...all.filter((p) => !p.featured),
+    ].slice(0, 6);
     return list.map((p) => ({
       slug: p.slug,
       title: p.title,
