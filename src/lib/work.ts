@@ -62,15 +62,16 @@ export type LayoutBlock =
     };
 
 const PUBLISHED = { status: { not_in: ["draft", "internal", "prototype", "archived"] } };
-// Include projects where clientApproved is true OR null (not explicitly hidden).
-// Projects created before defaultValue:true was added have null, not false — equals:true misses them.
-const CLIENT_SHOWN = { or: [{ clientApproved: { equals: true } }, { clientApproved: { exists: false } }] };
+// JS-layer filter: include true + null, exclude only explicitly hidden (false).
+// DB-level not_equals/exists operators handle null inconsistently across PG versions
+// depending on when the column was added; JS filter is always reliable.
+const isShown = (p: { clientApproved?: boolean | null }) => p.clientApproved !== false;
 
 /** Approved, non-archived projects. Optional filters by industry id or service id. */
 export async function getApprovedProjects(filter?: { industryId?: number | string; serviceId?: number | string; featuredOnly?: boolean }): Promise<Project[]> {
   try {
     const payload = await getPayload({ config: configPromise });
-    const and: Record<string, unknown>[] = [CLIENT_SHOWN, PUBLISHED];
+    const and: Record<string, unknown>[] = [PUBLISHED];
     if (filter?.industryId !== undefined) and.push({ industries: { contains: filter.industryId } });
     if (filter?.serviceId !== undefined) and.push({ relatedServices: { contains: filter.serviceId } });
     if (filter?.featuredOnly) and.push({ featured: { equals: true } });
@@ -78,10 +79,12 @@ export async function getApprovedProjects(filter?: { industryId?: number | strin
       collection: "projects",
       where: { and: and as never },
       sort: "-completedYear",
-      limit: 100,
+      limit: 200,
       depth: 1,
     });
-    return result.docs as unknown as Project[];
+    // Filter in JS: show projects unless clientApproved is explicitly false.
+    // Covers true, null, and rows that pre-date the "Show on website" field.
+    return (result.docs as unknown as Project[]).filter(isShown);
   } catch (err) {
     return cmsFallback("project list failed", err, []);
   }
@@ -93,11 +96,12 @@ export async function getApprovedProjectBySlug(slug: string): Promise<Project | 
     const payload = await getPayload({ config: configPromise });
     const result = await payload.find({
       collection: "projects",
-      where: { and: [{ slug: { equals: slug } }, CLIENT_SHOWN, PUBLISHED] as never },
+      where: { and: [{ slug: { equals: slug } }, PUBLISHED] as never },
       limit: 1,
       depth: 2,
     });
-    return (result.docs[0] as unknown as Project) ?? null;
+    const doc = result.docs[0] as unknown as Project | undefined;
+    return doc && isShown(doc) ? doc : null;
   } catch (err) {
     return cmsFallback("project lookup failed", err, null);
   }
