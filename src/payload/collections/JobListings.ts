@@ -1,4 +1,14 @@
-import type { CollectionConfig } from "payload";
+import type { CollectionConfig, BeforeChangeHook } from "payload";
+
+const autoSlug: BeforeChangeHook = ({ data }) => {
+  if (data?.title && !data?.slug) {
+    data.slug = (data.title as string)
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
+  }
+  return data;
+};
 import { publicContentAccess } from "../access";
 
 export const JobListings: CollectionConfig = {
@@ -41,6 +51,14 @@ export const JobListings: CollectionConfig = {
     { name: "salary", type: "text", admin: { description: "Salary range (optional, e.g. AED 8,000 – 12,000/month)" } },
     { name: "featured", type: "checkbox", defaultValue: false },
     { name: "deadline", type: "date" },
+    {
+      name: "applicationUrl",
+      type: "text",
+      admin: { description: "Direct link or mailto: for applications (e.g. mailto:careers@ddotsmedia.com)" },
+    },
   ],
+  hooks: {
+    beforeChange: [autoSlug],
+  },
   timestamps: true,
 };

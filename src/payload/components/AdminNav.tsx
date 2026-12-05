@@ -30,6 +30,7 @@ import {
   ChevronDown,
   ChevronRight,
   Layers,
+  Calculator,
 } from "lucide-react";
 
 // ── Types ──────────────────────────────────────────────────────────────────
@@ -117,6 +118,7 @@ const NAV_GROUPS: NavGroup[] = [
       { label: "Site Settings",    href: "/admin/globals/site-settings",    icon: Settings },
       { label: "Company Settings", href: "/admin/globals/company-settings", icon: Building2 },
       { label: "Stats & Numbers",  href: "/admin/globals/stats-numbers",    icon: BarChart3 },
+      { label: "Estimator Rules",   href: "/admin/globals/estimator-rules",   icon: Calculator },
     ],
   },
   {

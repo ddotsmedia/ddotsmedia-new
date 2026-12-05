@@ -11,7 +11,7 @@ export const FaqItems: CollectionConfig = {
   access: publicContentAccess,
   fields: [
     { name: "question", type: "text", required: true },
-    { name: "answer", type: "textarea", required: true },
+    { name: "answer", type: "richText", required: true },
     {
       name: "category",
       type: "select",

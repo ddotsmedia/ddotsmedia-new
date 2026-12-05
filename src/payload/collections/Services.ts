@@ -112,7 +112,7 @@ export const Services: CollectionConfig = {
     {
       name: "ctaLabel",
       type: "text",
-      defaultValue: "Get a Quote",
+      defaultValue: "Get a quote",
       label: "Call-to-action button label",
     },
     {
