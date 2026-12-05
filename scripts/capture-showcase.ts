@@ -2,8 +2,8 @@
  * Captures showcase assets for approved projects and attaches them via the Payload REST API.
  *
  * Per project (captureStatus pending, or one --id; liveUrl required):
- *   - desktop full-page 1440x900 (capped to 4000px) → WebP
- *   - mobile full-page 390x844 (capped to 4000px) → WebP
+ *   - desktop: viewport screenshot (1440×900) wrapped in a branded browser mockup → WebP
+ *   - mobile: full-page 390x844 (capped to 4000px) → WebP
  *   - 8s smooth-scroll recording at 1280x800 → WebM (VP9, crf 38) + MP4 (H.264, crf 28), each ≤ 1.5 MB
  *   - poster: first video frame → AVIF
  * Uploads each file to /api/media and PATCHes the project (captureStatus done, or failed + captureError).
@@ -95,23 +95,93 @@ async function fullPageWebp(page: Page, out: string): Promise<void> {
   await img.extract({ left: 0, top: 0, width: meta.width ?? 1, height }).webp({ quality: 82 }).toFile(out);
 }
 
+/**
+ * Wraps a viewport screenshot in a branded browser mockup frame.
+ *
+ * Layout (1440x900 WebP):
+ *   - Background: Ddotsmedia dark ink (#0d1f1e)
+ *   - Browser window: 1320x790 centered with 60px horizontal / 55px vertical padding
+ *   - Chrome bar (38px): traffic-light dots + URL display
+ *   - Content area: screenshot resized to 1320x752, cropped from top
+ *
+ * This ensures every project looks professional regardless of the underlying
+ * site's design quality or loading state.
+ */
+async function wrapInBrowserMockup(viewportPng: Buffer, liveUrl: string, outFile: string): Promise<void> {
+  const W = 1440, H = 900;
+  const PX = 60, PY = 55;               // horizontal / vertical padding
+  const CHROME_H = 38;                   // chrome bar height
+
+  const frameW = W - PX * 2;            // 1320 — browser window width
+  const shotH = H - PY * 2 - CHROME_H;  // 752  — screenshot content height
+
+  // Resize screenshot to content area, anchored at the top
+  const resizedShot = await sharp(viewportPng)
+    .resize(frameW, shotH, { fit: "cover", position: "top" })
+    .png()
+    .toBuffer();
+
+  // Browser chrome SVG bar (1320x38)
+  const urlDisplay = liveUrl
+    .replace(/^https?:\/\//, "")
+    .replace(/\/$/, "")
+    .slice(0, 48);
+
+  const chromeSvg = Buffer.from(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${frameW}" height="${CHROME_H}">` +
+    `<rect width="${frameW}" height="${CHROME_H}" fill="#182a28"/>` +
+    `<circle cx="18" cy="19" r="6" fill="#ff5f57"/>` +
+    `<circle cx="36" cy="19" r="6" fill="#febc2e"/>` +
+    `<circle cx="54" cy="19" r="6" fill="#28c840"/>` +
+    `<rect x="84" y="9" width="260" height="20" rx="4" fill="#0d1f1e"/>` +
+    `<text x="102" y="23" font-family="ui-sans-serif,system-ui,sans-serif" ` +
+    `font-size="11" fill="#5a8e8a">${urlDisplay}</text>` +
+    `<line x1="0" y1="${CHROME_H - 1}" x2="${frameW}" y2="${CHROME_H - 1}" ` +
+    `stroke="#0a1716" stroke-width="1"/>` +
+    `</svg>`
+  );
+
+  // Compose layers: dark background -> screenshot content -> chrome bar on top
+  await sharp({ create: { width: W, height: H, channels: 3, background: { r: 13, g: 31, b: 30 } } })
+    .composite([
+      { input: resizedShot, left: PX, top: PY + CHROME_H },
+      { input: chromeSvg,   left: PX, top: PY },
+    ])
+    .webp({ quality: 87 })
+    .toFile(outFile);
+}
+
 async function captureProject(browser: Browser, entry: Entry, base: string): Promise<Files> {
   const url = entry.liveUrl as string;
   const files: Files = {};
 
-  // Full-page desktop and mobile shots.
-  for (const vp of [
-    { name: "desktop", width: 1440, height: 900 },
-    { name: "mobile", width: 390, height: 844 },
-  ] as const) {
-    const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height } });
+  // Desktop: viewport screenshot wrapped in branded browser mockup.
+  // Using viewport-only (not full-page) captures the impactful above-the-fold hero
+  // and avoids empty content in dynamically loaded sections.
+  {
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     try {
       const page = await ctx.newPage();
       await page.goto(url, { waitUntil: "networkidle", timeout: 45_000 });
-      const file = `${base}-${vp.name}.webp`;
-      await fullPageWebp(page, file);
-      if (vp.name === "desktop") files.desktopShot = file;
-      else files.mobileShot = file;
+      await page.waitForTimeout(2000); // extra time for JS hydration and lazy-loaded images
+      const viewportPng = await page.screenshot({ fullPage: false, type: "png" });
+      const desktopFile = `${base}-desktop.webp`;
+      await wrapInBrowserMockup(viewportPng, url, desktopFile);
+      files.desktopShot = desktopFile;
+    } finally {
+      await ctx.close();
+    }
+  }
+
+  // Mobile: full-page screenshot (unchanged — used in phone device mockup on work pages).
+  {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    try {
+      const page = await ctx.newPage();
+      await page.goto(url, { waitUntil: "networkidle", timeout: 45_000 });
+      const mobileFile = `${base}-mobile.webp`;
+      await fullPageWebp(page, mobileFile);
+      files.mobileShot = mobileFile;
     } finally {
       await ctx.close();
     }
