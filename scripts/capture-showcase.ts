@@ -2,7 +2,7 @@
  * Captures showcase assets for approved projects and attaches them via the Payload REST API.
  *
  * Per project (captureStatus pending, or one --id; liveUrl required):
- *   - desktop: viewport screenshot (1440×900) wrapped in a branded browser mockup → WebP
+ *   - desktop: viewport screenshot (1440×1800) wrapped in a branded browser mockup (1440×1310) → WebP
  *   - mobile: full-page 390x844 (capped to 4000px) → WebP
  *   - 8s smooth-scroll recording at 1280x800 → WebM (VP9, crf 38) + MP4 (H.264, crf 28), each ≤ 1.5 MB
  *   - poster: first video frame → AVIF
@@ -98,22 +98,22 @@ async function fullPageWebp(page: Page, out: string): Promise<void> {
 /**
  * Wraps a viewport screenshot in a branded browser mockup frame.
  *
- * Layout (1440x900 WebP):
+ * Layout (1440x1310 WebP — taller canvas shows ~1268px of page, past 100vh hero sections):
  *   - Background: Ddotsmedia dark ink (#0d1f1e)
  *   - Browser window: 1320x790 centered with 60px horizontal / 55px vertical padding
  *   - Chrome bar (38px): traffic-light dots + URL display
- *   - Content area: screenshot resized to 1320x752, cropped from top
+ *   - Content area: screenshot resized to 1320x1162, cropped from top
  *
  * This ensures every project looks professional regardless of the underlying
  * site's design quality or loading state.
  */
 async function wrapInBrowserMockup(viewportPng: Buffer, liveUrl: string, outFile: string): Promise<void> {
-  const W = 1440, H = 900;
+  const W = 1440, H = 1310;           // was: H = 900
   const PX = 60, PY = 55;               // horizontal / vertical padding
   const CHROME_H = 38;                   // chrome bar height
 
   const frameW = W - PX * 2;            // 1320 — browser window width
-  const shotH = H - PY * 2 - CHROME_H;  // 752  — screenshot content height
+  const shotH = H - PY * 2 - CHROME_H;  // 1162 (was: 752)
 
   // Resize screenshot to content area, anchored at the top
   const resizedShot = await sharp(viewportPng)
@@ -155,11 +155,10 @@ async function captureProject(browser: Browser, entry: Entry, base: string): Pro
   const url = entry.liveUrl as string;
   const files: Files = {};
 
-  // Desktop: viewport screenshot wrapped in branded browser mockup.
-  // Using viewport-only (not full-page) captures the impactful above-the-fold hero
-  // and avoids empty content in dynamically loaded sections.
+  // Desktop: 1440x1800 viewport captures ~1268px of page content in the mockup,
+  // pushing past 100vh hero splash sections to show actual site UI below the fold.
   {
-    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 1800 } }); // was: height: 900
     try {
       const page = await ctx.newPage();
       await page.goto(url, { waitUntil: "networkidle", timeout: 45_000 });
