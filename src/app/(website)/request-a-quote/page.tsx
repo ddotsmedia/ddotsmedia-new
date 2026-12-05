@@ -23,8 +23,8 @@ export default async function RequestQuotePage({ searchParams }: { searchParams:
     <>
       <section className="pt-36 pb-16 bg-teal-950 text-white">
         <div className="container max-w-3xl">
-          <Badge className="mb-4 bg-teal-600/20 text-teal-300 border-teal-600/30">Get a Quote</Badge>
-          <h1 className="text-heading-1 font-bold text-white mb-5">Request a Proposal</h1>
+          <Badge className="mb-4 bg-teal-600/20 text-teal-300 border-teal-600/30">Get a quote</Badge>
+          <h1 className="text-heading-1 font-bold text-white mb-5">Get a quote</h1>
           <p className="text-white/70 text-xl leading-relaxed">
             Four quick steps. Share your goals and we&apos;ll prepare a proposal.
           </p>
