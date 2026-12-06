@@ -1,6 +1,6 @@
-import type { CollectionConfig, BeforeChangeHook } from "payload";
+import type { CollectionConfig, CollectionBeforeChangeHook } from "payload";
 
-const autoSlug: BeforeChangeHook = ({ data }) => {
+const autoSlug: CollectionBeforeChangeHook = ({ data }) => {
   if (data?.title && !data?.slug) {
     data.slug = (data.title as string)
       .toLowerCase()
