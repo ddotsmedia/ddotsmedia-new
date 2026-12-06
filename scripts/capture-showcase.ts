@@ -1,7 +1,7 @@
 /**
  * Captures showcase assets for approved projects and attaches them via the Payload REST API.
  *
- * Per project (captureStatus pending, or one --id; liveUrl required):
+ * Per project (captureStatus pending or failed, or one --id; liveUrl required):
  *   - desktop: viewport screenshot (1440×1800) wrapped in a branded browser mockup (1440×1310) → WebP
  *   - mobile: full-page 390x844 (capped to 4000px) → WebP
  *   - 8s smooth-scroll recording at 1280x800 → WebM (VP9, crf 38) + MP4 (H.264, crf 28), each ≤ 1.5 MB
@@ -33,7 +33,7 @@ const authHeader = { Authorization: `users API-Key ${API_KEY}` };
 
 /** Authenticated read (API key), so pending and not-yet-public projects are visible to the job. */
 async function listPending(): Promise<Entry[]> {
-  const res = await fetch(`${SITE_URL}/api/projects?where[captureStatus][equals]=pending&limit=100&depth=0`, { headers: authHeader });
+  const res = await fetch(`${SITE_URL}/api/projects?where[captureStatus][in][]=pending&where[captureStatus][in][]=failed&limit=100&depth=0`, { headers: authHeader });
   if (!res.ok) throw new Error(`list pending failed: ${res.status}`);
   return ((await res.json()) as { docs: Entry[] }).docs;
 }
