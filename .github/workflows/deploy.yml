@@ -134,6 +134,7 @@ jobs:
             [ -d "$HOME/.docker/cli-plugins" ] && ln -s "$HOME/.docker/cli-plugins" "$DOCKER_CONFIG/cli-plugins"
             echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin >/dev/null \
               || { rm -rf "$DOCKER_CONFIG"; echo "GHCR LOGIN FAILED — live site unchanged"; exit 1; }
+            OLD_IMG=$(docker images -q ghcr.io/ddotsmedia/ddotsmedia-new:latest | head -1)
             docker compose pull web || { rm -rf "$DOCKER_CONFIG"; echo "IMAGE PULL FAILED — live site unchanged"; exit 1; }
             rm -rf "$DOCKER_CONFIG"; unset DOCKER_CONFIG
             docker compose up -d
@@ -178,4 +179,7 @@ jobs:
             echo "--- Container logs after admin page trigger (last 80 lines) ---"
             docker compose logs --tail=80 web
             docker images ghcr.io/ddotsmedia/ddotsmedia-new --format "{{.ID}} {{.Tag}}" | grep -v latest | awk '{print $1}' | xargs -r docker rmi
+            # Remove the PREVIOUS latest image by ID (it becomes an untagged <none> image after pull, which the name filter above never lists). Scoped to this project only.
+            NEW_IMG=$(docker images -q ghcr.io/ddotsmedia/ddotsmedia-new:latest | head -1)
+            if [ -n "$OLD_IMG" ] && [ "$OLD_IMG" != "$NEW_IMG" ]; then docker rmi "$OLD_IMG" || true; fi
 # 2026-11-11T20:59:01Z
