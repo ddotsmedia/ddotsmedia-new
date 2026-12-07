@@ -278,7 +278,8 @@ async function main() {
         const data: Record<string, unknown> = {};
         for (const [field, file] of Object.entries(files) as [keyof Files, string][]) {
           const mime = MIME[path.extname(file)] ?? "application/octet-stream";
-          data[field] = await uploadMedia(file, mime, `${entry.title} — ${field}`);
+          const mid = await uploadMedia(file, mime, `${entry.title} — ${field}`);
+          data[field] = /^\d+$/.test(mid) ? Number(mid) : mid; // Postgres numeric ids must be numbers for relationship validation
         }
         data.captureStatus = "done";
         data.captureError = null;
