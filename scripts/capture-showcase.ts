@@ -1,7 +1,7 @@
 /**
  * Captures showcase assets for approved projects and attaches them via the Payload REST API.
  *
- * Per project (captureStatus pending or failed, or one --id; liveUrl required):
+ * Per project (captureStatus pending or failed, or one --id; liveUrl required):hh
  *   - desktop: viewport screenshot (1440×1800) wrapped in a branded browser mockup (1440×1310) → WebP
  *   - mobile: full-page 390x844 (capped to 4000px) → WebP
  *   - 8s smooth-scroll recording at 1280x800 → WebM (VP9, crf 38) + MP4 (H.264, crf 28), each ≤ 1.5 MB
@@ -197,19 +197,23 @@ async function captureProject(browser: Browser, entry: Entry, base: string): Pro
   try {
     const vpage = await vctx.newPage();
     await vpage.goto(url, { waitUntil: "networkidle", timeout: 45_000 });
-    await vpage.evaluate(async (ms: number) => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const start = performance.now();
-      await new Promise<void>((resolve) => {
-        const tick = (now: number) => {
-          const t = Math.min(1, (now - start) / ms);
-          window.scrollTo(0, max * (t * t * (3 - 2 * t))); // smoothstep ease
-          if (t < 1) requestAnimationFrame(tick);
-          else resolve();
-        };
-        requestAnimationFrame(tick);
-      });
-    }, VIDEO_SECONDS * 1000);
+    // NOTE: use a string to avoid tsx/esbuild injecting __name (defined in Node scope, not browser).
+    await vpage.evaluate(`
+      (async () => {
+        const ms = ${VIDEO_SECONDS * 1000};
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const start = performance.now();
+        await new Promise(function(resolve) {
+          function tick(now) {
+            const t = Math.min(1, (now - start) / ms);
+            window.scrollTo(0, max * (t * t * (3 - 2 * t)));
+            if (t < 1) requestAnimationFrame(tick);
+            else resolve();
+          }
+          requestAnimationFrame(tick);
+        });
+      })()
+    `);
     rawVideo = await vpage.video()!.path();
   } finally {
     await vctx.close();
