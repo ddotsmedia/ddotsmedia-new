@@ -53,15 +53,24 @@ async function markFailed(id: string | number, message: string): Promise<void> {
 }
 
 async function uploadMedia(file: string, mime: string, alt: string): Promise<string> {
-  const form = new FormData();
   const bytes = await readFile(file);
-  form.append("file", new Blob([bytes], { type: mime }), path.basename(file));
-  form.append("_payload", JSON.stringify({ alt }));
-  const res = await fetch(`${SITE_URL}/api/media`, { method: "POST", headers: authHeader, body: form });
-  if (!res.ok) throw new Error(`media upload ${res.status}: ${await res.text()}`);
-  const json = (await res.json()) as { doc: { id: string | number } };
-  return String(json.doc.id);
+  let lastErr = "";
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    const form = new FormData();
+    form.append("file", new Blob([bytes], { type: mime }), path.basename(file));
+    form.append("_payload", JSON.stringify({ alt }));
+    const res = await fetch(`${SITE_URL}/api/media`, { method: "POST", headers: authHeader, body: form });
+    if (res.ok) {
+      const json = (await res.json()) as { doc: { id: string | number } };
+      return String(json.doc.id);
+    }
+    lastErr = `media upload ${res.status} [${path.basename(file)} ${mime} ${bytes.length}B, try ${attempt}]: ${await res.text()}`;
+    console.error("  " + lastErr);
+    await new Promise((r) => setTimeout(r, 3000 * attempt));
+  }
+  throw new Error(lastErr);
 }
+
 
 async function patchProject(id: string, data: Record<string, unknown>): Promise<void> {
   const res = await fetch(`${SITE_URL}/api/projects/${id}`, {
