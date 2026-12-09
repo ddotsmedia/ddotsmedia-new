@@ -47,6 +47,7 @@ export const metadata: Metadata = {
   applicationName: SITE_NAME,
   category: "technology",
   authors: [{ name: LEGAL_NAME, url: SITE_URL }],
+  verification: { other: { "business-profile-verification": "ldmj9XM9uW7wuStQ8ZIhvumvF6BjSZmd4AwG1nZVgQs" } },
   creator: LEGAL_NAME,
   publisher: LEGAL_NAME,
   formatDetection: { telephone: false, email: false, address: false },
