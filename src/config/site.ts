@@ -37,6 +37,9 @@ export const siteConfig = {
     company: [
       { label: "About us", href: "/about" },
       { label: "Work", href: "/work" },
+      { label: "Blog", href: "/blog" },
+      { label: "Careers", href: "/careers" },
+      { label: "Team", href: "/team" },
     ],
     legal: [
       { label: "Privacy policy", href: "/privacy-policy" },
