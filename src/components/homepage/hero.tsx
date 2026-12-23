@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { shotUrl } from "@/lib/showcase-shot";
-import { ArrowRight, Phone } from "lucide-react";
+import { ArrowRight, Check, Phone } from "lucide-react";
 import { Heading } from "@/components/ui/heading";
 import { HeroWords } from "@/components/ui/hero-intro";
 import { NetworkGate } from "@/components/hero/network-gate";
@@ -69,7 +69,13 @@ export async function Hero() {
       />
       <div className="container relative grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16 2xl:grid-cols-[1.1fr_1fr]">
         <div className="min-w-0">
-          <p className="hero-fade mb-5 text-sm font-medium text-white/60">Ddotsmedia · Abu Dhabi, UAE</p>
+          <p className="hero-fade mb-6 inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.04] px-4 py-1.5 text-sm font-medium text-white/75">
+            <span className="relative flex size-2" aria-hidden="true">
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-teal-400 opacity-60" />
+              <span className="relative inline-flex size-2 rounded-full bg-teal-400" />
+            </span>
+            Ddotsmedia · Abu Dhabi, UAE
+          </p>
 
           <Heading as="h1" id="hero-heading" size="display" className="mb-6 max-w-[20ch]">
             <HeroWords segments={[{ text: "We build software for UAE businesses —" }, { text: "and run our own platforms to prove it.", accent: true }]} />
@@ -107,6 +113,15 @@ export async function Hero() {
               </a>
             </p>
           )}
+
+          <ul role="list" className="mt-8 flex flex-wrap gap-x-6 gap-y-3 border-t border-white/10 pt-6 text-sm font-medium text-white/70">
+            {["A written quote first", "Built in stages", "Support after launch"].map((item) => (
+              <li key={item} className="inline-flex items-center gap-2">
+                <Check className="size-4 text-teal-300" aria-hidden="true" />
+                {item}
+              </li>
+            ))}
+          </ul>
 
           {showcase.length === 0 && (
             <HeroProjectStrip items={projects.filter((p) => p.thumb).map(({ slug, title, thumb }) => ({ slug, title, thumb }))} />
