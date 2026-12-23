@@ -9,7 +9,8 @@ import { SITE_URL } from "@/lib/seo";
  *
  * A repository is imported only when all of these hold:
  *  - it is not archived and not a fork;
- *  - it has a website address: the repository's "Website" field, or a repository name that is itself a domain;
+ *  - it has a website address: the repository's "Website" field, a repository name that is itself a domain,
+ *    or an address found in its README / deploy config whose domain matches the repository name;
  *  - that address answers with an HTML page right now;
  *  - no project in the admin already has the same GitHub URL or the same website host.
  *
@@ -69,20 +70,88 @@ async function listRepos(token: string | undefined): Promise<{ repos: Repo[]; pr
   return { repos: [...found.values()], privateIncluded };
 }
 
-/** The repository's website: its "Website" field, or its own name when that is a domain (e.g. "suqly.com"). */
-function websiteOf(repo: Repo): string | null {
-  const candidates = [repo.homepage?.trim(), /^[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/i.test(repo.name) ? repo.name : null];
-  for (const raw of candidates) {
-    if (!raw) continue;
-    try {
-      const url = normalizeUrl(raw);
-      const host = hostOf(url);
-      if (new URL(url).protocol === "https:" && host.includes(".") && !host.endsWith("github.com")) return url;
-    } catch {
-      // not a usable address; try the next candidate
-    }
+/** A usable https address, or null. */
+function cleanUrl(raw: string | null | undefined): string | null {
+  if (!raw?.trim()) return null;
+  try {
+    const url = normalizeUrl(raw.trim());
+    const host = hostOf(url);
+    if (new URL(url).protocol === "https:" && host.includes(".") && !host.endsWith("github.com")) return url;
+  } catch {
+    // not a usable address
   }
   return null;
+}
+
+/** The repository's website: its "Website" field, or its own name when that is a domain (e.g. "suqly.com"). */
+function websiteOf(repo: Repo): { url: string; foundIn: string } | null {
+  const fromField = cleanUrl(repo.homepage);
+  if (fromField) return { url: fromField, foundIn: "Website field" };
+  if (/^[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/i.test(repo.name)) {
+    const fromName = cleanUrl(repo.name);
+    if (fromName) return { url: fromName, foundIn: "repository name" };
+  }
+  return null;
+}
+
+/** Files that usually name the production domain. */
+const DISCOVERY_FILES = ["README.md", ".env.example", "package.json", ".github/workflows/deploy.yml"];
+/** Words too common to tie a domain to a repository. */
+const GENERIC_WORDS = new Set(["platform", "community", "website", "healthcare", "dashboard", "desktop", "business", "portal", "project", "application", "frontend", "backend", "service", "services", "management"]);
+const DOMAIN_RE = /(?:https?:\/\/)?((?:[a-z0-9-]+\.)+(?:com|ae|net|org|in|io|app|co|me|info|online|store|shop|tech|dev))\b/gi;
+
+/**
+ * Looks for the repository's own domain in its README and config files. A domain counts only when it
+ * contains the repository's name (score 2) or one of its distinctive words (score 1), so links to
+ * third-party sites are ignored. Returns the best match, or null.
+ */
+async function discoverWebsite(
+  repo: Repo,
+  token: string | undefined,
+  ctx: { selfHost: string; rateLimited: number }
+): Promise<{ url: string; foundIn: string } | null> {
+  const key = repo.name.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const words = repo.name.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length >= 7 && !GENERIC_WORDS.has(w));
+  let best: { host: string; score: number; count: number; file: string } | null = null;
+  const seen = new Map<string, { score: number; count: number; file: string }>();
+
+  await Promise.all(
+    DISCOVERY_FILES.map(async (file) => {
+      try {
+        const res = await fetch(`https://api.github.com/repos/${OWNER}/${repo.name}/contents/${file}`, {
+          headers: {
+            Accept: "application/vnd.github.raw",
+            "X-GitHub-Api-Version": "2022-11-28",
+            ...(token ? { Authorization: `Bearer ${token}` } : {}),
+          },
+          signal: AbortSignal.timeout(8000),
+          cache: "no-store",
+        });
+        if (res.status === 403 || res.status === 429) ctx.rateLimited += 1;
+        if (!res.ok) return;
+        const text = (await res.text()).slice(0, 200_000);
+        for (const match of text.matchAll(DOMAIN_RE)) {
+          const host = match[1].toLowerCase().replace(/^www\./, "");
+          if (host === ctx.selfHost || host.endsWith("github.com") || host.endsWith("githubusercontent.com") || host.startsWith("api.")) continue;
+          const core = host.replace(/\.[a-z]{2,}$/, "").replace(/[^a-z0-9]/g, "");
+          const score = key.length >= 4 && (core.includes(key) || (core.length >= 8 && key.includes(core))) ? 2 : words.some((w) => core.includes(w)) ? 1 : 0;
+          if (score === 0) continue;
+          const entry = seen.get(host) ?? { score, count: 0, file };
+          entry.count += 1;
+          seen.set(host, entry);
+        }
+      } catch {
+        // a missing or unreadable file just contributes nothing
+      }
+    })
+  );
+
+  for (const [host, entry] of seen) {
+    if (!best || entry.score > best.score || (entry.score === best.score && entry.count > best.count)) best = { host, ...entry };
+  }
+  if (!best) return null;
+  const url = cleanUrl(best.host);
+  return url ? { url, foundIn: best.file } : null;
 }
 
 /** True when the address answers with an HTML page. */
@@ -131,8 +200,10 @@ export async function POST(req: NextRequest) {
         // an old row with a malformed URL cannot match anything
       }
     }
+    const ctx = { selfHost: "", rateLimited: 0 };
     try {
-      knownHosts.add(hostOf(SITE_URL)); // this website is not one of its own projects
+      ctx.selfHost = hostOf(SITE_URL);
+      knownHosts.add(ctx.selfHost); // this website is not one of its own projects
     } catch {
       // SITE_URL is always a valid URL in practice
     }
@@ -140,24 +211,30 @@ export async function POST(req: NextRequest) {
     const alreadyInAdmin: string[] = [];
     const noWebsite: string[] = [];
     const archivedOrFork: string[] = [];
-    const candidates: { repo: Repo; url: string }[] = [];
+    const candidates: { repo: Repo; url: string; foundIn: string }[] = [];
+    const active: Repo[] = [];
     for (const repo of repos) {
-      if (repo.archived || repo.fork) {
-        archivedOrFork.push(repo.name);
-        continue;
-      }
-      const url = websiteOf(repo);
-      if (knownRepos.has(repoKey(repo.html_url)) || (url && knownHosts.has(hostOf(url)))) {
-        alreadyInAdmin.push(repo.name);
-        continue;
-      }
-      if (!url) {
-        noWebsite.push(repo.name);
-        continue;
-      }
-      knownHosts.add(hostOf(url)); // two repositories for one site import once
-      candidates.push({ repo, url });
+      if (repo.archived || repo.fork) archivedOrFork.push(repo.name);
+      else if (knownRepos.has(repoKey(repo.html_url))) alreadyInAdmin.push(repo.name);
+      else active.push(repo);
     }
+    // Website field or name first; otherwise look inside the repository. Eight repositories at a time.
+    const sites: ({ url: string; foundIn: string } | null)[] = [];
+    for (let i = 0; i < active.length; i += 8) {
+      const batch = active.slice(i, i + 8);
+      sites.push(...(await Promise.all(batch.map(async (repo) => websiteOf(repo) ?? (await discoverWebsite(repo, token, ctx))))));
+    }
+    active.forEach((repo, i) => {
+      const site = sites[i];
+      if (!site) {
+        noWebsite.push(repo.name);
+      } else if (knownHosts.has(hostOf(site.url))) {
+        alreadyInAdmin.push(repo.name);
+      } else {
+        knownHosts.add(hostOf(site.url)); // two repositories for one site import once
+        candidates.push({ repo, ...site });
+      }
+    });
 
     const checked = await Promise.all(candidates.map(async (c) => ({ ...c, live: await isLive(c.url) })));
     const notLive = checked.filter((c) => !c.live).map((c) => ({ repo: c.repo.name, url: c.url }));
@@ -184,7 +261,7 @@ export async function POST(req: NextRequest) {
         errors.push({ repo: repo.name, error: err instanceof Error ? err.message : String(err) });
       }
     }
-    const waiting = live.slice(toCreate.length).map((c) => ({ repo: c.repo.name, url: c.url }));
+    const waiting = live.slice(toCreate.length).map((c) => ({ repo: c.repo.name, url: c.url, foundIn: c.foundIn }));
 
     return NextResponse.json({
       message: dryRun
@@ -192,10 +269,11 @@ export async function POST(req: NextRequest) {
         : `Imported ${created.length} live project(s), hidden until approved. ${waiting.length} more waiting: run again.`,
       repositoriesSeen: repos.length,
       privateRepositoriesIncluded: privateIncluded,
+      ...(ctx.rateLimited > 0 ? { warning: `GitHub refused ${ctx.rateLimited} file read(s) (rate limit or token scope). Some websites may have been missed.` } : {}),
       created,
-      waitingForNextRun: waiting,
+      [dryRun ? "wouldImport" : "waitingForNextRun"]: waiting,
       errors,
-      skipped: { alreadyInAdmin, notLive, noWebsiteSetOnRepository: noWebsite, archivedOrFork },
+      skipped: { alreadyInAdmin, notLive, noWebsiteFound: noWebsite, archivedOrFork },
     });
   } catch (err) {
     return NextResponse.json({ error: err instanceof Error ? err.message : String(err) }, { status: 500 });
