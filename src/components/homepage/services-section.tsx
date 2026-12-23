@@ -85,11 +85,11 @@ export async function ServicesSection() {
                   <Icon className="size-5" aria-hidden="true" />
                 </span>
                 <h3 className="mb-3 text-lg font-bold leading-snug text-white">{title}</h3>
-                <p className="mb-6 text-sm leading-relaxed text-white/55">{description}</p>
+                <p className="mb-6 text-base leading-relaxed text-white/60">{description}</p>
 
                 <ul className="mb-8 grid flex-1 grid-cols-2 gap-x-3 gap-y-2.5">
                   {services.map((svc) => (
-                    <li key={svc.slug} className="flex items-center gap-2 text-[13px] font-medium text-white/60">
+                    <li key={svc.slug} className="flex items-center gap-2 text-sm font-medium text-white/65">
                       <span className={cn("size-1.5 shrink-0 rounded-full", dot)} aria-hidden="true" />
                       <Link href={`/services/${svc.slug}`} className="py-1 transition-colors duration-fast ease-soft hover:text-teal-300">
                         {SHORT[svc.slug] ?? svc.title}
@@ -97,7 +97,7 @@ export async function ServicesSection() {
                     </li>
                   ))}
                   {extra.map((label) => (
-                    <li key={label} className="flex items-center gap-2 text-[13px] font-medium text-white/60">
+                    <li key={label} className="flex items-center gap-2 text-sm font-medium text-white/65">
                       <span className={cn("size-1.5 shrink-0 rounded-full", dot)} aria-hidden="true" />
                       {label}
                     </li>
