@@ -33,10 +33,13 @@ function Row({ hidden = false }: { hidden?: boolean }) {
 /** Slow ticker of what we build, under the hero. The list is doubled so the loop is seamless. */
 export function CapabilityMarquee() {
   return (
-    <section aria-label="What we build" className="marquee overflow-hidden border-t border-white/10 bg-ink py-5">
-      <div className="marquee-track flex w-max">
-        <Row />
-        <Row hidden />
+    <section aria-label="What we build" className="border-t border-white/10 bg-ink py-5">
+      {/* The fade mask sits on this inner wrapper so the section keeps its dark background at the edges. */}
+      <div className="marquee overflow-hidden">
+        <div className="marquee-track flex w-max">
+          <Row />
+          <Row hidden />
+        </div>
       </div>
     </section>
   );
