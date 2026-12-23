@@ -76,11 +76,14 @@ export async function ServicesSection() {
         </div>
 
         <div className="grid gap-6 md:grid-cols-3">
-          {divisions.map(({ group, title, description, extra, dot }, i) => {
+          {divisions.map(({ group, icon: Icon, tile, title, description, extra, dot }, i) => {
             const services = live.filter((svc) => (svc.group ?? "build") === group);
             return (
             <Reveal key={title} delay={i * 0.08} className="h-full">
-              <FeatureCard spotlight={false} className="flex h-full flex-col p-7">
+              <FeatureCard className="flex h-full flex-col p-7">
+                <span className={cn("mb-5 flex size-11 items-center justify-center rounded-tile", tile)}>
+                  <Icon className="size-5" aria-hidden="true" />
+                </span>
                 <h3 className="mb-3 text-lg font-bold leading-snug text-white">{title}</h3>
                 <p className="mb-6 text-sm leading-relaxed text-white/55">{description}</p>
 

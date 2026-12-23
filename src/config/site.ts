@@ -26,6 +26,7 @@ export const siteConfig = {
     main: [
       { label: "Services", href: "/services" },
       { label: "Work", href: "/work" },
+      { label: "How we work", href: "/how-we-work" },
       { label: "About", href: "/about" },
     ] as NavItem[],
   },
@@ -36,6 +37,8 @@ export const siteConfig = {
     company: [
       { label: "About us", href: "/about" },
       { label: "Work", href: "/work" },
+      { label: "How we work", href: "/how-we-work" },
+      { label: "FAQ", href: "/faq" },
     ],
     legal: [
       { label: "Privacy policy", href: "/privacy-policy" },
