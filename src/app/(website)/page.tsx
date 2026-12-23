@@ -4,6 +4,8 @@ import { FeaturedWork } from "@/components/work/featured-work";
 import { ProcessSection } from "@/components/homepage/process-section";
 import { TechnologySection } from "@/components/homepage/technology-section";
 import { CtaSection } from "@/components/homepage/cta-section";
+import { WhySection } from "@/components/homepage/why-section";
+import { FaqSection } from "@/components/homepage/faq-section";
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 
@@ -26,8 +28,10 @@ export default function HomePage() {
       <Hero />
       <FeaturedWork />
       <ServicesSection />
+      <WhySection />
       <ProcessSection />
       <TechnologySection />
+      <FaqSection />
       <CtaSection />
     </>
   );
