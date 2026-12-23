@@ -1,6 +1,5 @@
 import { Hero } from "@/components/homepage/hero";
 import { ServicesSection } from "@/components/homepage/services-section";
-import { FeaturedWork } from "@/components/work/featured-work";
 import { ProcessSection } from "@/components/homepage/process-section";
 import { TechnologySection } from "@/components/homepage/technology-section";
 import { CtaSection } from "@/components/homepage/cta-section";
@@ -8,7 +7,6 @@ import { WhySection } from "@/components/homepage/why-section";
 import { FaqSection } from "@/components/homepage/faq-section";
 import { CapabilityMarquee } from "@/components/homepage/capability-marquee";
 import { StatsSection } from "@/components/homepage/stats-section";
-import { OwnPlatformsSection } from "@/components/homepage/own-platforms-section";
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 
@@ -31,10 +29,8 @@ export default function HomePage() {
       <Hero />
       <CapabilityMarquee />
       <StatsSection />
-      <FeaturedWork />
       <ServicesSection />
       <WhySection />
-      <OwnPlatformsSection />
       <ProcessSection />
       <TechnologySection />
       <FaqSection />

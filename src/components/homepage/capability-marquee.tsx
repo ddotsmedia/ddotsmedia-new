@@ -16,16 +16,17 @@ const capabilities = [
   "SEO",
 ];
 
+/** Items are spans, not list items: the ticker is a decorative strip that deliberately runs past the screen edge. */
 function Row({ hidden = false }: { hidden?: boolean }) {
   return (
-    <ul role="list" aria-hidden={hidden || undefined} className="flex shrink-0 items-center">
+    <div aria-hidden={hidden || undefined} className="flex shrink-0 items-center">
       {capabilities.map((name) => (
-        <li key={name} className="flex items-center whitespace-nowrap text-sm font-semibold uppercase tracking-[0.12em] text-white/55">
+        <span key={name} className="flex items-center whitespace-nowrap text-sm font-semibold uppercase tracking-[0.12em] text-white/55">
           <span className="px-6">{name}</span>
           <span className="size-1.5 rounded-full bg-teal-400/70" aria-hidden="true" />
-        </li>
+        </span>
       ))}
-    </ul>
+    </div>
   );
 }
 
