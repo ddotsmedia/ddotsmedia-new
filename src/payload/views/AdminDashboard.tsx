@@ -476,6 +476,8 @@ export default async function AdminDashboard(): Promise<React.ReactElement> {
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginBottom: 12 }}>
                 <SeedButton endpoint="/api/admin/seed-services" label="Seed services" />
                 <SeedButton endpoint="/api/admin/seed-projects" label="Seed projects" />
+                <SeedButton endpoint="/api/admin/import-github?dry=1" label="Check GitHub for live projects (no changes)" />
+                <SeedButton endpoint="/api/admin/import-github" label="Import live projects from GitHub" />
                 {sections.map((section) => (
                   <div key={section.label} style={{ background: "#fff", borderRadius: 12, padding: "14px 16px", boxShadow: "0 1px 3px rgba(0,0,0,0.05)", border: "1px solid #f1f5f9" }}>
                     {/* Section header */}
