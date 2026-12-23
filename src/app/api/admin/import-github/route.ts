@@ -118,21 +118,33 @@ async function discoverWebsite(
   await Promise.all(
     DISCOVERY_FILES.map(async (file) => {
       try {
-        const res = await fetch(`https://api.github.com/repos/${OWNER}/${repo.name}/contents/${file}`, {
-          headers: {
-            Accept: "application/vnd.github.raw",
-            "X-GitHub-Api-Version": "2022-11-28",
-            ...(token ? { Authorization: `Bearer ${token}` } : {}),
-          },
+        // Public repositories: the raw file host needs no token and has no API rate limit.
+        let res = await fetch(`https://raw.githubusercontent.com/${OWNER}/${repo.name}/HEAD/${file}`, {
           signal: AbortSignal.timeout(8000),
           cache: "no-store",
         });
-        if (res.status === 403 || res.status === 429) ctx.rateLimited += 1;
+        // Private repositories (raw answers 404): the API, when the server token can read them.
+        if (!res.ok && token) {
+          res = await fetch(`https://api.github.com/repos/${OWNER}/${repo.name}/contents/${file}`, {
+            headers: {
+              Accept: "application/vnd.github.raw",
+              "X-GitHub-Api-Version": "2022-11-28",
+              Authorization: `Bearer ${token}`,
+            },
+            signal: AbortSignal.timeout(8000),
+            cache: "no-store",
+          });
+          if (res.status === 403 || res.status === 429) ctx.rateLimited += 1;
+        }
         if (!res.ok) return;
         const text = (await res.text()).slice(0, 200_000);
         for (const match of text.matchAll(DOMAIN_RE)) {
-          const host = match[1].toLowerCase().replace(/^www\./, "");
-          if (host === ctx.selfHost || host.endsWith("github.com") || host.endsWith("githubusercontent.com") || host.startsWith("api.")) continue;
+          let host = match[1].toLowerCase().replace(/^www\./, "");
+          if (host.endsWith("example.com") || host.endsWith("github.com") || host.endsWith("githubusercontent.com")) continue;
+          // "app.shop.com" and "media.shop.com" both mean the site "shop.com"; our own subdomains are sites in themselves.
+          const apex = host.split(".").slice(-2).join(".");
+          if (apex !== ctx.selfHost) host = apex;
+          if (host === ctx.selfHost) continue;
           const core = host.replace(/\.[a-z]{2,}$/, "").replace(/[^a-z0-9]/g, "");
           const score = key.length >= 4 && (core.includes(key) || (core.length >= 8 && key.includes(core))) ? 2 : words.some((w) => core.includes(w)) ? 1 : 0;
           if (score === 0) continue;
