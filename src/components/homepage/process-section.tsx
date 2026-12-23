@@ -42,7 +42,7 @@ export function ProcessSection() {
                   <span className="relative flex size-14 shrink-0 items-center justify-center rounded-full border border-teal-400/40 bg-ink text-teal-300 shadow-[0_0_24px_rgb(23_160_148/0.25)]">
                     <Icon className="size-6" aria-hidden="true" />
                   </span>
-                  <span className="font-mono text-sm text-white/40">Step {i + 1}</span>
+                  <span className="relative bg-ink pr-3 font-mono text-sm text-white/40">Step {i + 1}</span>
                 </div>
                 <h3 className="mb-2 text-lg font-bold text-white">{title}</h3>
                 <p className="text-base leading-relaxed text-white/60">{body}</p>
