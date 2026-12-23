@@ -27,7 +27,6 @@ export const siteConfig = {
       { label: "Services", href: "/services" },
       { label: "Work", href: "/work" },
       { label: "About", href: "/about" },
-      { label: "Estimate", href: "/estimate" },
     ] as NavItem[],
   },
 
@@ -37,9 +36,6 @@ export const siteConfig = {
     company: [
       { label: "About us", href: "/about" },
       { label: "Work", href: "/work" },
-      { label: "Blog", href: "/blog" },
-      { label: "Careers", href: "/careers" },
-      { label: "Team", href: "/team" },
     ],
     legal: [
       { label: "Privacy policy", href: "/privacy-policy" },
@@ -49,7 +45,6 @@ export const siteConfig = {
     contact: [
       { label: "Contact us", href: "/contact" },
       { label: "Get a quote", href: "/request-a-quote" },
-      { label: "Get an estimate", href: "/estimate" },
       { label: "Book a consultation", href: "/book-a-consultation" },
     ],
   },
