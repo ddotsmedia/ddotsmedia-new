@@ -353,3 +353,12 @@ body {
   .prose :where(a):not(:where(.not-prose *)) { color: var(--color-teal-700); text-decoration: underline; text-underline-offset: 2px; }
   .prose :where(strong):not(:where(.not-prose *)) { color: #0f172a; font-weight: 600; }
 }
+
+/* Capability ticker under the hero: the track holds the list twice and slides half its width. */
+.marquee { mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee-track { animation: marquee 48s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+}
