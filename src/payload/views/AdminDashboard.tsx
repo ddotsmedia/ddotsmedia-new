@@ -4,6 +4,7 @@ import { getPayload } from "payload";
 import configPromise from "@payload-config";
 import { LiveRefresh, ProjectsCarousel } from "./AdminDashboardClient";
 import SeedButton from "./SeedServicesButton";
+import AddProjectsBox from "./AddProjectsBox";
 
 const zero = { totalDocs: 0, docs: [] as any[] };
 async function sf(payload: any, args: any) {
@@ -474,6 +475,7 @@ export default async function AdminDashboard(): Promise<React.ReactElement> {
             ];
             return (
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginBottom: 12 }}>
+                <AddProjectsBox />
                 <SeedButton endpoint="/api/admin/seed-services" label="Seed services" />
                 <SeedButton endpoint="/api/admin/seed-projects" label="Seed projects" />
                 <SeedButton endpoint="/api/admin/import-github?dry=1" label="Check GitHub for live projects (no changes)" />
