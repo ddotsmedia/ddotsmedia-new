@@ -82,6 +82,7 @@ export function ProjectCard({ project, wide = false }: { project: ProjectCardDat
                 <img src={project.favicon} alt="" aria-hidden="true" width={40} height={40} loading="lazy" className="size-10 rounded-tile bg-white/10 p-1" />
               )}
               <span className="text-sm font-bold text-white/80">{project.title}</span>
+              <span className="text-xs text-white/50">Preview is being prepared</span>
             </div>
           )}
         </div>
