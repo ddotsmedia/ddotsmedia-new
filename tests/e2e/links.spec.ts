@@ -33,7 +33,10 @@ async function collectSitemapPaths(request: import("@playwright/test").APIReques
   return [...new Set(locs.map((loc) => new URL(loc).pathname))];
 }
 
-test("every internal link on / and every sitemap URL returns 200", async ({ page, request }) => {
+/** Unfinished-content markers that must never reach a public page. */
+const PLACEHOLDER = /\[OWNER TO REVIEW\]|Summary pending|Preview coming soon|lorem ipsum/i;
+
+test("every internal link on / and every sitemap URL returns 200, with no placeholder text", async ({ page, request }) => {
   const homeLinks = await collectHomepageLinks(page);
   const sitemapPaths = await collectSitemapPaths(request);
   const targets = [...new Set(["/", ...homeLinks, ...sitemapPaths])];
@@ -45,8 +48,10 @@ test("every internal link on / and every sitemap URL returns 200", async ({ page
     const res = await request.get(target, { maxRedirects: 0 });
     if (res.status() !== 200) {
       failures.push(`${res.status()} ${target}`);
+    } else if (PLACEHOLDER.test(await res.text())) {
+      failures.push(`placeholder text on ${target}`);
     }
   }
 
-  expect(failures, `Non-200 internal URLs:\n${failures.join("\n")}`).toEqual([]);
+  expect(failures, `Broken or unfinished internal URLs:\n${failures.join("\n")}`).toEqual([]);
 });
