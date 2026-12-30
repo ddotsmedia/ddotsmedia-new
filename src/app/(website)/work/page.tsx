@@ -26,6 +26,10 @@ export const dynamic = "force-dynamic";
 
 export default async function WorkPage() {
   const [projects, industries, services] = await Promise.all([getApprovedProjects(), getIndustries(), getLiveServices()]);
+  // Projects whose preview is still being captured go last, so the page never opens on an empty tile.
+  const all = projects.map(toCardData);
+  const hasPreview = (c: (typeof all)[number]) => Boolean(c.desktopShot ?? c.poster ?? c.previewImage);
+  const cards = [...all.filter(hasPreview), ...all.filter((c) => !hasPreview(c))];
 
   const filters = [
     { href: "/work", label: "All" },
@@ -67,18 +71,18 @@ export default async function WorkPage() {
             </FeatureCard>
           ) : (
             <div className="grid gap-6 md:grid-cols-3">
-              {projects.map((p, i) =>
+              {cards.map((p, i) =>
                 // First row is visible on load (the phone LCP): CSS fade so it paints before hydration; later rows reveal on scroll.
                 i < 2 ? (
-                  <div key={p.id} className={cn("hero-fade", i === 0 && "md:col-span-2")} style={{ animationDelay: `${i * 60}ms` }}>
+                  <div key={p.slug} className={cn("hero-fade", i === 0 && "md:col-span-2")} style={{ animationDelay: `${i * 60}ms` }}>
                     <div className="h-full">
-                      <ProjectCard project={toCardData(p)} wide={i === 0} />
+                      <ProjectCard project={p} wide={i === 0} />
                     </div>
                   </div>
                 ) : (
-                  <Reveal key={p.id} delay={(i % 3) * 0.06}>
+                  <Reveal key={p.slug} delay={(i % 3) * 0.06}>
                     <div className="h-full">
-                      <ProjectCard project={toCardData(p)} wide={false} />
+                      <ProjectCard project={p} wide={false} />
                     </div>
                   </Reveal>
                 ),

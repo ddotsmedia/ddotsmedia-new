@@ -1,6 +1,8 @@
 import { getPayload } from "payload";
 import configPromise from "@payload-config";
 import { cmsFallback } from "@/lib/cms-error";
+import { mediaUrl } from "@/components/work/media";
+import { shotUrl } from "@/lib/showcase-shot";
 
 export interface MediaDoc {
   id: number | string;
@@ -65,7 +67,14 @@ const PUBLISHED = { status: { not_in: ["draft", "internal", "prototype", "archiv
 // JS-layer filter: include true + null, exclude only explicitly hidden (false).
 // DB-level not_equals/exists operators handle null inconsistently across PG versions
 // depending on when the column was added; JS filter is always reliable.
-const isShown = (p: { clientApproved?: boolean | null }) => p.clientApproved !== false;
+const isApproved = (p: { clientApproved?: boolean | null }) => p.clientApproved !== false;
+/** A finished preview exists: a captured or static desktop screenshot, a poster, or an uploaded preview image. */
+const hasPreview = (p: Project) => Boolean(shotUrl(p, "desktop") ?? mediaUrl(p.poster) ?? mediaUrl(p.previewImage));
+/**
+ * Publish gate: a project is public only when it is approved AND its preview is finished, so an empty tile
+ * or a "preview coming soon" page never reaches visitors. It appears by itself once the capture completes.
+ */
+const isShown = (p: Project) => isApproved(p) && hasPreview(p);
 
 /** Approved, non-archived projects. Optional filters by industry id or service id. */
 export async function getApprovedProjects(filter?: { industryId?: number | string; serviceId?: number | string; featuredOnly?: boolean }): Promise<Project[]> {

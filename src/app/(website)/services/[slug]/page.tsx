@@ -21,6 +21,7 @@ import { Faq } from "@/components/ui/faq";
 import { Reveal } from "@/components/ui/reveal";
 import { ProcessSection } from "@/components/homepage/process-section";
 import { pageMeta } from "@/lib/seo";
+import { publicSummary } from "@/lib/work-cards";
 import { SERVICE_KEYWORDS } from "@/lib/service-keywords";
 
 // Pages are static where possible; new CMS publishes appear within 5 minutes.
@@ -230,7 +231,7 @@ export default async function ServicePage({ params }: Props) {
               {caseStudies.map((c) => (
                 <FeatureCard key={c.id} className="h-full">
                   <h3 className="mb-2 text-base font-bold text-white">{c.title}</h3>
-                  {c.summary && <p className="text-sm leading-relaxed text-white/55">{c.summary}</p>}
+                  {publicSummary(c.summary) && <p className="text-sm leading-relaxed text-white/55">{publicSummary(c.summary)}</p>}
                 </FeatureCard>
               ))}
             </div>

@@ -1,21 +1,24 @@
 name: Capture showcase assets
 
 # Captures screenshots and preview videos for projects with captureStatus = pending, and attaches them in Payload.
-# Triggers: a new/changed project (repository_dispatch from Payload), manual run, and hourly sweep.
+# Triggers: a new/changed project (repository_dispatch from Payload), manual run, and a sweep every six hours.
 # No deploy step.
 on:
   repository_dispatch:
     types: [capture-project]
   workflow_dispatch:
   schedule:
-    - cron: "17 * * * *"
+    # Every six hours, and only for projects still waiting. A project whose capture failed is retried
+    # from its page in the admin (Recapture preview), not on every sweep: hourly retries of a site
+    # that is down used up the Actions minutes.
+    - cron: "17 */6 * * *"
 
 concurrency:
   group: capture-showcase
   cancel-in-progress: false
 
 jobs:
-  # Cheap gate: skip the heavy job when the key is missing or (hourly) nothing is pending.
+  # Cheap gate: skip the heavy job when the key is missing or (scheduled sweep) nothing is pending.
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 3
@@ -31,7 +34,7 @@ jobs:
           if [ -z "$PAYLOAD_API_KEY" ]; then echo "::notice::PAYLOAD_API_KEY not set; skipping"; echo "pending=0" >> "$GITHUB_OUTPUT"; exit 0; fi
           if [ "$EVENT" != "schedule" ]; then echo "pending=1" >> "$GITHUB_OUTPUT"; exit 0; fi
           n=$(curl -sf -H "Authorization: users API-Key $PAYLOAD_API_KEY" \
-            "$SITE_URL/api/projects?where%5BcaptureStatus%5D%5Bin%5D%5B%5D=pending&where%5BcaptureStatus%5D%5Bin%5D%5B%5D=failed&limit=1&depth=0" | jq -r '.totalDocs // 0') || n=0
+            "$SITE_URL/api/projects?where%5BcaptureStatus%5D%5Bin%5D%5B%5D=pending&limit=1&depth=0" | jq -r '.totalDocs // 0') || n=0
           echo "pending projects: $n"
           echo "pending=$n" >> "$GITHUB_OUTPUT"
 
