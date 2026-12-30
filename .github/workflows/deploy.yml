@@ -23,6 +23,7 @@ jobs:
       - run: npm ci --legacy-peer-deps
       - run: npm run lint
       - run: npm run type-check
+      - run: npm run test:unit
 
   e2e:
     name: Build & Link Check (e2e)
