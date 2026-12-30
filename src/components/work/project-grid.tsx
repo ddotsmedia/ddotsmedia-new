@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { FeatureCard } from "@/components/ui/card";
 import { Reveal } from "@/components/ui/reveal";
 import type { MediaDoc, Project } from "@/lib/work";
+import { publicSummary } from "@/lib/work-cards";
 
 function previewUrl(p: Project): string | null {
   const m = p.previewImage as MediaDoc | null | undefined;
@@ -31,7 +32,7 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
                     {p.completedYear ? ` · ${p.completedYear}` : ""}
                   </div>
                   <h3 className="text-lg font-bold text-white">{p.title}</h3>
-                  {p.summary && <p className="text-sm leading-relaxed text-white/55">{p.summary}</p>}
+                  {publicSummary(p.summary) && <p className="text-sm leading-relaxed text-white/55">{publicSummary(p.summary)}</p>}
                   <span className="mt-auto inline-flex items-center gap-1.5 pt-2 text-sm font-bold text-teal-300 transition-colors duration-fast ease-soft group-hover:text-white">
                     View case study <ArrowRight className="size-4" aria-hidden="true" />
                   </span>
