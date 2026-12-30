@@ -1,5 +1,5 @@
 import type { PublicSiteSettings } from "@/lib/site-settings";
-import { AREAS_SERVED, LEGAL_NAME, OFFICE_EMIRATE, SERVICES_OFFERED, SITE_NAME, SITE_URL, TRADE_LICENCE_NO } from "@/lib/seo";
+import { AREAS_SERVED, LEGAL_NAME, OFFICE_EMIRATE, SERVICES_OFFERED, SITE_NAME, SITE_URL } from "@/lib/seo";
 
 /** Renders one JSON-LD block. `<` is escaped so content can never close the script tag. */
 export function JsonLd({ data }: { data: unknown }) {
@@ -40,7 +40,6 @@ export function OrganizationJsonLd({ settings }: { settings: PublicSiteSettings 
             address,
             areaServed: AREAS_SERVED.map((name) => ({ "@type": "Place", name })),
             knowsAbout: SERVICES_OFFERED,
-            identifier: settings?.company?.tradeLicenceNo || TRADE_LICENCE_NO,
             ...(sameAs.length ? { sameAs } : {}),
             hasOfferCatalog: {
               "@type": "OfferCatalog",
