@@ -57,7 +57,7 @@ export default function FaqPage() {
             title="Ask us directly"
             body="Tell us what you need, or call or WhatsApp us."
             primary={{ href: "/request-a-quote", label: "Get a quote" }}
-            secondary={{ href: "https://wa.me/971509379212", label: "Chat on WhatsApp" }}
+            secondary={{ href: "https://wa.me/971558984588", label: "Chat on WhatsApp" }}
           />
         </div>
       </Section>
