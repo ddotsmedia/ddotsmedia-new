@@ -23,12 +23,11 @@ export const CORE_KEYWORDS = [
 
 /**
  * Company location facts. Single source for the footer, the contact page and structured data, so they cannot disagree.
- * The registered office and licence number are as printed on the trade licence (Sharjah Media City, Shams).
+ * The registered office is as printed on the trade licence (Sharjah Media City, Shams). The licence number is not published.
  */
 export const OFFICE_EMIRATE = "Abu Dhabi";
 export const OFFICE_LOCATION = "Abu Dhabi, United Arab Emirates";
 export const REGISTERED_OFFICE = "Sharjah Media City (Shams), Sharjah, UAE";
-export const TRADE_LICENCE_NO = "2648439.01";
 
 /** Areas we serve — used for structured data and copy. */
 export const AREAS_SERVED = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Ras Al Khaimah", "Fujairah", "Umm Al Quwain", "United Arab Emirates", "GCC"];

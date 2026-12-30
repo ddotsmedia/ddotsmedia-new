@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Badge } from "@/components/ui/badge";
 import { ContactForm } from "@/components/forms/contact-form";
 import { getSiteSettings } from "@/lib/site-settings";
-import { OFFICE_LOCATION, REGISTERED_OFFICE, TRADE_LICENCE_NO, pageMeta } from "@/lib/seo";
+import { OFFICE_LOCATION, REGISTERED_OFFICE, pageMeta } from "@/lib/seo";
 
 // Contact details are CMS-managed; refresh every 5 minutes.
 export const revalidate = 300;
@@ -51,7 +51,6 @@ export default async function ContactPage() {
                   {contact?.whatsapp && <p><span className="font-medium">WhatsApp:</span> {contact.whatsapp}</p>}
                   {address && <p><span className="font-medium">Address:</span> {address}</p>}
                   <p><span className="font-medium">Registered office:</span> {REGISTERED_OFFICE}</p>
-                  <p><span className="font-medium">Trade licence:</span> {settings?.company?.tradeLicenceNo || TRADE_LICENCE_NO}</p>
                 </div>
               </div>
               <div className="rounded-xl border border-slate-200 bg-slate-50 p-6">

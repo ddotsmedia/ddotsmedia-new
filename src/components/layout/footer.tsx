@@ -3,7 +3,7 @@ import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import { Mail, MapPin, Phone, MessageCircle } from "lucide-react";
 import { getSiteSettings } from "@/lib/site-settings";
-import { OFFICE_LOCATION, REGISTERED_OFFICE, TRADE_LICENCE_NO } from "@/lib/seo";
+import { OFFICE_LOCATION, REGISTERED_OFFICE } from "@/lib/seo";
 import { Logo } from "@/components/brand/logo";
 
 export async function Footer() {
@@ -124,7 +124,7 @@ export async function Footer() {
       <div className="border-t border-white/10">
         <div className="container py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="text-xs text-white/60">
-            &copy; {year} Ddotsmedia Technologies LLC. Registered in {REGISTERED_OFFICE}. Trade licence {TRADE_LICENCE_NO}.
+            &copy; {year} Ddotsmedia Technologies LLC. Registered in {REGISTERED_OFFICE}.
           </p>
           <div className="flex items-center gap-4">
             {socialLinks.map((s) => (
