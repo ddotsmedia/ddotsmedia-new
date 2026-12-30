@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Badge } from "@/components/ui/badge";
 import { ContactForm } from "@/components/forms/contact-form";
 import { getSiteSettings } from "@/lib/site-settings";
-import { pageMeta } from "@/lib/seo";
+import { OFFICE_LOCATION, REGISTERED_OFFICE, TRADE_LICENCE_NO, pageMeta } from "@/lib/seo";
 
 // Contact details are CMS-managed; refresh every 5 minutes.
 export const revalidate = 300;
@@ -18,7 +18,7 @@ export const metadata: Metadata = pageMeta({
 export default async function ContactPage() {
   const settings = await getSiteSettings();
   const contact = settings?.contact;
-  const address = [contact?.addressLine1, contact?.addressLine2, contact?.city, contact?.country]
+  const address = [contact?.addressLine1, contact?.addressLine2]
     .filter(Boolean)
     .join(", ");
   return (
@@ -46,12 +46,12 @@ export default async function ContactPage() {
                 <h2 className="font-semibold text-slate-900 mb-4">Other ways to reach us</h2>
                 <div className="space-y-3 text-slate-600">
                   <p><span className="font-medium">Email:</span> info@ddotsmedia.com</p>
-                  <p><span className="font-medium">Location:</span> Abu Dhabi, United Arab Emirates</p>
+                  <p><span className="font-medium">Location:</span> {OFFICE_LOCATION}</p>
                   {contact?.phone && <p><span className="font-medium">Phone:</span> {contact.phone}</p>}
                   {contact?.whatsapp && <p><span className="font-medium">WhatsApp:</span> {contact.whatsapp}</p>}
                   {address && <p><span className="font-medium">Address:</span> {address}</p>}
-                  {contact?.officeEmirate && <p><span className="font-medium">Office:</span> {contact.officeEmirate}, UAE</p>}
-                  {settings?.company?.tradeLicenceNo && <p><span className="font-medium">Trade licence:</span> {settings.company.tradeLicenceNo}</p>}
+                  <p><span className="font-medium">Registered office:</span> {REGISTERED_OFFICE}</p>
+                  <p><span className="font-medium">Trade licence:</span> {settings?.company?.tradeLicenceNo || TRADE_LICENCE_NO}</p>
                 </div>
               </div>
               <div className="rounded-xl border border-slate-200 bg-slate-50 p-6">

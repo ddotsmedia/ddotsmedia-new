@@ -1,5 +1,5 @@
 import type { PublicSiteSettings } from "@/lib/site-settings";
-import { AREAS_SERVED, LEGAL_NAME, SERVICES_OFFERED, SITE_NAME, SITE_URL } from "@/lib/seo";
+import { AREAS_SERVED, LEGAL_NAME, OFFICE_EMIRATE, SERVICES_OFFERED, SITE_NAME, SITE_URL, TRADE_LICENCE_NO } from "@/lib/seo";
 
 /** Renders one JSON-LD block. `<` is escaped so content can never close the script tag. */
 export function JsonLd({ data }: { data: unknown }) {
@@ -15,7 +15,8 @@ export function OrganizationJsonLd({ settings }: { settings: PublicSiteSettings 
   const address = {
     "@type": "PostalAddress",
     addressCountry: "AE",
-    ...(c.officeEmirate || c.city ? { addressRegion: c.officeEmirate || c.city } : {}),
+    addressLocality: OFFICE_EMIRATE,
+    addressRegion: OFFICE_EMIRATE,
     ...(c.addressLine1 ? { streetAddress: [c.addressLine1, c.addressLine2].filter(Boolean).join(", ") } : {}),
   };
   const orgId = `${SITE_URL}/#organization`;
@@ -39,7 +40,7 @@ export function OrganizationJsonLd({ settings }: { settings: PublicSiteSettings 
             address,
             areaServed: AREAS_SERVED.map((name) => ({ "@type": "Place", name })),
             knowsAbout: SERVICES_OFFERED,
-            ...(settings?.company?.tradeLicenceNo ? { identifier: settings.company.tradeLicenceNo } : {}),
+            identifier: settings?.company?.tradeLicenceNo || TRADE_LICENCE_NO,
             ...(sameAs.length ? { sameAs } : {}),
             hasOfferCatalog: {
               "@type": "OfferCatalog",
