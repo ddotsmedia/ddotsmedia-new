@@ -261,7 +261,7 @@ export default async function ServicePage({ params }: Props) {
             title={<>Talk to us about {lowerTitle(service.title)}</>}
             body="Tell us about your project and we will discuss the right approach for your business in the UAE."
             primary={{ href: ctaHref, label: ctaLabel }}
-            secondary={{ href: whatsapp ? `https://wa.me/${whatsapp}` : "https://wa.me/971509379212", label: "Chat on WhatsApp" }}
+            secondary={{ href: whatsapp ? `https://wa.me/${whatsapp}` : "https://wa.me/971558984588", label: "Chat on WhatsApp" }}
           />
         </div>
       </Section>

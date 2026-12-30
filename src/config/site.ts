@@ -16,7 +16,7 @@ export const siteConfig = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://ddotsmedia.com",
   // Fallbacks when Site Settings is empty or unavailable (owner-provided).
   phone: "+971509379212",
-  whatsapp: "+971509379212",
+  whatsapp: "+971558984588",
   email: "info@ddotsmedia.com",
   locale: "en-AE",
   twitterHandle: "@ddotsmedia",

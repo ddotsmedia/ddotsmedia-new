@@ -106,7 +106,7 @@ export default async function ServicesPage() {
             title={<>Not sure what you need?</>}
             body="We are happy to discuss your situation and recommend the right approach, with no obligation."
             primary={{ href: "/request-a-quote", label: "Get a quote" }}
-            secondary={{ href: "https://wa.me/971509379212", label: "Chat on WhatsApp" }}
+            secondary={{ href: "https://wa.me/971558984588", label: "Chat on WhatsApp" }}
           />
         </div>
       </Section>
