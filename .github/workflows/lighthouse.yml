@@ -1,0 +1,46 @@
+name: Lighthouse (read-only)
+
+# Measures the live site after each successful deploy, and on demand. Read-only: it changes nothing and
+# blocks nothing. Scores are written to the run's summary so targets can be set from measured numbers.
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["CI / Deploy"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lighthouse
+  cancel-in-progress: true
+
+jobs:
+  lighthouse:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Measure representative pages
+        run: |
+          npm install --global lighthouse@12 > /dev/null
+          {
+            echo "| Page | Mode | Performance | Accessibility | Best practices | SEO | LCP | CLS | TBT |"
+            echo "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"
+          } >> "$GITHUB_STEP_SUMMARY"
+          for path in / /services/web-development /work /contact; do
+            for mode in mobile desktop; do
+              preset=""
+              if [ "$mode" = "desktop" ]; then preset="--preset=desktop"; fi
+              if lighthouse "https://ddotsmedia.com$path" $preset --quiet --chrome-flags="--headless=new --no-sandbox" --output=json --output-path=out.json; then
+                node -e 'const r=require("./out.json");const c=r.categories;const a=r.audits;const p=x=>Math.round(c[x].score*100);console.log(`| ${process.argv[1]} | ${process.argv[2]} | ${p("performance")} | ${p("accessibility")} | ${p("best-practices")} | ${p("seo")} | ${a["largest-contentful-paint"].displayValue} | ${a["cumulative-layout-shift"].displayValue} | ${a["total-blocking-time"].displayValue} |`)' "$path" "$mode" >> "$GITHUB_STEP_SUMMARY"
+              else
+                echo "| $path | $mode | run failed | | | | | | |" >> "$GITHUB_STEP_SUMMARY"
+              fi
+            done
+          done
+          cat "$GITHUB_STEP_SUMMARY"
