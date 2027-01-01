@@ -71,7 +71,7 @@ export function ProjectCard({ project, wide = false }: { project: ProjectCardDat
               {project.mobileShot && (
                 <div className={cn("absolute bottom-[-10%] right-4 aspect-[9/19] overflow-hidden rounded-[1.1rem] border-[5px] border-[#1d2b29] bg-ink shadow-[0_18px_40px_rgb(0_0_0/0.55)] transition-transform duration-slow ease-soft group-hover:-translate-y-2", wide ? "w-[22%] md:w-[15%]" : "w-[28%]")}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={project.mobileShot} alt="" aria-hidden="true" loading="lazy" decoding="async" className="showcase-shot size-full object-cover" />
+                  <img src={project.mobileShot} alt="" aria-hidden="true" loading="lazy" fetchPriority="low" decoding="async" className="showcase-shot size-full object-cover" />
                 </div>
               )}
             </>
