@@ -6,10 +6,10 @@ export const RATE_WINDOW_MS = 15 * 60 * 1000;
 
 /**
  * Counts one request for `key` in a fixed 15-minute window, backed by the `rate-limits` collection.
- * Returns false when the limit (5 per window) is exceeded. Fails open only if the DB is unreachable,
+ * Returns false when the limit (5 per window unless `limit` is given) is exceeded. Fails open only if the DB is unreachable,
  * and logs it.
  */
-export async function consumeRateLimit(key: string): Promise<boolean> {
+export async function consumeRateLimit(key: string, limit: number = RATE_LIMIT): Promise<boolean> {
   try {
     const payload = await getPayload({ config });
     const now = Date.now();
@@ -22,7 +22,7 @@ export async function consumeRateLimit(key: string): Promise<boolean> {
       else await payload.create({ collection: "rate-limits", data });
       return true;
     }
-    if (doc.count >= RATE_LIMIT) return false;
+    if (doc.count >= limit) return false;
     await payload.update({ collection: "rate-limits", id: doc.id, data: { count: doc.count + 1 } });
     return true;
   } catch (err) {
@@ -31,7 +31,11 @@ export async function consumeRateLimit(key: string): Promise<boolean> {
   }
 }
 
-/** Best-effort client IP from proxy headers. */
+/**
+ * Client IP as recorded by our own proxy. The proxy appends the address it saw to X-Forwarded-For, so the LAST
+ * entry is the trustworthy one; earlier entries are whatever the visitor chose to send and must not be used as a key.
+ */
 export function clientIp(headers: Headers): string {
-  return headers.get("x-forwarded-for")?.split(",")[0]?.trim() || headers.get("x-real-ip") || "unknown";
+  const forwarded = (headers.get("x-forwarded-for") ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+  return forwarded[forwarded.length - 1] || headers.get("x-real-ip")?.trim() || "unknown";
 }
