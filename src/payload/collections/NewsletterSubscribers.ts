@@ -9,7 +9,9 @@ export const NewsletterSubscribers: CollectionConfig = {
   },
   access: {
     read: ({ req }) => !!req.user,
-    create: () => true,
+    // Written only by the website's own form routes (server-side, after the spam check, rate limit and validation)
+    // and by staff in the admin. Anonymous writes through the CMS API would skip all of those checks.
+    create: ({ req }) => !!req.user,
     update: ({ req }) => !!req.user,
     delete: ({ req }) => req.user?.role === "admin",
   },

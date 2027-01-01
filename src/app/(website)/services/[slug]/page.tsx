@@ -21,6 +21,7 @@ import { Faq } from "@/components/ui/faq";
 import { Reveal } from "@/components/ui/reveal";
 import { ProcessSection } from "@/components/homepage/process-section";
 import { pageMeta } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/json-ld";
 import { publicSummary } from "@/lib/work-cards";
 import { SERVICE_KEYWORDS } from "@/lib/service-keywords";
 
@@ -106,7 +107,7 @@ export default async function ServicePage({ params }: Props) {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd data={jsonLd} />
 
       {/* Hero */}
       <section aria-labelledby="service-heading" className="hero-glow relative overflow-hidden pt-32 pb-20 text-white md:pb-28">
