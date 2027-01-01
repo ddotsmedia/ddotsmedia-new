@@ -28,6 +28,29 @@ jobs:
       - name: Measure representative pages
         run: |
           npm install --global lighthouse@12 > /dev/null
+          cat > row.js <<'EOF'
+          // Prints one summary-table row to stdout and appends the page's diagnosis to details.md.
+          const fs = require("fs");
+          const [path, mode] = process.argv.slice(2);
+          const r = require("./out.json");
+          const c = r.categories, a = r.audits;
+          const p = (x) => Math.round(c[x].score * 100);
+          console.log(`| ${path} | ${mode} | ${p("performance")} | ${p("accessibility")} | ${p("best-practices")} | ${p("seo")} | ${a["largest-contentful-paint"].displayValue} | ${a["cumulative-layout-shift"].displayValue} | ${a["total-blocking-time"].displayValue} |`);
+          const out = [`#### ${path} (${mode})`, ""];
+          try {
+            const items = a["largest-contentful-paint-element"].details.items;
+            const node = items[0].items[0].node;
+            out.push("- Largest element: " + "`" + String(node.snippet).replace(/`/g, "'").slice(0, 260) + "`");
+            for (const ph of items[1].items) out.push(`- ${ph.phase}: ${Math.round(ph.timing)} ms`);
+          } catch { out.push("- Largest element: not reported"); }
+          out.push(`- Server response: ${a["server-response-time"]?.displayValue ?? "n/a"}`);
+          out.push(`- Page weight: ${a["total-byte-weight"]?.displayValue ?? "n/a"}`);
+          const savings = Object.values(a)
+            .map((x) => ({ title: x.title, ms: x.details?.overallSavingsMs ?? x.metricSavings?.LCP ?? 0, value: x.displayValue ?? "" }))
+            .filter((x) => x.ms > 50).sort((x, y) => y.ms - x.ms).slice(0, 5);
+          for (const x of savings) out.push(`- Possible saving: ${x.title} (about ${Math.round(x.ms)} ms) ${x.value}`);
+          fs.appendFileSync("details.md", out.join("\n") + "\n\n");
+          EOF
           {
             echo "| Page | Mode | Performance | Accessibility | Best practices | SEO | LCP | CLS | TBT |"
             echo "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"
@@ -37,10 +60,11 @@ jobs:
               preset=""
               if [ "$mode" = "desktop" ]; then preset="--preset=desktop"; fi
               if lighthouse "https://ddotsmedia.com$path" $preset --quiet --chrome-flags="--headless=new --no-sandbox" --output=json --output-path=out.json; then
-                node -e 'const r=require("./out.json");const c=r.categories;const a=r.audits;const p=x=>Math.round(c[x].score*100);console.log(`| ${process.argv[1]} | ${process.argv[2]} | ${p("performance")} | ${p("accessibility")} | ${p("best-practices")} | ${p("seo")} | ${a["largest-contentful-paint"].displayValue} | ${a["cumulative-layout-shift"].displayValue} | ${a["total-blocking-time"].displayValue} |`)' "$path" "$mode" >> "$GITHUB_STEP_SUMMARY"
+                node row.js "$path" "$mode" >> "$GITHUB_STEP_SUMMARY"
               else
                 echo "| $path | $mode | run failed | | | | | | |" >> "$GITHUB_STEP_SUMMARY"
               fi
             done
           done
+          if [ -f details.md ]; then { echo ""; echo "### What limits each page"; echo ""; cat details.md; } >> "$GITHUB_STEP_SUMMARY"; fi
           cat "$GITHUB_STEP_SUMMARY"
