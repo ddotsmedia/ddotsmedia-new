@@ -45,6 +45,10 @@ jobs:
           } catch { out.push("- Largest element: not reported"); }
           out.push(`- Server response: ${a["server-response-time"]?.displayValue ?? "n/a"}`);
           out.push(`- Page weight: ${a["total-byte-weight"]?.displayValue ?? "n/a"}`);
+          const urls = (id) => (a[id]?.details?.items ?? []).map((i) => i.url).filter(Boolean).slice(0, 4);
+          if (urls("redirects").length) out.push("- Redirect chain: " + urls("redirects").join(" -> "));
+          if (urls("uses-http2").length) out.push("- Not on HTTP/2: " + urls("uses-http2").join(", "));
+          if (urls("render-blocking-resources").length) out.push("- Render-blocking: " + urls("render-blocking-resources").join(", "));
           const savings = Object.values(a)
             .map((x) => ({ title: x.title, ms: x.details?.overallSavingsMs ?? x.metricSavings?.LCP ?? 0, value: x.displayValue ?? "" }))
             .filter((x) => x.ms > 50).sort((x, y) => y.ms - x.ms).slice(0, 5);
