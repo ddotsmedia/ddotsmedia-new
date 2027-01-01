@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { computeEstimate, getEstimatorRules } from "@/lib/estimator";
+import { clientIp, consumeRateLimit } from "@/lib/rate-limit";
 
 const schema = z.object({
   projectType: z.string().min(1).max(60),
@@ -11,6 +12,10 @@ const schema = z.object({
 
 /** Stateless price calculation from the EstimatorRules global. Nothing is stored. */
 export async function POST(req: NextRequest) {
+  // Generous limit: visitors adjust options many times, but nobody needs more than 60 estimates in 15 minutes.
+  if (!(await consumeRateLimit(`estimate:${clientIp(req.headers)}`, 60))) {
+    return NextResponse.json({ error: "Too many requests. Please try again later." }, { status: 429 });
+  }
   let body: unknown;
   try {
     body = await req.json();
