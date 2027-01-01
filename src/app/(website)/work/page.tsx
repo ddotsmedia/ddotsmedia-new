@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { preload } from "react-dom";
 import { getApprovedProjects, getIndustries } from "@/lib/work";
 import { getLiveServices } from "@/lib/services";
 import { toCardData } from "@/lib/work-cards";
@@ -10,6 +11,7 @@ import { ProjectCard } from "@/components/work/project-card";
 import { FilterChips } from "@/components/work/filter-chips";
 import { Reveal } from "@/components/ui/reveal";
 import { cn } from "@/lib/utils";
+import { optimizedSrcSet } from "@/components/work/media";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
@@ -30,6 +32,11 @@ export default async function WorkPage() {
   const all = projects.map(toCardData);
   const hasPreview = (c: (typeof all)[number]) => Boolean(c.desktopShot ?? c.poster ?? c.previewImage);
   const cards = [...all.filter(hasPreview), ...all.filter((c) => !hasPreview(c))];
+  // The first tile's screenshot is the largest element on the page: ask the browser for it before the rest of the HTML arrives.
+  const lead = cards[0]?.desktopShot;
+  if (lead) {
+    preload(lead, { as: "image", fetchPriority: "high", imageSrcSet: optimizedSrcSet(lead), imageSizes: "(max-width: 767px) 92vw, (max-width: 1279px) 60vw, 760px" });
+  }
 
   const filters = [
     { href: "/work", label: "All" },
@@ -72,9 +79,9 @@ export default async function WorkPage() {
           ) : (
             <div className="grid gap-6 md:grid-cols-3">
               {cards.map((p, i) =>
-                // First row is visible on load (the phone LCP): CSS fade so it paints before hydration; later rows reveal on scroll.
+                // First row is visible on load. The first tile (the largest element) paints at once with no fade; the second fades in by CSS; later rows reveal on scroll.
                 i < 2 ? (
-                  <div key={p.slug} className={cn("hero-fade", i === 0 && "md:col-span-2")} style={{ animationDelay: `${i * 60}ms` }}>
+                  <div key={p.slug} className={cn(i === 0 ? "md:col-span-2" : "hero-fade")} style={{ animationDelay: `${i * 60}ms` }}>
                     <div className="h-full">
                       <ProjectCard project={p} wide={i === 0} />
                     </div>
