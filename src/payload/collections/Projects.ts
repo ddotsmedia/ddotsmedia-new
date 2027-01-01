@@ -268,6 +268,8 @@ export const Projects: CollectionConfig = {
                   name: "githubUrl",
                   type: "text",
                   label: "GitHub Repository",
+                  // Internal reference: never returned to anonymous readers of the public API.
+                  access: { read: ({ req }) => !!req.user },
                   admin: {
                     description: "Public or private repo link (optional).",
                     width: "40%",
