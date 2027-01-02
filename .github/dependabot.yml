@@ -10,6 +10,11 @@ updates:
       day: monday
     open-pull-requests-limit: 6
     versioning-strategy: increase
+    ignore:
+      # Payload CMS 3 supports GraphQL 16 only; version 17 breaks the install and the build.
+      - dependency-name: "graphql"
+        update-types:
+          - "version-update:semver-major"
     groups:
       framework:
         patterns:
