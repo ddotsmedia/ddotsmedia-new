@@ -6,6 +6,7 @@
  *   - mobile: full-page 390x844 (capped to 4000px) → WebP
  *   - 8s smooth-scroll recording at 1280x800 → WebM (VP9, crf 38) + MP4 (H.264, crf 28), each ≤ 1.5 MB
  *   - poster: first video frame → AVIF
+ * --refresh re-captures finished projects so previews follow redesigns; replaced files are removed afterwards.
  * Uploads each file to /api/media and PATCHes the project (captureStatus done, or failed + captureError).
  *
  * Env: SITE_URL (e.g. https://ddotsmedia.com), PAYLOAD_API_KEY (Users API key, admin or content-editor).
@@ -36,6 +37,28 @@ async function listPending(): Promise<Entry[]> {
   const res = await fetch(`${SITE_URL}/api/projects?where[captureStatus][in][]=pending&where[captureStatus][in][]=failed&limit=100&depth=0`, { headers: authHeader });
   if (!res.ok) throw new Error(`list pending failed: ${res.status}`);
   return ((await res.json()) as { docs: Entry[] }).docs;
+}
+
+type Shots = Partial<Record<keyof Files, number | string | null>>;
+const FIELDS: (keyof Files)[] = ["desktopShot", "mobileShot", "previewVideo", "previewVideoMp4", "poster"];
+
+/** Finished projects with a live URL, with the ids of the files they use now. */
+async function listDone(): Promise<(Entry & Shots)[]> {
+  const res = await fetch(`${SITE_URL}/api/projects?where[captureStatus][equals]=done&limit=100&depth=0`, { headers: authHeader });
+  if (!res.ok) throw new Error(`list done failed: ${res.status}`);
+  return ((await res.json()) as { docs: (Entry & Shots)[] }).docs.filter((p) => p.liveUrl);
+}
+
+/** Deletes a replaced file, but only one this job uploaded (recognised by its alt text). Never fails the run. */
+async function removeReplaced(id: number | string, alt: string): Promise<void> {
+  try {
+    const res = await fetch(`${SITE_URL}/api/media/${id}?depth=0`, { headers: authHeader });
+    if (!res.ok || ((await res.json()) as { alt?: string }).alt !== alt) return;
+    const del = await fetch(`${SITE_URL}/api/media/${id}`, { method: "DELETE", headers: authHeader });
+    if (!del.ok) console.warn(`  kept old file ${id}: delete returned ${del.status}`);
+  } catch (err) {
+    console.warn(`  kept old file ${id}: ${(err as Error).message}`);
+  }
 }
 
 async function getProject(id: string): Promise<Entry> {
@@ -248,7 +271,7 @@ async function captureProject(browser: Browser, entry: Entry, base: string): Pro
 
 const MIME: Record<string, string> = { ".webp": "image/webp", ".avif": "image/avif", ".webm": "video/webm", ".mp4": "video/mp4" };
 
-/** Modes: --id <id> (one project) or --pending (every project with captureStatus = pending). */
+/** Modes: --id <id>, --pending (waiting or failed projects) or --refresh (finished projects again). */
 async function main() {
   if (!SITE_URL || !API_KEY) throw new Error("SITE_URL and PAYLOAD_API_KEY must be set");
   await mkdir(OUT, { recursive: true });
@@ -258,7 +281,9 @@ async function main() {
   let entries: Entry[];
   if (idArg >= 0 && args[idArg + 1]) entries = [await getProject(args[idArg + 1] as string)];
   else if (args.includes("--pending")) entries = await listPending();
-  else throw new Error("Use --id <id> or --pending");
+  else if (args.includes("--refresh")) entries = await listDone();
+  else throw new Error("Use --id <id>, --pending or --refresh");
+  const refresh = args.includes("--refresh");
 
   // Projects without a live URL cannot be captured.
   const queue = entries.filter((p) => {
@@ -273,7 +298,8 @@ async function main() {
     for (const entry of queue) {
       console.log(`→ ${entry.slug}`);
       try {
-        const files = await captureProject(browser, entry, path.join(OUT, entry.slug));
+        // A new file name each time, so browsers and the image cache never serve the previous design.
+        const files = await captureProject(browser, entry, path.join(OUT, `${entry.slug}-${Date.now()}`));
 
         const data: Record<string, unknown> = {};
         for (const [field, file] of Object.entries(files) as [keyof Files, string][]) {
@@ -285,11 +311,18 @@ async function main() {
         data.captureError = null;
         data.lastCapturedAt = new Date().toISOString();
         await patchProject(String(entry.id), data);
+        if (refresh) {
+          for (const field of FIELDS) {
+            const old = (entry as Entry & Shots)[field];
+            if (old && data[field] && old !== data[field]) await removeReplaced(old, `${entry.title} — ${field}`);
+          }
+        }
         console.log(`  ok ${entry.slug}`);
       } catch (err) {
         const message = (err as Error).message;
         console.error(`  fail ${entry.slug}: ${message}`);
-        await markFailed(entry.id, message);
+        // A failed refresh keeps the current preview; the next run tries again.
+        if (!refresh) await markFailed(entry.id, message);
       }
     }
   } finally {
