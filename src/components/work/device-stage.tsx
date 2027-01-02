@@ -96,7 +96,7 @@ export function DeviceStage({
               className="showcase-scroll absolute inset-x-0 top-0 w-full max-w-none"
             />
           ) : (
-            <div className="flex h-full items-center justify-center text-sm text-white/40">Preview coming soon</div>
+            <div className="flex h-full items-center justify-center text-sm text-white/40">Preview is being prepared</div>
           )}
         </DeviceMockup>
 
