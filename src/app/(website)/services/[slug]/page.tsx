@@ -23,7 +23,8 @@ import { ProcessSection } from "@/components/homepage/process-section";
 import { pageMeta } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/json-ld";
 import { publicSummary } from "@/lib/work-cards";
-import { SERVICE_KEYWORDS } from "@/lib/service-keywords";
+import { SERVICE_KEYWORDS, SERVICE_TITLES } from "@/lib/service-keywords";
+import { withDefaultFaqs } from "@/lib/service-faqs";
 
 // Pages are static where possible; new CMS publishes appear within 5 minutes.
 export const revalidate = 300;
@@ -40,7 +41,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const service = await getLiveServiceBySlug(slug);
   if (!service) return { title: "Service not found" };
-  const title = `${service.title} Company in UAE`;
+  const title = SERVICE_TITLES[service.slug] ?? `${service.title} Company in UAE`;
   const description = service.seo?.description || service.shortDescription;
   const name = service.title.toLowerCase();
   return pageMeta({
@@ -62,12 +63,13 @@ export default async function ServicePage({ params }: Props) {
   const ctaLabel = !service.ctaLabel || /^get a quote$/i.test(service.ctaLabel.trim()) ? "Get a quote" : service.ctaLabel;
   const ctaHref = !service.ctaHref || service.ctaHref === "/get-a-quote" ? "/request-a-quote" : service.ctaHref;
 
-  const [settings, faqs, caseStudies] = await Promise.all([
+  const [settings, cmsFaqs, caseStudies] = await Promise.all([
     getSiteSettings(),
     getServiceFaqs(service.id),
     getServiceCaseStudies(service.id),
   ]);
 
+  const faqs = withDefaultFaqs(service.slug, cmsFaqs);
   const whatsapp = settings?.contact?.whatsapp?.replace(/\D/g, "") || "";
   const url = `${siteConfig.url}/services/${service.slug}`;
   const problems = service.problems ?? [];
