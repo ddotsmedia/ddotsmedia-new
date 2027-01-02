@@ -53,6 +53,16 @@ export const FAQ_GROUPS: FaqGroup[] = [
     title: "About Ddotsmedia",
     items: [
       {
+        question: "What is Ddotsmedia?",
+        answer:
+          "Ddotsmedia is the brand of Ddotsmedia Technologies LLC, a technology company in Abu Dhabi that builds websites, mobile apps and business software, and supports office IT for companies in the UAE.",
+      },
+      {
+        question: "Do you offer SEO and digital marketing?",
+        answer:
+          "Yes. We offer search engine optimisation, including local SEO and Google Business Profile, and social media marketing, with monthly reporting.",
+      },
+      {
         question: "Where are you based?",
         answer: "Ddotsmedia Technologies LLC is based in Abu Dhabi, UAE.",
       },
