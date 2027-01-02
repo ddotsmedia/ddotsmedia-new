@@ -12,7 +12,8 @@ import { FilterChips } from "@/components/work/filter-chips";
 import { Reveal } from "@/components/ui/reveal";
 import { cn } from "@/lib/utils";
 import { optimizedSrcSet } from "@/components/work/media";
-import { pageMeta } from "@/lib/seo";
+import { pageMeta, SITE_URL } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/json-ld";
 
 export const metadata: Metadata = pageMeta({
   title: "Portfolio — Websites & Apps We Have Built",
@@ -49,6 +50,14 @@ export default async function WorkPage() {
 
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          name: "Websites, apps and platforms built by Ddotsmedia",
+          itemListElement: cards.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.title, url: `${SITE_URL}/work/${c.slug}` })),
+        }}
+      />
       <section aria-labelledby="work-heading" className="hero-glow relative overflow-hidden pt-28 pb-6 text-white md:pb-8">
         <div className="container">
           <Eyebrow className="mb-6">Work</Eyebrow>

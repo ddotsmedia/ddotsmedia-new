@@ -30,6 +30,8 @@ export function OrganizationJsonLd({ settings }: { settings: PublicSiteSettings 
             "@id": orgId,
             name: SITE_NAME,
             legalName: LEGAL_NAME,
+            alternateName: ["Ddotsmedia Technologies", LEGAL_NAME],
+            slogan: "Web, app and software development in the UAE",
             url: SITE_URL,
             logo: `${SITE_URL}/logo-mark.svg`,
             image: `${SITE_URL}/og-default.png`,
