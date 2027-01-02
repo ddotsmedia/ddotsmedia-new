@@ -2,17 +2,26 @@ name: Capture showcase assets
 
 # Captures screenshots and preview videos for projects with captureStatus = pending, and attaches them in Payload.
 # Triggers: a new/changed project (repository_dispatch from Payload), manual run, and a sweep every 15 minutes.
+# A daily run (or manual run with mode = refresh) captures finished projects again, so redesigns show up.
 # No deploy step.
 on:
   repository_dispatch:
     types: [capture-project]
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "pending = new projects, refresh = all finished projects again"
+        type: choice
+        options: [pending, refresh]
+        default: pending
   schedule:
     # Every 15 minutes, and only for projects still waiting, so a newly added project gets its preview
     # soon after it is saved. The check job takes a few seconds and the capture job runs only when
     # something is pending. A project whose capture failed is retried from its page in the admin
     # (Recapture preview), not on every sweep.
     - cron: "*/15 * * * *"
+    # Daily (02:23 in the UAE): refresh every finished preview.
+    - cron: "23 22 * * *"
 
 concurrency:
   group: capture-showcase
@@ -31,9 +40,10 @@ jobs:
           SITE_URL: https://ddotsmedia.com
           PAYLOAD_API_KEY: ${{ secrets.PAYLOAD_API_KEY }}
           EVENT: ${{ github.event_name }}
+          CRON: ${{ github.event.schedule }}
         run: |
           if [ -z "$PAYLOAD_API_KEY" ]; then echo "::notice::PAYLOAD_API_KEY not set; skipping"; echo "pending=0" >> "$GITHUB_OUTPUT"; exit 0; fi
-          if [ "$EVENT" != "schedule" ]; then echo "pending=1" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ "$EVENT" != "schedule" ] || [ "$CRON" = "23 22 * * *" ]; then echo "pending=1" >> "$GITHUB_OUTPUT"; exit 0; fi
           n=$(curl -sf -H "Authorization: users API-Key $PAYLOAD_API_KEY" \
             "$SITE_URL/api/projects?where%5BcaptureStatus%5D%5Bin%5D%5B%5D=pending&limit=1&depth=0" | jq -r '.totalDocs // 0') || n=0
           echo "pending projects: $n"
@@ -60,8 +70,11 @@ jobs:
         if: github.event_name == 'repository_dispatch'
         run: npx tsx scripts/capture-showcase.ts --id "${{ github.event.client_payload.id }}"
       - name: Capture all pending (manual or hourly)
-        if: github.event_name != 'repository_dispatch'
+        if: github.event_name != 'repository_dispatch' && github.event.schedule != '23 22 * * *' && inputs.mode != 'refresh'
         run: npx tsx scripts/capture-showcase.ts --pending
+      - name: Refresh finished previews (daily or manual)
+        if: github.event.schedule == '23 22 * * *' || inputs.mode == 'refresh'
+        run: npx tsx scripts/capture-showcase.ts --refresh
       - uses: actions/upload-artifact@v4
         if: always()
         with:
