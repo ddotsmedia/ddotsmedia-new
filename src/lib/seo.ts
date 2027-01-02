@@ -19,6 +19,12 @@ export const CORE_KEYWORDS = [
   "custom software development Abu Dhabi",
   "IT company Abu Dhabi",
   "digital agency UAE",
+  "website design Abu Dhabi",
+  "web design company in Dubai",
+  "IT companies in Abu Dhabi",
+  "software company in Abu Dhabi",
+  "SEO services Abu Dhabi",
+  "digital marketing agency Abu Dhabi",
 ];
 
 /**
