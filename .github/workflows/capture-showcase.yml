@@ -58,8 +58,8 @@ jobs:
       SITE_URL: https://ddotsmedia.com
       PAYLOAD_API_KEY: ${{ secrets.PAYLOAD_API_KEY }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
           cache: npm
@@ -75,7 +75,7 @@ jobs:
       - name: Refresh finished previews (daily or manual)
         if: github.event.schedule == '23 22 * * *' || inputs.mode == 'refresh'
         run: npx tsx scripts/capture-showcase.ts --refresh
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: showcase-out
