@@ -97,7 +97,7 @@ export default async function ProjectPage({ params }: Props) {
               )}
             </div>
             <DeviceStage
-              desktopSrc={optimizedUrl(shotUrl(project, "desktop"), 1080)}
+              desktopSrc={optimizedUrl(shotUrl(project, "desktop") ?? mediaUrl(project.poster as never) ?? mediaUrl(project.previewImage as never), 1080)}
               mobileSrc={optimizedUrl(shotUrl(project, "mobile"), 384)}
               alt={`${project.title} website screenshot`}
               title={project.liveUrl ?? project.title}
